@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fall 2026: Math 590 Daily Homework</title>
+    <script>
+        MathJax = {
+            loader: {load: ['[tex]/amscd']},
+            tex: {
+                packages: {'[+]': ['amscd']},
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global',
+                scale: 1.0
+            },
+            chtml: {
+                scale: 1.0,
+                matchFontHeight: true
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        body {
+            font-family: 'Crimson Text', 'Georgia', 'Times New Roman', serif;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            line-height: 1.75;
+            background-color: #fafafa;
+            color: #2c2c2c;
+            font-size: 18px;
+        }
+        h1 {
+            text-align: center;
+            color: #8b2e3f;
+            border-bottom: 3px solid #8b2e3f;
+            padding-bottom: 15px;
+            font-size: 1.8em;
+        }
+        .instructions {
+            background-color: #fff3cd;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .problem {
+            background-color: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #4a90e2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .problem-number {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        h2.problem-number {
+            margin-top: 0;
+            line-height: inherit;
+        }
+        .definition {
+            font-style: italic;
+            background-color: #fff3cd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+        .definition .statement-title {
+            font-style: normal;
+            font-weight: 600;
+        }
+        .math-display {
+            margin: 30px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        p {
+            margin: 20px 0;
+            text-align: left;
+        }
+        ol, ul {
+            margin: 20px 0;
+            padding-left: 40px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        strong {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        em {
+            font-style: italic;
+        }
+        /* Accessibility improvements */
+        a:focus {
+            outline: 2px solid #4a90e2;
+            outline-offset: 2px;
+        }
+        /* Skip to main content link for screen readers */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header>
+        <h1>Fall 2026: Math 590 Daily Homework</h1>
+    </header>
+
+    <main id="main-content">
+        <div class="instructions">
+            <p>Any page and section numbers in the assignments below refer to the text by Damiano and Little.</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Monday, August 24</div>
+
+            <p>Section 1.1: 1, 3, 5, 6, 7, 12.</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Wednesday, August 26</div>
+
+            <p>Section 1.2: 3, 13, 15. And: Prove that in any vector space \(V\), \(0\cdot v = \vec{0}\), for any \(v\in V\).</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Friday, August 28</div>
+
+            <p>Section 1.3: 1, 3, 7, 9.</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Monday, August 31</div>
+
+            <p>1. Determine if the vector \(v = \begin{pmatrix} 1\\1\\1\\1\end{pmatrix}\) is in the subspace of \(\mathbb{R}^4\) spanned by vectors \(w_1 = \begin{pmatrix} 1\\1\\0\\0\end{pmatrix}\), \(w_2 = \begin{pmatrix} 0\\1\\1\\0\end{pmatrix}\), \(w_3 = \begin{pmatrix} 0\\0\\1\\1\end{pmatrix}\), by setting up and solving a system of linear equations.</p>
+
+            <p>2. Now let \(V\) denote the space of all polynomials of degree less than or equal to three with coefficients in \(\mathbb{R}\). Set \(q(x) := 1+x+x^2+x^3\) and \(p_1(x) := 1+x\), \(p_2(x) := x+x^2\), \(p_3(x) := x^2+x^3\). Show that \(q(x)\) is in the subspace of \(V\) spanned by \(p_1(x), p_2(x), p_3(x)\) by setting up a system of linear equations. Solving this system should be easy after working the first problem in this assignment.</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Wednesday, September 2</div>
+
+            <p>Section 1.4: 1(a) – 1(f), 4, 5, 12a.</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Friday, September 4</div>
+
+            <p>Section 1.6: 2a, 2b, 2d, 9a, 12, and the following problem: Use Gaussian elimination to prove that any three vectors in \(\mathbb{R}^2\) are linearly dependent.</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Wednesday, September 9</div>
+
+            <p>Section 1.6: 7, 9b, 15.</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Friday, September 11</div>
+
+            <p>For this assignment, we will use the <em>trace</em> of a square matrix. We denote this value by \(\mathrm{tr}(A) = a_{11}+a_{22}+\cdots+a_{nn}\). In other words, the trace of a square matrix is the sum of its diagonal entries.</p>
+
+            <p>1. Let \(V = \mathrm{M}_2(\mathbb{R})\). Show that the set of matrices \(A\in V\) with \(\mathrm{tr}(A) = 0\) forms a subspace of \(V\). Then find a basis for this subspace.</p>
+
+            <p>2. Define \(T: \mathbb{R}^2\to\mathbb{R}^2\) by \(T(a,b) = (3a-2b, -a+b)\). Suppose \(v_1 = (4,5)\), \(v_2 = (-1,3)\) and \(\lambda = 2\). Verify through direct calculation that \(T(v_1+v_2) = T(v_1)+T(v_2)\) and \(T(\lambda v_1) = \lambda T(v_2)\). Here we are using row vectors for ease of notation.</p>
+
+            <p>3. Use basic trigonometry to verify that multiplication of column vectors in \(\mathbb{R}^2\) by \(A = \begin{pmatrix}\cos(\theta) & \sin(\theta)\\-\sin(\theta) & \cos(\theta)\end{pmatrix}\) gives rotation counter-clockwise by verifying that \(A\cdot\begin{pmatrix}1\\0\end{pmatrix}\) is the result of rotating \(\begin{pmatrix}1\\0\end{pmatrix}\) by \(\theta\) degrees counter-clockwise and \(A\cdot\begin{pmatrix}0\\1\end{pmatrix}\) is the result of rotating \(\begin{pmatrix}0\\1\end{pmatrix}\) by \(\theta\) degrees counter-clockwise.</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Monday, September 14</div>
+
+            <p>Consider the matrices</p>
+            <div class="math-display">
+                \[\begin{aligned} &A = \begin{pmatrix} a & b & c\\d & e & f\\g & h & i\end{pmatrix},\quad L = \begin{pmatrix} a & b & c\\g & h & i\\d & e & f\end{pmatrix},\\[10pt] &M = \begin{pmatrix} a & b & c\\d & e & f\\\lambda g & \lambda h & \lambda i\end{pmatrix},\quad N = \begin{pmatrix} a & b & c\\d+\lambda a & e+\lambda b & f+\lambda c\\g & h & i\end{pmatrix},\end{aligned}\]
+            </div>
+            <p>with \(\lambda\not= 0\). Note that the matrices \(L, M, N\) are obtained from \(A\) by elementary row operations. Let \(C = \begin{pmatrix}\alpha_1\\\alpha_2\\\alpha_3\end{pmatrix}\) be a column vector.</p>
+
+            <p>1. Show that \(AC = \vec{0}\) if and only if \(LC = \vec{0}\).</p>
+            <p>2. Show that \(AC = \vec{0}\) if and only if \(MC = \vec{0}\).</p>
+            <p>3. Show that \(AC = \vec{0}\) if and only if \(NC = \vec{0}\).</p>
+
+            <p>Thus the solution space of \(A\) is the same as the solution space of the row reduced echelon form of \(A\).</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Wednesday, September 16</div>
+
+            <p>Let \(T:\mathbb{R}^3\to\mathbb{R}^2\) and \(S:\mathbb{R}^2\to\mathbb{R}^2\) be the linear transformations</p>
+            <div class="math-display">
+                \[T(x,y,z) = (3y,\; 2x-5y+4z), \qquad S(x,y) = \left(\frac{3x+y}{2},\; \frac{3x-3y}{2}\right).\]
+            </div>
+            <p>Let \(\alpha\), \(\beta\), \(\gamma\) be the following bases:</p>
+            <div class="math-display">
+                \[\alpha = \{(1,0,0),\ (1,1,0),\ (1,1,1)\} \ \text{ a basis of } \mathbb{R}^3,\]
+            </div>
+            <div class="math-display">
+                \[\beta = \{(1,1),\ (1,-1)\} \ \text{ a basis of } \mathbb{R}^2,\]
+            </div>
+            <div class="math-display">
+                \[\gamma = \{(1,0),\ (0,1)\} \ \text{ a basis of } \mathbb{R}^2.\]
+            </div>
+            <p>1. Compute the matrix of \(T\) with respect to the bases \(\alpha\) and \(\beta\), denoted \([T]_\alpha^\beta\).</p>
+            <p>2. Compute the matrix of \(S\) with respect to the bases \(\beta\) and \(\gamma\), denoted \([S]_\beta^\gamma\).</p>
+            <p>3. Compute the matrix of \(ST:\mathbb{R}^3\to\mathbb{R}^2\) with respect to the bases \(\alpha\) and \(\gamma\), denoted \([S\circ T]_\alpha^\gamma\).</p>
+            <p>4. Verify directly that \([ST]_\alpha^\gamma = [S]_\beta^\gamma\,[T]_\alpha^\beta\).</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Friday, September 18</div>
+
+            <p>Consider \(T: \mathbb{R}^2\to\mathbb{R}^2\) defined by \(T\begin{pmatrix} x\\y\end{pmatrix} = \begin{pmatrix} 3x+2y\\x+y\end{pmatrix}\) and the two bases for \(\mathbb{R}^2\), \(\alpha = \{e_1, e_2\}\) and \(\beta = \{f_1, f_2\}\), where \(f_1 = \begin{pmatrix} -1\\1\end{pmatrix}\), \(f_2 = \begin{pmatrix} -2\\1\end{pmatrix}\).</p>
+
+            <ol>
+                <li>Find \([T]_{\alpha}^{\alpha}\). Call this matrix \(A\).</li>
+                <li>Find \([T]_{\beta}^{\beta}\). Call this matrix \(B\).</li>
+                <li>Find the change of basis matrices \([I]_{\alpha}^{\beta}\) and \([I]_{\beta}^{\alpha}\). Call these matrices \(P^{-1}\) and \(P\), respectively.</li>
+                <li>Verify \(P^{-1}P = I_2 = PP^{-1}\).</li>
+                <li>Verify the change of basis formula \(B = P^{-1}AP\).</li>
+            </ol>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Monday, September 21</div>
+
+            <p>Section 2.7, #1, 2, 3, 4c.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, September 23</h2>
+
+            <p>Calculate the determinants of the matrices 1(a) and 1(f) given in Section 3.2 in three ways: expanding along the second row, expanding along the third column, using elementary row operations to reduce to an upper triangular matrix.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Friday, September 25</h2>
+
+            <p>1. Set \(A = \begin{pmatrix} a & b & c\\d & e & f\\g & h & i\end{pmatrix}\). Carefully write out \(A'\), the adjugate of \(A\), and then partially verify the formula \(AA' = |A|\cdot I_3\) by showing that the second row of \(A\) times the second column of \(A'\) equals \(|A|\) while the second row of \(A'\) times the third column of \(A\) equals 0.</p>
+
+            <p>2. Solve the following system of linear equations using Cramer's rule. Be sure to show all details and check your answer.</p>
+            <div class="math-display">
+                \[\begin{align*}
+                x+y-z &= 0\\
+                2x+3y-3z &= -1\\
+                5x-2y &= 1.
+                \end{align*}\]
+            </div>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, September 28</h2>
+
+            <p>Let \(A = \begin{pmatrix} 1 & 2 & 3\\0 & 1 & 4\\0 & 0 & -1\end{pmatrix}\). Find the eigenvalues of \(A\) and a basis for each eigenspace.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, October 5</h2>
+
+            <p>Section 4.1: 1a, 1c, 1d, 3a, 3b, 3e, 3f.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, October 7</h2>
+
+            <p>1. For the matrices \(A = \begin{pmatrix} 2 & 3\\3 & 2\end{pmatrix}\) and \(B = \begin{pmatrix} 3 & -1\\1 & 1\end{pmatrix}\), determine whether or not they are diagonalizable. If so, find the diagonalizing matrix \(P\). If not, explain why.</p>
+
+            <p>2. The matrix \(A = \begin{pmatrix} 3 & -1 & 1\\-1 & 3 & 1\\1 & 1 & 3\end{pmatrix}\) is diagonalizable. Work out the details of this as follows.</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) Find \(p_A(x)\) and note that it has three eigenvalues, but one of the values is repeated.</li>
+                <li style="list-style-type: none;">(ii) Find a basis consisting of two eigenvectors for the eigenspace of the eigenvalue with multiplicity two.</li>
+                <li style="list-style-type: none;">(iii) Find a single eigenvector for the eigenvalue with multiplicity one.</li>
+                <li style="list-style-type: none;">(iv) Put these three vectors (in order) as columns in a \(3\times 3\) matrix \(P\).</li>
+                <li style="list-style-type: none;">(v) Verify that \(P^{-1}AP\) is a diagonal matrix with the eigenvalues of \(A\) down its diagonal.</li>
+            </ol>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Friday, October 9</h2>
+
+            <p>1. Show that the matrices \(A = \begin{pmatrix} 2 & 0 & 1\\0 & 2 & 1\\0 & 0 & 3\end{pmatrix}\) and \(B = \begin{pmatrix} 1 & 2\\2 & 1\end{pmatrix}\) are diagonalizable and find the corresponding diagonalizing matrices \(P, Q\) such that \(P^{-1}AP\) and \(Q^{-1}BQ\) are diagonal.</p>
+
+            <p>2. Consider the \(5\times 5\) matrix</p>
+            <div class="math-display">
+                \[C = \left(\begin{array}{ccc|cc}
+                2 & 0 & 1 & 0 & 0\\
+                0 & 2 & 1 & 0 & 0\\
+                0 & 0 & 3 & 0 & 0\\
+                \hline
+                0 & 0 & 0 & 1 & 2\\
+                0 & 0 & 0 & 2 & 1
+                \end{array}\right)\]
+            </div>
+            <p>comprised of blocks \(A\) and \(B\). Show that \(C\) is diagonalizable and find the corresponding diagonalizing matrix. This should be relatively easy using your work from the previous problem.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, October 12</h2>
+
+            <p>1. Section 4.2: 1b, 1c, 1e, 1f.</p>
+
+            <p>2. Show that the matrix \(A = \begin{pmatrix} 1 & 2\\2 & 1\end{pmatrix}\) is diagonalizable. What about \(A^2\) or \(A^3\)? Can you say something in general?</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, October 14</h2>
+
+            <p>1. Solve the following system of first order linear differential equations with the given initial conditions.</p>
+            <div class="math-display">
+                \[\begin{align*}
+                x_1'(t) &= 2x_1(t)+x_3(t)\\
+                x_2'(t) &= 2x_2(t)+x_3(t)\\
+                x_3'(t) &= 3x_3(t),
+                \end{align*}\]
+            </div>
+            <p>\(x_1(0) = 1\), \(x_2(0) = 0\), \(x_3(0) = -1\).</p>
+
+            <p>2. Use the fact that \(A = \begin{pmatrix} 1 & 2\\2 & 1\end{pmatrix}\) is diagonalizable to calculate \(A^{2026}\). Note, you should express your answer using powers of integers and not by trying to directly raise \(A\) to the 2026th power.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Friday, October 16</h2>
+
+            <p>1. Find an orthogonal matrix \(Q\) that diagonalizes \(A = \begin{pmatrix} 1 & 2\\2 & -2\end{pmatrix}\). Explain why \(Q\) is orthogonal.</p>
+
+            <p>2. For \(B = \begin{pmatrix} a & b\\c & d\end{pmatrix}\), \(v = \begin{pmatrix} x\\y\end{pmatrix}\) and \(w = \begin{pmatrix} r\\s\end{pmatrix}\), verify the dot product \(Bv\cdot w = v\cdot B^{\mathrm{tr}}w\).</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, October 21</h2>
+
+            <p>1. Follow the example we did in today's lecture to find an orthogonal matrix diagonalizing \(A = \begin{pmatrix} 4 & 1 & -1\\1 & 4 & -1\\-1 & -1 & 4\end{pmatrix}\).</p>
+
+            <p>2. Verify that \(Q^{\mathrm{tr}}Q = I_3\), so that \(Q^{\mathrm{tr}} = Q^{-1}\).</p>
+
+            <p>3. Verify that \(Q\) diagonalizes \(A\).</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Friday, October 23</h2>
+
+            <p>1. Follow steps 1–10 in today's lecture to find an orthogonal matrix that diagonalizes the matrix \(A = \begin{pmatrix} 2 & -1 & -1\\-1 & 2 & -1\\-1 & -1 & 2\end{pmatrix}\).</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Monday, October 26</h2>
+
+            <p>Section 4.3: 10a, 13a, 13b, 13c.</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, October 28</h2>
+
+            <p>1. For the vectors \(v_1 = \begin{pmatrix} 1\\1\\0\\0\end{pmatrix}\), \(v_2 = \begin{pmatrix} 1\\0\\1\\0\end{pmatrix}\), \(v_3 = \begin{pmatrix} 1\\0\\0\\1\end{pmatrix}\), follow the steps below to find an orthogonal set \(w_1, w_2, w_3\in\mathbb{R}^4\) such that \(\mathrm{Span}\{v_1, v_2, v_3\} = \mathrm{Span}\{w_1, w_2, w_3\}\).</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) Set \(w_1 = v_1\).</li>
+                <li style="list-style-type: none;">(ii) Set \(w_2 = v_2 - \frac{v_2\cdot w_1}{w_1\cdot w_1}w_1\).</li>
+                <li style="list-style-type: none;">(iii) Set \(w_3 = v_3 - \frac{v_3\cdot w_1}{w_1\cdot w_1}w_1 - \frac{v_3\cdot w_2}{w_2\cdot w_2}w_2\).</li>
+            </ol>
+
+            <p>2. Check that \(\{w_1, w_2, w_3\}\) is an orthogonal set.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Friday, October 30</h2>
+
+            <p>1. Let \(W\) be the subspace of \(\mathbb{R}^4\) spanned by the vectors \(v_1 = \begin{pmatrix} 1\\1\\0\\1\end{pmatrix}\), \(v_2 = \begin{pmatrix} 0\\1\\1\\1\end{pmatrix}\), \(v_3 = \begin{pmatrix} 1\\0\\1\\1\end{pmatrix}\). Find an orthonormal basis for \(W\) using the Gram-Schmidt process.</p>
+
+            <p>2. Let \(V\) denote the vector space of real polynomials of degree less than or equal to two with inner product defined by \(\langle f(x), g(x)\rangle = \int_0^1 f(x)\cdot g(x)\ dx\). Starting with the basis \(\{1, x, x^2\}\), use the Gram-Schmidt process to find an orthonormal basis for \(V\).</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 2</h2>
+
+            <p>Follow the steps given in class to find the Singular Value Decomposition for the matrices \(A = \begin{pmatrix} 1 & 2\\2 & 1\\2 & -2\end{pmatrix}\) and \(B = \begin{pmatrix} 3 & 2 & 2\\2 & 3 & -2\end{pmatrix}\).</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, November 4</h2>
+
+            <p>1. Pick one of the matrices you worked in the previous homework, and find its SVD starting with the transpose of the matrix you used previously. In other words, if in working with \(A\), you began with \(A^tA\), find the SVD for \(A\) beginning with \(AA^t\), or vice versa.</p>
+
+            <p>2. For the matrix \(A\) given in the previous assignment, consider the system of equations \(A\begin{pmatrix} x\\y\end{pmatrix} = \begin{pmatrix} 3\\3\\1\end{pmatrix}\).</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) Show that the system does not have a solution.</li>
+                <li style="list-style-type: none;">(ii) Use \(A^+\) to find the best approximation \(X_0\) to the given system of equations.</li>
+                <li style="list-style-type: none;">(iii) Take any other vector \(v\in\mathbb{R}^2\) of your choosing and show that \(\left|\left|AX_0 - \begin{pmatrix} 3\\3\\1\end{pmatrix}\right|\right| \leq \left|\left|Av - \begin{pmatrix} 3\\3\\1\end{pmatrix}\right|\right|\). Try to choose \(v\) that looks like it will make \(\left|\left|Av - \begin{pmatrix} 3\\3\\1\end{pmatrix}\right|\right|\) small.</li>
+            </ol>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Friday, November 6</h2>
+
+            <p>Practice problems for Exam 2. (Not to be turned in.)</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 9</h2>
+
+            <p>Practice problems for Exam 2. (Not to be turned in.)</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, November 11</h2>
+
+            <p>Practice problems for Exam 2. (Not to be turned in.)</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Friday, November 13</h2>
+
+            <p>Exam 2, no homework.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 16</h2>
+
+            <p>1. Verify that the matrix \(A = \begin{pmatrix} 2 & 1+i\\ 1-i & 3\end{pmatrix}\) is self-adjoint and then find a complex orthogonal matrix \(Q\) that diagonalizes \(A\).</p>
+
+            <p>2. Let \(A = \begin{pmatrix} a & b\\c & d\end{pmatrix}\), \(B = \begin{pmatrix} r & s\\t & u\end{pmatrix}\), \(v_1 = \begin{pmatrix} x\\y\end{pmatrix}\), \(v_2 = \begin{pmatrix} w\\z\end{pmatrix}\) be matrices and vectors with entries in \(\mathbb{C}\). Use the additive and multiplicative properties of complex conjugation to verify the following formulas:</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) \((Av_1)\cdot v_2 = v_1\cdot(A^*v_2)\).</li>
+                <li style="list-style-type: none;">(ii) \((AB)^* = B^*A^*\).</li>
+            </ol>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, November 18</h2>
+
+            <p>1. Consider the matrix \(A = \begin{pmatrix} 1+i & 1+i\\ -1-i & 1+i\end{pmatrix}\).</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) Verify that \(A\) is a normal matrix, i.e., \(AA^* = A^*A\).</li>
+                <li style="list-style-type: none;">(ii) Find the eigenvalues of \(A\) and verify that their conjugates are the eigenvalues of \(A^*\), with the same corresponding eigenvectors.</li>
+                <li style="list-style-type: none;">(iii) Check that the two eigenvectors of \(A\) found in (ii) are orthogonal.</li>
+                <li style="list-style-type: none;">(iv) Find a complex orthogonal matrix \(Q\) diagonalizing \(A\).</li>
+                <li style="list-style-type: none;">(v) Check that \(Q^*AQ\) is diagonal.</li>
+            </ol>
+
+            <p><strong>Optional Bonus Problems.</strong> 1. Let \(a, b, c, d\) be complex numbers. Show that \(\overline{ab+cd} = \overline{a}\,\overline{b}+\overline{c}\,\overline{d}\). (5 points)</p>
+
+            <p>2. Suppose that \(A\) is an \(n\times n\) normal matrix over \(\mathbb{C}\) and \(\lambda\in\mathbb{C}\). Prove that \(A-\lambda I_n\) is also a normal matrix. Before proving the general case, write out the full calculation in the \(2\times 2\) case. (10 points)</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Friday, November 20</h2>
+
+            <p>1. Find the singular value decomposition of \(\begin{pmatrix} 3 & -i\\1 & -3i\\2 & -2i\end{pmatrix}\).</p>
+
+            <p>2. Follow the example from class to find the Jordan canonical form for \(A = \begin{pmatrix} 3 & 1\\-1 & 3\end{pmatrix}\) and an invertible matrix \(P\) such that \(P^{-1}AP = J\), the JCF of \(A\). Check that in fact, \(P^{-1}AP = J\).</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 23</h2>
+
+            <p>No homework.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 30</h2>
+
+            <p>1. Find the JCF \(J\) for \(A = \begin{pmatrix} 2i & 1\\1 & 0\end{pmatrix}\) and the change of basis matrix \(P\) satisfying \(P^{-1}AP = J\). Check that in fact, \(P^{-1}AP = J\).</p>
+
+            <p>2. Use the key facts from today's lecture to find the JCF in standard form for each of the following matrices. You do not have to find the change of basis matrix \(P\).</p>
+            <div class="math-display">
+                \[A = \begin{pmatrix} 1 & 0 & 1\\0 & 1 & 1\\0 & 0 & 1\end{pmatrix},\quad B = \begin{pmatrix} 2 & 3 & 1\\0 & 2 & 1\\0 & 0 & 3\end{pmatrix},\]
+            </div>
+            <div class="math-display">
+                \[C = \begin{pmatrix} 2 & 0 & 1 & 0\\0 & 2 & 0 & 1\\0 & 0 & 2 & 0\\0 & 0 & 0 & 2\end{pmatrix},\quad D = \begin{pmatrix} 1+i & 4-i & 4-i & 1\\0 & 5 & 0 & 0\\0 & 0 & 5 & 0\\-1 & 1 & 1 & -1+i\end{pmatrix}.\]
+            </div>
+            <p>Here, \(p_D(x) = (x-i)^2(x-5)^2\).</p>
+
+            <p><strong>Optional Bonus Problem.</strong> Suppose \(A\) is a \(3\times 3\) matrix over \(F\) such that \(p_A(x) = (x-\lambda_1)^2(x-\lambda_2)\) and \(\dim E_{\lambda_1} = 1\), so that the JCF of \(A\) is \(J = \begin{pmatrix} \lambda_1 & 1 & 0\\0 & \lambda_1 & 0\\0 & 0 & \lambda_2\end{pmatrix}\). Let \(v_2\) be a non-zero vector satisfying \((A-\lambda_1 I_3)^2v_2 = \vec{0}\), but \(v_2\not\in E_{\lambda_1}\). Set \(v_1 = (A-\lambda_1 I_3)v_2\) and let \(v_3\) be any eigenvector for \(\lambda_2\).</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) Verify that \(v_1, v_2, v_3\) are linearly independent, and hence \(P = [v_1\ v_2\ v_3]\) is an invertible matrix. Hint: Start with the dependence relation \(c_1v_1+c_2v_2+c_3v_3 = \vec{0}\) and apply \((A-\lambda_1I_3)^2\) to both sides of the equation. Then apply \((A-\lambda_1I_3)\).</li>
+                <li style="list-style-type: none;">(ii) Show that \(AP = PJ\), as we have done in class.</li>
+                <li style="list-style-type: none;">(iii) Conclude \(P^{-1}AP = J\).</li>
+            </ol>
+
+            <p>Turn this problem in at the start of class on Wednesday, December 2. Do not turn in anything you could not explain at the board if called upon to do so. This problem is worth 10 points.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, December 2</h2>
+
+            <p>For each of the following matrices, find their JCFs and the corresponding change of basis matrices \(P\). Check in each case that the change of basis matrix works.</p>
+            <div class="math-display">
+                \[A = \begin{pmatrix} 1 & -1 & -1\\1 & 2 & 1\\-1 & 0 & 1\end{pmatrix}, \quad\quad B = \begin{pmatrix} 3 & 1 & 0\\-1 & 3 & -1\\0 & -1 & 3\end{pmatrix}, \quad\quad C = \begin{pmatrix} 4 & 1 & -2\\1 & 4 & -2\\1 & 1 & 1\end{pmatrix}.\]
+            </div>
+            <p>You may use:</p>
+            <div class="math-display">
+                \[p_A(x) = (x-1)^2(x-2) \qquad p_B(x) = (x-3)^3 \qquad p_C(x) = (x-3)^3.\]
+            </div>
+        </div>
+
+    </main>
+
+    <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ccc; text-align: center; color: #666;">
+        <p><em>This is an ADA Title II compliant, accessible HTML conversion of the LaTeX course daily homework. Mathematical content is rendered using MathJax for screen reader compatibility.</em></p>
+    </footer>
+</body>
+</html>
+

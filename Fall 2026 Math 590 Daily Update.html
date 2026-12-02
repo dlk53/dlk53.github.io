@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fall 2026: Math 590 Daily Update</title>
+    <script>
+        MathJax = {
+            loader: {load: ['[tex]/amscd']},
+            tex: {
+                packages: {'[+]': ['amscd']},
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global',
+                scale: 1.0
+            },
+            chtml: {
+                scale: 1.0,
+                matchFontHeight: true
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        body {
+            font-family: 'Crimson Text', 'Georgia', 'Times New Roman', serif;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            line-height: 1.75;
+            background-color: #fafafa;
+            color: #2c2c2c;
+            font-size: 18px;
+        }
+        h1 {
+            text-align: center;
+            color: #8b2e3f;
+            border-bottom: 3px solid #8b2e3f;
+            padding-bottom: 15px;
+            font-size: 1.8em;
+        }
+        .instructions {
+            background-color: #fff3cd;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .problem {
+            background-color: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #4a90e2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .problem-number {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        h2.problem-number {
+            margin-top: 0;
+            line-height: inherit;
+        }
+        .definition {
+            font-style: italic;
+            background-color: #fff3cd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+        .definition .statement-title {
+            font-style: normal;
+            font-weight: 600;
+        }
+        .math-display {
+            margin: 30px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        p {
+            margin: 20px 0;
+            text-align: left;
+        }
+        ol, ul {
+            margin: 20px 0;
+            padding-left: 40px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        strong {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        em {
+            font-style: italic;
+        }
+        /* Accessibility improvements */
+        a:focus {
+            outline: 2px solid #4a90e2;
+            outline-offset: 2px;
+        }
+        /* Skip to main content link for screen readers */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header>
+        <h1>Fall 2026: Math 590 Daily Update</h1>
+    </header>
+
+    <main id="main-content">
+        <div class="instructions">
+            <p>Throughout, \(F\) will denote either the real or complex numbers.</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Monday, August 24</div>
+
+            <p>We began class by looking at examples of vector spaces, initially, the vector space \(\mathbb{R}^3\) of column vectors defined over the real numbers. Beginning with the basic properties of vector addition, where for \(v_1 = \begin{pmatrix} \alpha_1\\\beta_1\\\gamma_1 \end{pmatrix}\) and \(v_2 = \begin{pmatrix}\alpha_2\\\beta_2\\\gamma_2\end{pmatrix}\), \(v_1+v_2 := \begin{pmatrix}\alpha_1+\alpha_2\\\beta_1+\beta_2\\\gamma_1+\gamma_2\end{pmatrix}\), and scalar multiplication, \(\lambda v_1 := \begin{pmatrix} \lambda\alpha_1\\\lambda\beta_1\\\lambda\gamma_1\end{pmatrix}\), we discussed the following properties (and verified a few of them), all which follow from similar familiar properties of \(\mathbb{R}\):</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) The zero vector \(\vec{0} = \begin{pmatrix}0\\0\\0\end{pmatrix}\) has the property that \(\vec{0}+v = v\), for all \(v\in \mathbb{R}^3\). (Existence of additive identity)</li>
+                <li style="list-style-type: none;">(ii) For \(v = \begin{pmatrix}\alpha\\\beta\\\gamma\end{pmatrix}\), \(-v+v = \vec{0}\), where \(-v := \begin{pmatrix}-\alpha\\-\beta\\-\gamma\end{pmatrix}\). (Existence of additive inverses)</li>
+                <li style="list-style-type: none;">(iii) \(v_1+v_2 = v_2+v_1\), for all \(v_1, v_2\in \mathbb{R}^3\). (Commutativity of addition)</li>
+                <li style="list-style-type: none;">(iv) \(v_1+(v_2+v_3) = (v_1+v_2)+v_3\), for all \(v_i\in \mathbb{R}^3\). (Associativity of addition)</li>
+                <li style="list-style-type: none;">(v) \(\lambda(v_1+v_2) = \lambda v_1+\lambda v_2\), for all \(\lambda\in \mathbb{R}\) and \(v_i\in \mathbb{R}^3\). (First distributive property)</li>
+                <li style="list-style-type: none;">(vi) \((\lambda+\gamma)v = \lambda v+\gamma v\), for all \(\lambda, \gamma\in \mathbb{R}\) and \(v\in \mathbb{R}^3\). (Second distributive property)</li>
+                <li style="list-style-type: none;">(vii) \((\lambda\gamma)v = \lambda(\gamma v)\), for all \(\lambda, \gamma\in \mathbb{R}\) and \(v\in \mathbb{R}^3\). (Associativity of scalar multiplication)</li>
+                <li style="list-style-type: none;">(viii) \(1\cdot v = v\), for all \(v\in \mathbb{R}^3\).</li>
+            </ol>
+
+            <p>We then looked at the vector space \(P(2)\) of polynomials of degree two or less over \(\mathbb{R}\) and noted that since a typical element in \(P(2)\) has the form \(\alpha+\beta x+\gamma x^2\), when we add two expressions of this form, or multiply them by a scalar, the resulting expressions look very similar to what we get when we add or scalar multiply vectors in \(\mathbb{R}^3\). Something similar happens, if, for example, we take three vectors \(u, v, w\in \mathbb{R}^{17}\) and consider all expressions of the form \(\alpha u+\beta v+\gamma w\). This gives a vector space that looks very similar to \(\mathbb{R}^3\) and \(P(2)\). These examples show the advantage of defining vector spaces in an abstract setting in a way that captures all of the properties of particular vector spaces we might encounter in different contexts.</p>
+
+            <p>We also noted that \(\mathbb{R}^n\) and \(\mathrm{M}_2(\mathbb{R})\), the set of \(2\times 2\) matrices over \(\mathbb{R}\), form vector spaces over \(\mathbb{R}\) and \(\mathbb{C}^n\), with coordinate-wise addition and scalar multiplication, is a vector space over \(\mathbb{C}\). This led to the following:</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Definition.</span> Let \(F\) denote either \(\mathbb{R}\) or \(\mathbb{C}\). A <strong>vector space over \(F\)</strong> is a set \(V\) together with two operations, addition of elements of \(V\) and multiplication of elements from \(F\) times elements in \(V\), satisfying the eight properties above:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) There exists a zero vector \(\vec{0}\in V\) satisfying \(v+\vec{0} = v\), for all \(v\in V\). (Existence of additive identity)</li>
+                    <li style="list-style-type: none;">(ii) For each \(v\in V\), there exists \(-v\in V\) such that \(v+(-v) = \vec{0}\). (Existence of additive inverses)</li>
+                    <li style="list-style-type: none;">(iii) \(v_1+v_2 = v_2+v_1\), for all \(v_1, v_2\in V\). (Commutativity of addition)</li>
+                    <li style="list-style-type: none;">(iv) \(v_1+(v_2+v_3) = (v_1+v_2)+v_3\), for all \(v_i\in V\). (Associativity of addition)</li>
+                    <li style="list-style-type: none;">(v) \(\lambda(v_1+v_2) = \lambda v_1+\lambda v_2\), for all \(\lambda\in F\) and \(v_i\in V\). (First distributive property)</li>
+                    <li style="list-style-type: none;">(vi) \((\lambda+\gamma)v = \lambda v+\gamma v\), for all \(\lambda, \gamma\in F\) and \(v\in V\). (Second distributive property)</li>
+                    <li style="list-style-type: none;">(vii) \((\lambda\gamma)v = \lambda(\gamma v)\), for all \(\lambda, \gamma\in F\) and \(v\in V\). (Associativity of scalar multiplication)</li>
+                    <li style="list-style-type: none;">(viii) \(1\cdot v = v\), for all \(v\in V\).</li>
+                </ol>
+            </div>
+
+            <p>We ended class by recording the following proposition and proving the first two cases.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Proposition.</span> Let \(V\) be a vector space over \(F\). The following properties hold:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Cancellation holds: For all \(u, v, w\in V\), if \(v+w = v+u\), then \(w = u\).</li>
+                    <li style="list-style-type: none;">(ii) The additive identity \(\vec{0}\) is unique.</li>
+                    <li style="list-style-type: none;">(iii) \(0\cdot v = \vec{0}\), for all \(v\in V\).</li>
+                    <li style="list-style-type: none;">(iv) For any \(v\in V\), its additive inverse \(-v\) is unique.</li>
+                    <li style="list-style-type: none;">(v) For all \(\lambda\in F\) and \(v\in V\), \(-\lambda\cdot v = -(\lambda v)\). In particular, \(-1\cdot v = -v\), for all \(v\in V\).</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Wednesday, August 26</div>
+
+            <p>We began class by reviewing the axioms for a vector space \(V\) over \(F\) established in the previous lecture. We also gave proofs of properties (iv) and (v) from the proposition at the end of the previous lecture. The rest of the class we spent discussing the following definition and examples thereof.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Definition.</span> Let \(V\) be a vector space over \(F\). A subset \(W\subseteq V\) is a <em>subspace</em> of \(V\) if it satisfies:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(W\) is closed under addition, i.e., if \(w_1, w_2\in W\), then \(w_1+w_2\in W\).</li>
+                    <li style="list-style-type: none;">(ii) \(W\) is closed under scalar multiplication, i.e., if \(\lambda\in F\) and \(w\in W\), then \(\lambda w\in W\).</li>
+                </ol>
+            </div>
+
+            <p>We noted that it follows that \(\vec{0}\in W\) and \(-w\in W\), whenever \(w\in W\), so that \(W\) is a vector space in its own right under the given operations on \(V\). We then discussed the following examples.</p>
+
+            <p><strong>Subspaces of \(\mathbb{R}^2\).</strong> We saw that the following are subspaces of \(\mathbb{R}^2\): \(\{\vec{0}\}\), lines through the origin, and \(\mathbb{R}^2\), the latter being an <em>improper</em> subspace. We noted, but did not prove, that these are the only subspaces of \(\mathbb{R}^2\).</p>
+
+            <p><strong>Subspaces of \(\mathbb{R}^3\).</strong> We saw that the following are subspaces of \(\mathbb{R}^3\): \(\{\vec{0}\}\), lines through the origin, planes through the origin, and \(\mathbb{R}^3\). We noted, but did not prove, that these are the only subspaces of \(\mathbb{R}^3\).</p>
+
+            <p><strong>Solutions to systems of equations.</strong> We saw that the set of solutions to a homogeneous system of linear equations in \(n\) unknowns form a subspace of \(\mathbb{R}^n\).</p>
+
+            <p><strong>Eigenspaces.</strong> Given an \(n\times n\) matrix over \(\mathbb{R}\) and \(\lambda\in\mathbb{R}\), we saw that the set of \(v\in\mathbb{R}^n\) satisfying \(Av = \lambda v\) forms a subspace of \(\mathbb{R}^n\).</p>
+
+            <p><strong>The span of a set of vectors.</strong> Given a finite set of vectors \(v_1, \ldots, v_t\) in the vector space \(V\), we defined \(\mathrm{Span}\{v_1, \ldots, v_t\}\) to be the set of all \(F\)-linear combinations of \(v_1, \ldots, v_t\), i.e., the set of all expressions of the form \(\alpha_1 v_1+\cdots+\alpha_t v_t\), with each \(\alpha_i\in F\), and noted that \(\mathrm{Span}\{v_1, \ldots, v_t\}\) is a subspace of \(V\). We call this subspace <em>the subspace of \(V\) spanned by \(v_1, \ldots, v_t\)</em>.</p>
+
+            <p>We ended class by observing that the unit vectors \(e_1, e_2, e_3\in\mathbb{R}^3\) span \(\mathbb{R}^3\).</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Friday, August 28</div>
+
+            <p>We began class by reviewing the definition of subspace of a vector space and then showed that the set \(\{A\in\mathrm{M}_2(\mathbb{R})\ |\ \mathrm{tr}(A) = 0\}\) is a subspace of \(\mathrm{M}_2(\mathbb{R})\), where \(\mathrm{tr}(A)\) denotes the trace of the matrix \(A\), which, if \(A = \begin{pmatrix} a & b\\c & d\end{pmatrix}\), is given by \(\mathrm{tr}(A) = a+d\).</p>
+
+            <p>For subspaces \(W_1, W_2\) contained in the vector space \(V\), we then considered two constructions:</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Definition.</span> The sets \(W_1+W_2\) and \(W_1\cap W_2\), the <em>sum</em> of \(W_1, W_2\) and the <em>intersection</em> of \(W_1, W_2\), are defined as follows:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(W_1+W_2 := \{w_1+w_2\ |\ w_1\in W_1\ \text{and}\ w_2\in W_2\}\).</li>
+                    <li style="list-style-type: none;">(ii) \(W_1\cap W_2 = \{v\ |\ v\in W_1\ \text{and}\ v\in W_2\}\).</li>
+                </ol>
+            </div>
+
+            <p>We showed that \(W_1+W_2\) and \(W_1\cap W_2\) are subspaces of \(V\). We also noted that:</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) \(\mathbb{R}^2 = W_1+W_2\), where \(W_1\) and \(W_2\) are two distinct lines through the origin in \(\mathbb{R}^2\), and</li>
+                <li style="list-style-type: none;">(ii) \(\mathrm{M}_2(\mathbb{R}) = W_1+W_2\), where \(W_1\) consists of all matrices of the form \(\begin{pmatrix} a & 0\\0 & d\end{pmatrix}\) and \(W_2\) consists of all matrices of the form \(\begin{pmatrix} 0 & b\\c & 0\end{pmatrix}\). We noted that for these examples, \(W_1\cap W_2 = \{\vec{0}\}\), which turns out to be an important property.</li>
+            </ol>
+
+            <p>We then discussed how \(\mathbb{R}^3\) is the sum of two subspaces that are distinct planes through the origin, with non-zero intersection. For this, we appealed to our geometric intuition and our basic knowledge of linear algebra, namely, the points in the intersection of two such planes corresponds to the solution set of a homogeneous system of two equations in three variables, which always has a one parameter solution set.</p>
+
+            <div class="definition">
+                <span class="statement-title">Important Fact.</span> If \(W_1 = \mathrm{Span}\{v_1, \ldots, v_r\}\) and \(W_2 = \mathrm{Span}\{u_1, \ldots, u_s\}\), then \(W_1+W_2 = \mathrm{Span}\{v_1, \ldots, v_r, u_1, \ldots, u_s\}\).
+            </div>
+
+            <p>This was followed by a brief discussion about subspaces spanned by a set of vectors, noting in particular that</p>
+            <div class="math-display">
+                \[\mathrm{Span}\{v_1, v_2\} = \mathrm{Span}\{v_2, v_1\} = \mathrm{Span}\{2v_1, 3v_2\}.\]
+            </div>
+
+            <p>We ended class with a discussion of the following definition.</p>
+
+            <div class="definition">
+                <span class="statement-title">Definition.</span> Let \(W_1, W_2\subseteq V\) be subspaces. We say the sum \(W_1+W_2\) is a <em>direct sum</em> if \(W_1\cap W_2 = \{\vec{0}\}\), and in this case we write \(W_1\bigoplus W_2\) to indicate the sum is direct. We say \(V\) is <em>the direct sum of</em> \(W_1\) and \(W_2\) if \(V = W_1+W_2\) and \(W_1\cap W_2 = \{\vec{0}\}\), in which case we write \(V = W_1\bigoplus W_2\).
+            </div>
+
+            <p>Thus \(\mathbb{R}^2\) is the direct sum of any two distinct lines through the origin and \(\mathrm{M}_2(\mathbb{R})\) is the direct sum of the space of matrices of the form \(\begin{pmatrix} a & 0\\0 & d\end{pmatrix}\) with the space of matrices of the form \(\begin{pmatrix} 0 & b\\c & 0\end{pmatrix}\).</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Monday, August 31</div>
+
+            <p>The first fifteen minutes of class were devoted to Quiz 1. We then reviewed the definition of direct sum and worked through the following proposition.</p>
+
+            <div class="definition">
+                <span class="statement-title">Proposition.</span> Let \(W_1, W_2\subseteq V\) be subspaces of the vector space \(V\). Then \(V = W_1\bigoplus W_2\) if and only if every \(v\in V\) can be written <em>uniquely</em> as \(v = w_1+w_2\), with \(w_1\in W_1\) and \(w_2\in W_2\). In other words, if \(v = w_1'+w_2'\), with \(w_1'\in W_1\) and \(w_2'\in W_2\), then \(w_1 = w_1'\) and \(w_2 = w_2'\).
+            </div>
+
+            <p>We then discussed at length how to determine if a column vector belongs to the span of a given set of column vectors, illustrating this with the question of when does \(v = \begin{pmatrix} a\\b\\c\\d\end{pmatrix}\) belong to the span of the vectors \(A = \begin{pmatrix} v_1\\v_2\\v_3\\v_4\end{pmatrix}\), \(B = \begin{pmatrix} u_1\\u_2\\u_3\\u_4\end{pmatrix}\), \(C = \begin{pmatrix} w_1\\w_2\\w_3\\w_4\end{pmatrix}\). We noted that \(v\in\mathrm{Span}\{A, B, C\}\) if and only if \(v\) is a solution to the system of linear equations</p>
+            <div class="math-display">
+                \[\begin{align*}
+                v_1x+u_1y+w_1z &= a\\
+                v_2x+u_2y+w_2z &= b\\
+                v_3x+u_3y+w_3z &= c\\
+                v_4x+u_4y+w_4z &= d.
+                \end{align*}\]
+            </div>
+
+            <p>We then reviewed at length how to solve such a system of equations via Gaussian elimination: One forms the augmented matrix \(\left[\begin{array}{ccc|c} v_1 & u_1 & w_1 & a\\v_2 & u_2 & w_2 & b\\v_3 & u_3 & w_3 & c\\v_4 & u_4 & w_4 & d\end{array}\right]\) and uses elementary row operations to put the augmented matrix into RREF, i.e., <em>reduced row echelon form</em>.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Reduced Row Echelon Form.</span> Suppose \(L\) is an augmented matrix arising from a system of linear equations over \(F\). Then \(L\) is in reduced row echelon form if it satisfies the following conditions:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) The first entry of any non-zero row is 1. This is called a <em>leading 1</em> or <em>pivot</em>.</li>
+                    <li style="list-style-type: none;">(ii) \(L\) has zeros above and below each leading 1.</li>
+                    <li style="list-style-type: none;">(iii) The leading 1s move from left to right as one moves down the rows of \(L\).</li>
+                    <li style="list-style-type: none;">(iv) All non-zero rows are at the top of the matrix.</li>
+                </ol>
+            </div>
+
+            <p>We then discussed the algorithm for rendering an augmented matrix into its RREF, whereby the solutions to the system can be read off. We noted the crucial:</p>
+
+            <div class="definition">
+                <span class="statement-title">Fundamental Fact.</span> Given a system of \(m\) linear equations in \(n\) unknowns, the number of independent parameters needed to describe the solution space is \(n\) minus the number of leading 1s in the RREF of the augmented matrix corresponding to the system.
+            </div>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Wednesday, September 2</div>
+
+            <p>We continued our discussion of spanning properties by recording a general statement analogous to the one presented in the previous lecture, namely, given vectors \(w = \begin{pmatrix} a_1\\\vdots\\a_m\end{pmatrix}\), \(v_1, \ldots, v_n\) in \(\mathbb{R}^m\), with \(v_j = \begin{pmatrix} \alpha_{1j}\\\vdots\\\alpha_{mj}\end{pmatrix}\), then \(w\in\mathrm{Span}\{v_1, \ldots, v_n\}\) if and only if the system of equations</p>
+            <div class="math-display">
+                \[\begin{align*}
+                \alpha_{11}x_1+\cdots+\alpha_{1n}x_n &= a_1\\
+                \alpha_{21}x_1+\cdots+\alpha_{2n}x_n &= a_2\\
+                \vdots\\
+                \alpha_{m1}x_1+\cdots+\alpha_{mn}x_n &= a_m
+                \end{align*}\]
+            </div>
+            <p>has a solution.</p>
+
+            <p>We then made the following crucial observation which plays a key role throughout this semester.</p>
+
+            <div class="definition">
+                <span class="statement-title">Crucial Observation.</span> Let \(A = [C_1\ C_2\ \cdots\ C_n]\) be an \(m\times n\) matrix with columns \(C_1, \ldots, C_n\) and suppose \(v = \begin{pmatrix}\lambda_1\\\lambda_2\\\vdots\\\lambda_n\end{pmatrix}\) is a column vector. Then the column vector \(Av = \lambda_1 C_1+\lambda_2 C_2+\cdots+\lambda_n C_n\).
+            </div>
+
+            <p>We then discussed at length the following crucial definitions.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Definitions.</span> Let \(V\) be a vector space over \(F\) and \(v_1, \ldots, v_r\in V\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(v_1, \ldots, v_r\) are <em>linearly dependent</em> if some \(v_j\) is in the span of the remaining vectors, in other words, \(v_j\in\mathrm{Span}\{v_1, \ldots, \widehat{v_j}, \ldots, v_r\}\).</li>
+                    <li style="list-style-type: none;">(ii) \(v_1, \ldots, v_r\) are <em>linearly independent</em> if they are not linearly dependent, i.e., no \(v_j\) is in the span of the remaining vectors.</li>
+                </ol>
+            </div>
+
+            <p>These definitions were re-formulated in the following observation.</p>
+
+            <div class="definition">
+                <span class="statement-title">Observation.</span> The vectors \(v_1, \ldots, v_r\in V\) are linearly dependent if and only if there exists a non-trivial dependence relation \(\lambda_1 v_1+\cdots+\lambda_r v_r = \vec{0}\), with at least one \(\lambda_j\not= 0\).
+            </div>
+
+            <p>The observation had the immediate consequence:</p>
+
+            <div class="definition">
+                <span class="statement-title">Corollary.</span> The vectors \(v_1, \ldots, v_r\in V\) are linearly independent if and only if there is no non-trivial dependence relation among them, i.e., if \(\alpha_1 v_1+\cdots+\alpha_r v_r = \vec{0}\), then \(\alpha_1 = \cdots = \alpha_r = 0\).
+            </div>
+
+            <p>Returning to the setting of column vectors in \(\mathbb{R}^m\), using the crucial observation, we summarized our discussion as follows.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Summary.</span> Suppose we have vectors \(w = \begin{pmatrix} a_1\\\vdots\\a_m\end{pmatrix}\), \(v_1, \ldots, v_n\) in \(\mathbb{R}^m\), with \(v_j = \begin{pmatrix}\alpha_{1j}\\\vdots\\\alpha_{mj}\end{pmatrix}\). Let \(A\) denote the \(m\times n\) matrix whose columns are \(v_1, \ldots, v_n\). Then, upon setting \(X = \begin{pmatrix} x_1\\\vdots\\x_n\end{pmatrix}\), we have:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(w\in\mathrm{Span}\{v_1, \ldots, v_n\}\) if and only if the system of equations \(AX = w\) has a solution.</li>
+                    <li style="list-style-type: none;">(ii) The vectors \(v_1, \ldots, v_n\) are linearly dependent if and only if the system of equations \(AX = \vec{0}\) has a non-zero solution.</li>
+                    <li style="list-style-type: none;">(iii) The vectors \(v_1, \ldots, v_n\) are linearly independent if and only if the system of equations \(AX = \vec{0}\) has only the zero solution.</li>
+                </ol>
+            </div>
+
+            <p>We ended class by noting that a vector space is <em>finite dimensional</em> if it is the span of a finite set of vectors. We also discussed informally how a redundant spanning set can be reduced to a set that spans efficiently. In particular, we showed that if \(V = \mathrm{Span}\{v_1, v_2, v_3\}\) and \(v_2\in\mathrm{Span}\{v_1, v_3\}\), then \(V = \mathrm{Span}\{v_1, v_3\}\).</p>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Friday, September 4</div>
+
+            <p>We began class by reviewing the definitions of linear dependence and linear independence as well as the equivalent conditions for each stated in the previous lecture. We then used Gaussian elimination to show that the vectors \(v_1 = \begin{pmatrix} 1\\1\\0\\0\end{pmatrix}\), \(v_2 = \begin{pmatrix} 0\\1\\1\\0\end{pmatrix}\), \(v_3 = \begin{pmatrix} 0\\0\\1\\1\end{pmatrix}\) are linearly independent and that \(w = \begin{pmatrix} 1\\0\\2\\3\end{pmatrix}\in\mathrm{Span}\{v_1, v_2, v_3\}\).</p>
+
+            <p>Most of the remainder of the class was spent discussing at length the Fundamental Property: <em>In any vector space, the number of elements in any spanning set is always greater than or equal to the number of elements in a set of linearly independent vectors.</em> We then worked through a special case of the</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Exchange Theorem.</span> Let \(V\) be a vector space with \(V = \mathrm{Span}\{v_1, \ldots, v_r\}\) and assume \(w_1, \ldots, w_s\in V\) are linearly independent in \(V\). Then \(s\leq r\) and after re-indexing the \(v_j\)'s, we have \(V = \mathrm{Span}\{w_1, \ldots, w_s, v_{s+1}, \ldots, v_r\}\).</p>
+            </div>
+
+            <p>In particular, we showed explicitly that one cannot have \(V = \mathrm{Span}\{v_1, v_2\}\) and \(w_1, w_2, w_3\) linearly independent in \(V\). This process involved <em>exchanging</em> \(w_1, w_2\) for \(v_1, v_2\). A key observation was that after each exchange, we had a new set of vectors that still spanned \(V\).</p>
+
+            <p>We ended class with the following corollary and its consequences.</p>
+
+            <div class="definition">
+                <span class="statement-title">Corollary.</span> Let \(\{v_1, \ldots, v_r\}\) and \(\{w_1, \ldots, w_s\}\) be two sets of vectors that are both linearly independent and span \(V\). Then \(r = s\).
+            </div>
+
+            <div class="definition">
+                <p><span class="statement-title">Definitions.</span></p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Let \(B := \{v_1, \ldots, v_n\}\subseteq V\) be a linearly independent set such that \(V = \mathrm{Span}\{v_1, \ldots, v_n\}\). Then \(B\) is called a <em>basis</em> for \(V\). Note that by the previous corollary, <strong><span style="color: purple;">any two bases have the same number of elements</span></strong>.</li>
+                    <li style="list-style-type: none;">(ii) The <em>dimension</em> of \(V\) is the number of elements in any basis of \(V\). We often write \(\dim(V) = n\), if \(V\) has a basis with \(n\) elements.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Wednesday, September 9</div>
+
+            <p>The first thirteen minutes of class were devoted to Quiz 2. We then reviewed the Exchange Theorem and the concepts of basis and dimension for an arbitrary vector space. We then gave the following examples.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Examples.</span></p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) The vectors \(e_1 = \begin{pmatrix} 1\\0\\\vdots\\0\\0\end{pmatrix}, e_2 = \begin{pmatrix} 0\\1\\0\\\vdots\\0\end{pmatrix}, \ldots, e_n = \begin{pmatrix} 0\\0\\\vdots\\0\\1\end{pmatrix}\) form a basis for \(\mathbb{R}^n\) or \(\mathbb{C}^n\). Thus, these two vector spaces have dimension \(n\).</li>
+                    <li style="list-style-type: none;">(ii) \(\mathbb{C}\) can be regarded as a vector space over \(\mathbb{R}\), in which case, \(1, i\) forms a basis for \(\mathbb{C}\) over \(\mathbb{R}\). Thus, \(\dim_{\mathbb{R}}(\mathbb{C}) = 2\).</li>
+                    <li style="list-style-type: none;">(iii) The polynomials \(1, x, \ldots, x^n\) form a basis for the space of polynomials over \(F\) having degree less than or equal to \(n\). Thus, this vector space has dimension \(n+1\).</li>
+                    <li style="list-style-type: none;">(iv) Let \(E_{ij}\) denote the \(m\times n\) matrix over \(F\) having 1 in its \((i,j)\) entry and 0 in all other entries. Then \(\{E_{ij}\}\) forms a basis for the space of \(m\times n\) matrices over \(F\). Thus, this vector space has dimension \(mn\).</li>
+                </ol>
+            </div>
+
+            <p>We then discussed the following proposition.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Proposition.</span> Let \(V\) be a vector space of dimension \(n\) over \(F\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) If the set \(S = \{v_1, \ldots, v_m\}\) spans \(V\), then some subset of \(S\) forms a basis for \(V\).</li>
+                    <li style="list-style-type: none;">(ii) If the set \(T = \{u_1, \ldots, u_r\}\) is linearly independent, then \(T\) can be extended to a basis for \(V\).</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Friday, September 11</div>
+
+            <p>We began class by reviewing the statement of the proposition given at the end of the previous lecture. We then discussed at length the following theorem.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Theorem.</span> Let \(V\) be a vector space with \(\dim(V) = n\) and \(v_1, \ldots, v_n\in V\). Then the following are equivalent:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(v_1, \ldots, v_n\) form a basis for \(V\).</li>
+                    <li style="list-style-type: none;">(ii) \(\mathrm{Span}\{v_1, \ldots, v_n\} = V\).</li>
+                    <li style="list-style-type: none;">(iii) \(v_1, \ldots, v_n\) are linearly independent.</li>
+                </ol>
+            </div>
+
+            <p>The crucial point about the theorem above is that the dimension of \(V\) is given <em>a priori</em> to be \(n\). The theorem above was followed by a discussion of the following special case involving column vectors in \(\mathbb{R}^n\) or \(\mathbb{C}^n\).</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Very Important Special Case of Column Vectors.</span> Suppose \(v_1, \ldots, v_n\) are column vectors in \(\mathbb{R}^n\) or \(\mathbb{C}^n\) and let \(A\) denote the \(n\times n\) matrix whose columns are \(v_1, \ldots, v_n\). Then the following conditions are equivalent.</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(v_1, \ldots, v_n\) form a basis for \(\mathbb{R}^n\) or \(\mathbb{C}^n\).</li>
+                    <li style="list-style-type: none;">(ii) \(\mathrm{Span}\{v_1, \ldots, v_n\} = \mathbb{R}^n\) or \(\mathbb{C}^n\).</li>
+                    <li style="list-style-type: none;">(iii) \(v_1, \ldots, v_n\) are linearly independent.</li>
+                    <li style="list-style-type: none;">(iv) The system of equations \(AX = \vec{0}\) has only the zero solution, where \(X = \begin{pmatrix} x_1\\x_2\\\vdots\\x_n\end{pmatrix}\).</li>
+                    <li style="list-style-type: none;">(v) The system of equations \(AX = b\) has a (unique) solution for any \(b\in\mathbb{R}^n\).</li>
+                    <li style="list-style-type: none;">(vi) The RREF of \(A\) equals \(I_n\), the \(n\times n\) identity matrix.</li>
+                    <li style="list-style-type: none;">(vii) \(A\) is invertible, i.e., there exists an \(n\times n\) matrix \(A^{-1}\) such that \(A^{-1}A = I_n = AA^{-1}\).</li>
+                    <li style="list-style-type: none;">(viii) \(\det A\), the determinant of \(A\), is not zero.</li>
+                </ol>
+            </div>
+
+            <p>As a corollary to the discussion above, we noted:</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Uniqueness of Representation.</span> If \(v_1, \ldots, v_n\) is a basis for \(V\), then every \(v\in V\) can be written <em>uniquely</em> as a linear combination of \(v_1, \ldots, v_n\). In other words, if \(v\in V\) and</p>
+                <div class="math-display">
+                    \[\begin{aligned} v &= \alpha_1 v_1+\cdots+\alpha_n v_n\\ &= \beta_1 v_1+\cdots+\beta_n v_n,\end{aligned}\]
+                </div>
+                <p>then \(\alpha_1 = \beta_1, \ldots, \alpha_n = \beta_n\).</p>
+            </div>
+
+            <p>We then turned to a concept that plays a central role in this course.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Definition.</span> Let \(T: V\to W\) be a function between the \(F\)-vector spaces \(V\) and \(W\). Then \(T\) is a <em>linear transformation</em> if it satisfies:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(T(v_1+v_2) = T(v_1)+T(v_2)\), for all \(v_1, v_2\in V\).</li>
+                    <li style="list-style-type: none;">(ii) \(T(\lambda v) = \lambda T(v)\), for all \(\lambda\in F\) and \(v\in V\).</li>
+                </ol>
+            </div>
+
+            <p>We ended class with the following examples of linear transformations.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Examples.</span></p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Let \(A\) denote an \(m\times n\) matrix over \(F\). For a column vector \(v\in F^n\), define \(T_A(v) := A\cdot v\in F^m\). Then \(T_A\) is a linear transformation.</li>
+                    <li style="list-style-type: none;">(ii) Rotation of \(\mathbb{R}^2\) counter-clockwise through an angle of \(\theta\) is a linear transformation from \(\mathbb{R}^2\) to \(\mathbb{R}^2\). This can be seen as follows: the transformation \(T\begin{pmatrix} a\\b\end{pmatrix} = \begin{pmatrix} a\cos(\theta)-b\sin(\theta)\\a\sin(\theta)+b\cos(\theta)\end{pmatrix}\) rotates the vector \(\begin{pmatrix} a\\b\end{pmatrix}\) by \(\theta\) degrees counter-clockwise and is given by multiplication by \(A = \begin{pmatrix} \cos(\theta) & -\sin(\theta)\\\sin(\theta) & \cos(\theta)\end{pmatrix}\), so that \(T = T_A\). Note that the columns of \(A\) are orthogonal and have length one. In this case \(A\) is called an <em>orthogonal</em> matrix, a property to be considered later in the semester.</li>
+                    <li style="list-style-type: none;">(iii) Let \(V\) be the vector space of polynomials over \(\mathbb{R}\) (or \(\mathbb{C}\)) having degree less than or equal to \(n\). Define \(T: V\to V\) by \(T(p(x)) = p'(x)\), the derivative of \(p(x)\). Then \(T\) is a linear transformation.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Monday, September 14</div>
+
+            <p>The first 13 minutes of class were devoted to Quiz 3. We then spent most of the remaining time in class discussing the following algorithm.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Algorithm for finding a basis.</span> Suppose \(W\) is a subspace of \(\mathbb{R}^m\) or \(\mathbb{C}^m\) spanned by the column vectors \(v_1, \ldots, v_n\) and let \(A\) denote the \(m\times n\) matrix whose columns are \(v_1, \ldots, v_n\). Let \(R\) denote the RREF form of \(A\) and suppose the columns of \(R\) are \(w_1, \ldots, w_n\). Let \(w_{i_1}, \ldots, w_{i_r}\) denote the columns of \(R\) containing the pivots of \(R\), i.e., those columns consisting of one 1 and having all remaining entries equal to zero. Then \(v_{i_1}, \ldots, v_{i_r}\) form a basis for \(W\).</p>
+            </div>
+
+            <p>We illustrated this algorithm on the matrix \(A = \begin{pmatrix} 1 & 2 & 3 & 0\\1 & 2 & 3 & 0\\0 & 3 & 4 & 1\\0 & 3 & 4 & 1\end{pmatrix}\). We also noted that the algorithm follows from the two facts: (i) \(w_{i_1}, \ldots, w_{i_r}\) is clearly a basis for the column space of \(R\) and (ii) the solution spaces associated to \(A\) and \(R\) are the same, and therefore any dependence relation on \(v_1, \ldots, v_n\) is a dependence relation on \(w_1, \ldots, w_n\) and conversely. We then showed why elementary row operations preserve solution spaces.</p>
+
+            <p>We ended class by returning to our discussion of linear transformations and noted the following.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Two properties of linear transformations.</span> Let \(T: V\to W\) be a linear transformation between vector spaces over \(F\). Then:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(T(\vec{0}_V) = \vec{0}_W\).</li>
+                    <li style="list-style-type: none;">(ii) \(T(-v) = -T(v)\), for all \(v\in V\).</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Wednesday, September 16</div>
+
+            <p>We began class with the following set up. \(T: V\to W\) is a linear transformation of vector spaces over \(F\), \(\alpha = \{v_1, \ldots, v_n\}\) is a basis for \(V\) and \(\beta = \{w_1, \ldots, w_m\}\) is a basis for \(W\). We then discussed the following.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Important points about linear transformations.</span> In the notation established above,</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(T\) is determined by its effect on a basis. In particular, given values \(T(v_1) = w_1, \ldots, T(v_n) = w_n\), we can calculate the value \(T(v)\) for any \(v\in V\), namely, if \(v = a_1v_1+\cdots+a_nv_n\), then we have \(T(v) = a_1w_1+\cdots+a_nw_n\).</li>
+                    <li style="list-style-type: none;">(ii) To define a linear transformation \(T:V\to W\), it suffices to assign values to the basis elements \(v_1, \ldots, v_n\). The value of an arbitrary \(v\in V\) is then determined as follows: If \(T(v_i) = w_i\), for \(i = 1,\ldots, n\) and \(v = b_1v_1+\cdots+b_nv_n\), then \(T(v) = b_1w_1+\cdots+b_nw_m\).</li>
+                </ol>
+            </div>
+
+            <p>We then gave the following <strong>very important definition</strong>, using the notation established above.</p>
+
+            <div class="definition">
+                <span class="statement-title">Definition.</span> The matrix of \(T\) with respect to \(\alpha\) and \(\beta\) is denoted \([T]_{\alpha}^{\beta}\) and is determined as follows: For each \(1\leq j\leq n\), if \(T(v_j) = a_{1j}w_1+a_{2j}w_2+\cdots+a_{mj}w_m\), then the \(j\)th column of \([T]_{\alpha}^{\beta}\) is \(\begin{pmatrix} a_{1j}\\a_{2j}\\\vdots\\a_{mj}\end{pmatrix}\).
+            </div>
+
+            <p>We then worked the following examples.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Examples.</span> 1. Let \(T: \mathbb{R}^2\to\mathbb{R}^2\) be defined by \(T\begin{pmatrix} x\\y\end{pmatrix} = \begin{pmatrix} 3x-2y\\x+4y\end{pmatrix}\), and write \(e_1, e_2\) for the standard basis of \(\mathbb{R}^2\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) For \(\alpha = \{e_1, e_2\} = \beta\), we saw that \([T]_{\alpha}^{\beta} = \begin{pmatrix} 3 & -2\\1 & 4\end{pmatrix}\).</li>
+                    <li style="list-style-type: none;">(ii) For \(\alpha' = \left\{\begin{pmatrix} 1\\1\end{pmatrix}, \begin{pmatrix} -1\\1\end{pmatrix}\right\}\), we saw that \([T]_{\alpha'}^{\beta} = \begin{pmatrix} 1 & -5\\5 & 3\end{pmatrix}\).</li>
+                    <li style="list-style-type: none;">(iii) For \(\alpha'\) as in (ii) and \(\beta' = \left\{\begin{pmatrix} 1\\2\end{pmatrix}, \begin{pmatrix} 1\\1\end{pmatrix}\right\}\), we saw that \([T]_{\alpha'}^{\beta'} = \begin{pmatrix} 4 & 8\\-3 & -13\end{pmatrix}\).</li>
+                </ol>
+                <p>2. Taking \(V\) to be the space of real polynomials of degree less than or equal to three, with basis \(\alpha = \{1, x, x^2, x^3\} = \beta\), and \(T(p(x)) = p'(x)\), we saw that</p>
+                <div class="math-display">
+                    \[[T]_{\alpha}^{\beta} = \begin{pmatrix} 0 & 1 & 0 & 0\\0 & 0 & 2 & 0\\0 & 0 & 0 & 3\\0 & 0 & 0 & 0\end{pmatrix}.\]
+                </div>
+            </div>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Friday, September 18</div>
+
+            <p>We began class by recalling the definition \([T]_{\alpha}^{\beta}\) given in the previous lecture. We then considered the derivative as a linear transformation on polynomials of degree two or less, and noted that the matrix of this transformation with respect to the basis \(\{1, x, x^2\}\) is the matrix \(A = \begin{pmatrix} 0 & 1 & 0\\0 & 0 & 2\\0 & 0 & 0\end{pmatrix}\). We then noted \(A^3 = 0\) and discussed informally why this is true and how it relates composition of transformations to products of matrices.</p>
+
+            <p>We then re-established our set up: \(T: V\to W\) is a linear transformation, \(\alpha = \{v_1, \ldots, v_n\}\) is a basis for \(V\) and \(\beta = \{w_1, \ldots, w_m\}\) is a basis for \(W\). For a vector \(v = a_1v_1+\cdots+a_nv_n \in V\), we defined \([v]_{\alpha} = \begin{pmatrix} a_1\\\vdots\\a_n\end{pmatrix}\), a vector in \(F^n\), and noted this gives a dictionary that often allows us to transcribe a statement about vectors in an arbitrary vector space to a statement about vectors in \(\mathbb{R}^n\). We then discussed the following.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Three Important Formulas.</span> Keeping the same set up:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) For \(c, d\in F\) and \(u, v\in V\), \([cu+dv]_{\alpha} = c[u]_{\alpha}+d[v]_{\alpha}\).</li>
+                    <li style="list-style-type: none;">(ii) For \(v\in V\), we have \([T(v)]_\beta = [T]_\alpha^\beta\cdot [v]_\alpha\).</li>
+                    <li style="list-style-type: none;">(iii) Suppose \(S: W\to U\) is a linear transformation and \(\gamma = \{u_1, \ldots, u_t\}\) is a basis for \(U\). Then \(ST: V\to U\) is a linear transformation and \([ST]_\alpha^\gamma = [S]_\beta^\gamma\cdot [T]_\alpha^\beta\).</li>
+                </ol>
+            </div>
+
+            <p>We proved (i) directly in the case \(n = 2\) and verified (ii) and (iii) for the example with \(V = W = U = \mathbb{R}^n\), \(T\begin{pmatrix} x\\y\end{pmatrix} = \begin{pmatrix} 2x-y\\x+y\end{pmatrix}\), \(S\begin{pmatrix} x\\y\end{pmatrix} = \begin{pmatrix} x-y\\x+3y\end{pmatrix}\), \(\alpha = \left\{\begin{pmatrix}1\\-1\end{pmatrix}, \begin{pmatrix}3\\1\end{pmatrix}\right\}\), \(\beta = \{e_1, e_2\} = \gamma\), and \(v = \begin{pmatrix}11\\1\end{pmatrix}\).</p>
+
+            <p>We ended class with the following observations.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Observations.</span> Suppose \(I: V\to V\) is the identity transformation, i.e., \(I(v) = v\), for all \(v\in V\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \([I]_\alpha^\alpha = I_n\), the \(n\times n\) identity matrix.</li>
+                    <li style="list-style-type: none;">(ii) Let \(\alpha'\) be another basis for \(V\). Then \([I]_\alpha^{\alpha'}\) is called a <em>change of basis matrix</em> and satisfies
+                    <div class="math-display">
+                        \[[I]_\alpha^{\alpha'}\cdot [I]_{\alpha'}^\alpha = I_n = [I]_{\alpha'}^\alpha\cdot [I]_\alpha^{\alpha'}.\]
+                    </div>
+                    In particular, any change of basis matrix is invertible.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="problem">
+            <div class="problem-number">Monday, September 21</div>
+
+            <p>The first fifteen minutes of class were devoted to Quiz 4. We then moved on to the following set up: \(T: V\to W\) is a linear transformation of vector spaces over \(F\), \(\alpha = \{v_1, \ldots, v_n\}\) is a basis for \(V\) and \(\beta = \{w_1, \ldots, w_m\}\) is a basis for \(W\). We then meant to restate the three important formulas from the last lecture. Instead, we stated the first two and then the change of basis formula. So, the three important formulas are as in the previous lecture.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Three Important Formulas.</span> Keeping the same set up:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) For \(c, d\in F\) and \(u, v\in V\), \([cu+dv]_{\alpha} = c[u]_{\alpha}+d[v]_{\alpha}\).</li>
+                    <li style="list-style-type: none;">(ii) For \(v\in V\), we have \([T(v)]_\beta = [T]_\alpha^\beta\cdot [v]_\alpha\).</li>
+                    <li style="list-style-type: none;">(iii) Suppose \(S: W\to U\) is a linear transformation and \(\gamma = \{u_1, \ldots, u_t\}\) is a basis for \(U\). Then \(ST: V\to U\) is a linear transformation and \([ST]_\alpha^\gamma = [S]_\beta^\gamma\cdot [T]_\alpha^\beta\).</li>
+                </ol>
+            </div>
+
+            <p>We discussed at length the following <strong><span style="color: purple;">Very Important:</span></strong></p>
+
+            <div class="definition">
+                <p><span class="statement-title">Change of Basis Formula.</span> Assume \(T: V\to V\) is a linear transformation and \(\alpha, \beta\) are bases for \(V\). (Note: a linear transformation from a vector space to itself is sometimes called a <em>linear operator</em>.) Then:</p>
+                <div class="math-display">
+                    \[[T]_{\beta}^{\beta} = [I]_\alpha^\beta\cdot [T]_\alpha^\alpha\cdot [I]_\beta^\alpha.\]
+                </div>
+                <p>Note that if we set \(A = [T]_\alpha^\alpha\), \(B = [T]_\beta^\beta\), and \(P = [I]_\beta^\alpha\), then we have the often seen formula \(B = P^{-1}AP\).</p>
+            </div>
+
+            <p>We then spent the rest of class verifying the change of basis formula for \(T\begin{pmatrix} x\\y\end{pmatrix} = \begin{pmatrix} x+y\\x-y\end{pmatrix}\) and \(\alpha = \{e_1, e_2\}\), \(\beta = \{f_1, f_2\}\), with \(f_1 = \begin{pmatrix} -1\\1\end{pmatrix}\) and \(f_2 = \begin{pmatrix} 1\\-2\end{pmatrix}\).</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, September 23</h2>
+
+            <p>Today's class was devoted to a discussion of determinants. After recalling the familiar definition of the determinant of a \(2\times 2\) matrix, we calculated the determinant of \(A = \begin{pmatrix} a & b & c\\d & e & f\\g & h & i\end{pmatrix}\) in the usual way by expanding along the first row. We then noted that we get the same result by expanding along the second column, if we make the correct choices of + or −.</p>
+
+            <p>We then gave the following formulas. We noted that the determinant of a matrix \(A\) can be written either as \(\mathrm{det}(A)\) or \(|A|\).</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Definition.</span> Let \(A = (a_{ij})\) be an \(n\times n\) matrix with entries in \(F\). Write \(A_{ij}\) for the \((n-1)\times(n-1)\) matrix obtained from \(A\) by deleting its \(i\)th row and \(j\)th column.</p>
+                <div class="math-display">
+                    \[\begin{align*}
+                    |A| &= \sum_{j=1}^n (-1)^{i+j} a_{ij}\cdot |A_{ij}| \qquad \textit{Expansion along the } i^{\mathrm{th}} \textit{ row}\\
+                    |A| &= \sum_{i=1}^n (-1)^{i+j} a_{ij}\cdot |A_{ij}| \qquad \textit{Expansion along the } j^{\mathrm{th}} \textit{ column}.
+                    \end{align*}\]
+                </div>
+            </div>
+
+            <p>We then discussed the following properties:</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Properties of the determinant.</span> Let \(A\) be an \(n\times n\) matrix over \(F\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) If \(A'\) is obtained from \(A\) by multiplying a row (or column) of \(A\) times \(\lambda\in F\), then \(|A'| = \lambda\cdot |A|\).</li>
+                    <li style="list-style-type: none;">(ii) If \(A'\) is obtained from \(A\) by interchanging two rows (or two columns), then \(|A'| = -|A|\).</li>
+                    <li style="list-style-type: none;">(iii) If a row (or column) of \(A\) consists entirely of 0s, then \(|A| = 0\).</li>
+                    <li style="list-style-type: none;">(iv) If two rows (or columns) of \(A\) are the same, then \(|A| = 0\).</li>
+                    <li style="list-style-type: none;">(v) If \(A'\) is obtained from \(A\) by adding a multiple of one row of \(A\) to <strong>another</strong> row, then \(|A'| = |A|\).</li>
+                    <li style="list-style-type: none;">(vi) If \(A\) is an upper or lower triangular matrix, then \(|A|\) is the product of the diagonal entries of \(A\).</li>
+                    <li style="list-style-type: none;">(vii) The determinant is a linear function of its rows (or columns). For example, if \(R_1, \ldots, R_n\) are rows in \(F^n\) and \(D(R_1, \ldots, R_n)\) denotes the determinant of the matrix whose rows are \(R_1, \ldots, R_n\), then
+                        <ol style="list-style-type: none; padding-left: 20px;">
+                            <li style="list-style-type: none;">(a) \(D(R_1, \ldots, R_i+R_i', \ldots, R_n) = D(R_1, \ldots, R_i, \ldots, R_n)+D(R_1, \ldots, R_i', \ldots, R_n)\)</li>
+                            <li style="list-style-type: none;">(b) \(D(R_1, \ldots, \lambda R_i, \ldots, R_n) = \lambda D(R_1, \ldots, R_i, \ldots, R_n)\), for \(\lambda\in F\).</li>
+                        </ol>
+                    </li>
+                </ol>
+            </div>
+
+            <p>We ended class by using elementary row operations to see that \(\begin{vmatrix} 2 & 6 & -4\\3 & 10 & -3\\-2 & -3 & 2\end{vmatrix} = -22\).</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Friday, September 25</h2>
+
+            <p>We continued our discussion of determinants, first by recalling the definition in terms of expanding along the \(i\)th row or \(j\)th column. We then showed directly how the determinant behaves under elementary row operations in the case of \(2\times 2\) matrices. We then discussed at length the following:</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Additional Important Properties.</span> Suppose \(A\) and \(B\) are \(n\times n\) matrices over \(F\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(|AB| = |A|\cdot |B|\).</li>
+                    <li style="list-style-type: none;">(ii) Let \(C\) denote the \(n\times n\) matrix whose \((i,j)\) entry is \((-1)^{i+j}|A_{ij}|\) and set \(A' := C^{\mathrm{tr}}\), the transpose of \(C\). Then \(A'\) is called the <em>classical adjoint</em> or <em>adjugate</em> of \(A\) and satisfies \(AA' = |A|\cdot I_n = A'A\).</li>
+                </ol>
+            </div>
+
+            <p>We noted that property (i) implies that if \(A\) is invertible, then \(|A|\not= 0\), which then led to (ii) and the conclusion that conversely, if \(|A|\not= 0\), then \(A^{-1}\) exists and equals \(\frac{1}{|A|}\cdot A'\). We then stated and discussed the following <strong><span style="color: purple;">very important theorem.</span></strong></p>
+
+            <div class="definition">
+                <p><span class="statement-title">Theorem.</span> Let \(A\) be an \(n\times n\) matrix over \(F\). The following conditions are equivalent.</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(|A|\not= 0\).</li>
+                    <li style="list-style-type: none;">(ii) \(A\) has an inverse.</li>
+                    <li style="list-style-type: none;">(iii) The rows (respectively, columns) of \(A\) are linearly independent.</li>
+                    <li style="list-style-type: none;">(iv) The rows (respectively, columns) of \(A\) span \(F^n\).</li>
+                    <li style="list-style-type: none;">(v) The rows (respectively, columns) of \(A\) form a basis for \(F^n\).</li>
+                    <li style="list-style-type: none;">(vi) \(A\) reduces to \(I_n\) via elementary row (or column) operations.</li>
+                    <li style="list-style-type: none;">(vii) For any column vector \(b\in F^n\), the system of linear equations \(AX = b\) has a unique solution, namely \(X = A^{-1}b\).</li>
+                    <li style="list-style-type: none;">(viii) The linear transformation \(T_A: F^n\to F^n\) is one-to-one and onto, i.e., if \(T_A(x) = T_A(y)\), then \(x = y\) and if \(y\in F^n\), there exists \(x\in F^n\) such that \(T_A(x) = y\).</li>
+                </ol>
+            </div>
+
+            <p>We ended class by stating and giving an example of:</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Cramer's Rule.</span> Let \(A\) be an \(n\times n\) matrix over \(F\) and consider the system of linear equations \(AX = b\), for the column vector \(b\in F^n\). Suppose \(|A|\not= 0\). For each \(1\leq j\leq n\) let \(B_j\) denote the matrix obtained by replacing the \(j\)th column of \(A\) by \(b\). Then:</p>
+                <div class="math-display">
+                    \[x_1 = \frac{|B_1|}{|A|},\quad x_2 = \frac{|B_2|}{|A|},\quad \ldots,\quad x_n = \frac{|B_n|}{|A|}.\]
+                </div>
+            </div>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, September 28</h2>
+
+            <p>The first thirteen minutes of class were devoted to Quiz 5. We then began a discussion of <em>eigenvectors</em> and <em>eigenvalues</em>.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Definition.</span> Let \(T: V\to V\) be a linear transformation and \(A\) an \(n\times n\) matrix.</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(\lambda\in F\) is an eigenvalue of \(T\) if there exists \(0\not= v\in V\) with \(T(v) = \lambda v\). In this case, \(v\) is an eigenvector of \(T\) associated with \(\lambda\).</li>
+                    <li style="list-style-type: none;">(ii) \(\lambda\in F\) is an eigenvalue of \(A\) if there exists a non-zero column vector \(v\in F^n\) with \(Av = \lambda v\). In this case, \(v\) is an eigenvector of \(A\) associated with \(\lambda\).</li>
+                </ol>
+            </div>
+
+            <p>We then discussed the following properties of eigenvectors and eigenvalues.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Properties of eigenvectors and eigenvalues.</span> Maintaining the notation above, we have:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) An eigenvector is never the zero vector, though eigenvalues can be the zero scalar. For example, the non-trivial solutions to a system of equations \(AX = \vec{0}\) correspond to eigenvectors of \(A\) with eigenvalue equal to 0.</li>
+                    <li style="list-style-type: none;">(ii) Suppose \(\lambda\) is an eigenvalue of \(A\). For any invertible \(n\times n\) matrix \(P\), set \(B = P^{-1}AP\). Then \(\lambda\) is an eigenvalue of \(B\). Moreover, if \(Av = \lambda v\), then \(B(P^{-1}v) = \lambda\cdot P^{-1}v\).</li>
+                    <li style="list-style-type: none;">(iii) Suppose \(\alpha\) is a basis for \(V\), \(T: V\to V\) is a linear transformation and \(A = [T]_\alpha^\alpha\). Then \(\lambda\in F\) is an eigenvalue of \(T\) if and only if \(\lambda\) is an eigenvalue for \(A\).</li>
+                    <li style="list-style-type: none;">(iv) Thus, we can use \(A = [T]_\alpha^\alpha\) to find the eigenvalues for \(T\) and this works for any basis \(\alpha\).</li>
+                    <li style="list-style-type: none;">(v) For \(v\) a column vector in \(F^n\), the following are equivalent:
+                        <ol style="list-style-type: none; padding-left: 20px;">
+                            <li style="list-style-type: none;">(a) \(Av = \lambda v\).</li>
+                            <li style="list-style-type: none;">(b) \((A-\lambda I_n)v = \vec{0}\).</li>
+                            <li style="list-style-type: none;">(c) \(v\) is a non-trivial solution to the system of equations \((A-\lambda I_n)X = \vec{0}\).</li>
+                            <li style="list-style-type: none;">(d) \(|A-\lambda I_n| = 0\).</li>
+                        </ol>
+                    </li>
+                    <li style="list-style-type: none;">(vi) To find the eigenvalues of \(A\), we must find the roots of the polynomial \(p_A(x) = |A-x\cdot I_n|\), the <em>characteristic polynomial</em> of \(A\). This polynomial is sometimes written as \(p_A(\lambda) = |A-\lambda I_n|\).</li>
+                    <li style="list-style-type: none;">(vii) Suppose \(\lambda\) is an eigenvalue of \(A\). Then the set of all eigenvectors associated to \(\lambda\) is exactly the set of all non-zero solutions to the system of equations \((A-\lambda I_n)X = \vec{0}\).</li>
+                    <li style="list-style-type: none;">(viii) Suppose \(\lambda\) is an eigenvalue of \(A\). Then \(E_{\lambda}\), the <em>eigenspace</em> of \(\lambda\), is the set of all \(v\in F^n\) such that \((A-\lambda I_n)v = \vec{0}\). Note that \(E_{\lambda}\) is a subspace of \(F^n\) and consists of all eigenvectors associated with \(\lambda\) together with \(\vec{0}\), which is not an eigenvector of \(A\).</li>
+                </ol>
+            </div>
+        </div>
+        
+        
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, September 30</h2> The class worked in groups on the practice problems for Exam 1.
+            </div>
+
+ <div class="problem">
+            <h2 class="problem-number">Friday, October 2</h2>  Exam 1.
+            </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, October 5</h2>
+
+            <p>We continued our discussion of eigenvectors and eigenvalues by recalling the definitions and items (vi) and (vii) from the properties of eigenvectors and eigenvalues given in the lecture of September 28. We also discussed at length the following important points.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Important points.</span> Suppose \(T: V\to V\) is a linear transformation of the finite dimensional vector space \(V\) to itself, i.e., \(T\) is a linear operator on \(V\). Let \(\alpha = \{v_1, \ldots, v_n\}\), \(\beta\) be bases for \(V\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) To find the eigenvalues of \(T\), it suffices to find the eigenvalues of \([T]_{\alpha}^{\alpha}\).</li>
+                    <li style="list-style-type: none;">(ii) The eigenvalues of \([T]_\alpha^\alpha\) and \([T]_\beta^\beta\) are the same, so we can use any matrix representation of \(T\) to find the eigenvalues of \(T\).</li>
+                    <li style="list-style-type: none;">(iii) If \(u = \begin{pmatrix} a_1\\\vdots\\a_n\end{pmatrix}\) is an eigenvector of \([T]_\alpha^\alpha\) associated with \(\lambda\), i.e., \([T]_\alpha^\alpha\cdot u = \lambda u\), then \(v = a_1v_1+\cdots+a_nv_n\) is an eigenvector of \(T\) associated with \(\lambda\), i.e., \(T(v) = \lambda v\).</li>
+                    <li style="list-style-type: none;">(iv) In some texts \(p_A(x)\) is given by \(|A-xI_n|\), while in other texts \(p_A(x)\) is given by \(|xI_n-A|\). Both give the eigenvalues of \(A\) since the second polynomial is just \((-1)^n\) times the first polynomial.</li>
+                </ol>
+            </div>
+
+            <p>The rest of the class was devoted to the following:</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Example.</span> Take \(A = \begin{pmatrix} 1 & 2 & 3\\0 & 4 & 5\\0 & 0 & 6\end{pmatrix}\). We saw:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(p_A(x) = (x-1)(x-4)(x-6)\), so the eigenvalues of \(A\) are 1, 4, 6.</li>
+                    <li style="list-style-type: none;">(ii) \(v_1 := \begin{pmatrix} 1\\0\\0\end{pmatrix}\) is a basis for \(E_1\).</li>
+                    <li style="list-style-type: none;">(iii) \(v_2 := \begin{pmatrix} \frac{2}{3}\\1\\0\end{pmatrix}\) is a basis for \(E_4\).</li>
+                    <li style="list-style-type: none;">(iv) \(v_3 := \begin{pmatrix} \frac{8}{5}\\\frac{5}{2}\\1\end{pmatrix}\) is a basis for \(E_6\).</li>
+                    <li style="list-style-type: none;">(v) \(\beta := \{v_1, v_2, v_3\}\) is a basis for \(\mathbb{R}^3\) consisting of eigenvectors for \(A\). In particular, if \( P =[ v_1\ v_2\ v_3] \), \(P^{-1}\) exists.</li>
+                    <li style="list-style-type: none;">(vi) \(P^{-1}AP = \begin{pmatrix} 1 & 0 & 0\\0 & 4 & 0\\0 & 0 & 6\end{pmatrix}\).</li>
+                    <li style="list-style-type: none;">(vii) For \(T: \mathbb{R}^3\to\mathbb{R}^3\) defined by \(T(v) = Av\), \(A = [T]_\alpha^\alpha\), for \(\alpha\) the standard basis of \(\mathbb{R}^3\).</li>
+                    <li style="list-style-type: none;">(viii) \([T]_\beta^\beta = \begin{pmatrix} 1 & 0 & 0\\0 & 4 & 0\\0 & 0 & 6\end{pmatrix}\). Call this matrix \(B\). Thus, \(T\) is <em>diagonalizable</em>.</li>
+                    <li style="list-style-type: none;">(ix) \(B = P^{-1}AP\), so that the change of basis matrix \(P\) is the matrix whose columns are the eigenvectors found above.</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, October 7</h2>
+
+            <p>We began with the following definitions.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Definitions.</span> Suppose \(V\) is a finite dimensional vector space over \(F\), \(T: V\to V\) a linear transformation and \(A\) is an \(n\times n\) matrix over \(F\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(T\) is said to be <em>diagonalizable</em> if there exists a basis \(\alpha\subseteq V\) such that \([T]_\alpha^\alpha\) is a diagonal matrix.</li>
+                    <li style="list-style-type: none;">(ii) \(A\) is said to be <em>diagonalizable</em> if there exists an invertible \(n\times n\) matrix \(P\) over \(F\) such that \(P^{-1}AP\) is a diagonal matrix.</li>
+                </ol>
+            </div>
+
+            <p>We noted that diagonalizability depends not just on \(T\) or \(A\), but also on the underlying number system \(F\) as well as the following:</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Important Fact.</span> Suppose \(T\) or \(A\) is diagonalizable with associated diagonal matrix \(D\). Then the diagonal entries of \(D\) are precisely the eigenvalues of \(T\) or \(A\) respectively. This follows since the characteristic polynomial of \(T\) or \(A\) is \(p_D(x)\) so that if \(\lambda_1, \lambda_2, \ldots, \lambda_n\) are the diagonal entries of \(D\), then</p>
+                <div class="math-display">
+                    \[p_T(x) = p_A(x) = p_D(x) = (x-\lambda_1)(x-\lambda_2)\cdots(x-\lambda_n).\]
+                </div>
+                <p>In particular, <strong><span style="color: purple;">if \(p_T(x)\) or \(p_A(x)\) fails to have a root in \(F\), then neither \(T\) nor \(A\) is diagonalizable.</span></strong> Thus, a necessary condition for \(T\) or \(A\) to be diagonalizable is that its characteristic polynomial factors over \(F\) as a product of linear polynomials.</p>
+            </div>
+
+            <p>We then discussed at length the following examples.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Examples.</span> (i) We saw in the previous lecture that \(A = \begin{pmatrix} 1 & 2 & 3\\0 & 4 & 5\\0 & 0 & 6\end{pmatrix}\) is diagonalizable. Some relevant observations here are \(p_A(x) = (x-1)(x-4)(x-6)\), each root has multiplicity one, and each eigenspace has dimension one.</p>
+
+                <p>(ii) \(A = \begin{pmatrix} 1 & 2\\0 & 1\end{pmatrix}\) is not diagonalizable over \(F\). Here we noted that \(p_A(x) = (x-1)^2\), so that 1 is a root of multiplicity two, but we saw that \(E_1\) has dimension one.</p>
+
+                <p>(iii) For \(A = \begin{pmatrix} 0 & -1\\1 & 0\end{pmatrix}\), \(p_A(x) = x^2+1\) so that if \(F = \mathbb{R}\), \(A\) does not have any eigenvalues in \(\mathbb{R}\), so that it is not diagonalizable over \(\mathbb{R}\). We then noted that over \(\mathbb{C}\), \(p_A(x) = (x-i)(x+i)\), so that over \(\mathbb{C}\), \(A\) has two distinct eigenvalues \(i, -i\) with eigenvectors \(v_1 = \begin{pmatrix} i\\1\end{pmatrix}\), \(v_2 = \begin{pmatrix} -i\\1\end{pmatrix}\), respectively. We then calculated that for \(P = [v_1\ v_2]\), \(P^{-1}AP = \begin{pmatrix} i & 0\\0 & -i\end{pmatrix}\), so that \(A\) <em>is</em> diagonalizable over \(\mathbb{C}\).</p>
+            </div>
+
+            <p>We then began a discussion of the diagonalizability of \(2\times 2\) matrices in general. We gave a detailed analysis showing the following case.</p>
+
+            <div class="definition">
+                <span class="statement-title">Case 1.</span> Suppose \(A\) is a \(2\times 2\) matrix over \(F\) with distinct eigenvalues in \(F\). Then \(A\) is diagonalizable.
+            </div>
+
+            <p>The analysis of this case relied on the fact that if \(\lambda_1, \lambda_2\) are the distinct eigenvalues of \(A\) with eigenvectors \(v_1, v_2\) respectively, then \(v_1, v_2\) are linearly independent. This latter fact will be verified in the next lecture. Given this, we saw that if \(P = [v_1\ v_2]\), then \(P^{-1}AP = \begin{pmatrix} \lambda_1 & 0\\0 & \lambda_2\end{pmatrix}\).</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Friday, October 9</h2>
+
+            <p>We continued our discussion of diagonalizability of \(2\times 2\) matrices by first reviewing the case that the \(2\times 2\) matrix \(A\) has distinct eigenvalues. We then demonstrated the missing component from the previous lecture, namely that the two eigenvectors associated to the eigenvalues are linearly independent. We then considered the case where \(A\) has a repeated eigenvalue \(\lambda\) and \(\dim E_{\lambda} = 1\), and noted that in this case \(A\) is not diagonalizable. Finally, we noted that if \(A\) has a repeated eigenvalue and \(\dim E_{\lambda} = 2\), then \(A = \begin{pmatrix} \lambda & 0\\0 & \lambda\end{pmatrix}\) is already a diagonal, in fact, scalar matrix.</p>
+
+            <p>We then gave the following definitions.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Important definitions.</span> Assume \(T: V\to V\) is a linear transformation and \(A\) is an \(n\times n\) matrix. Assume \(\lambda\in F\) is an eigenvalue of \(T\) or \(A\) and \(v\in V\) or \(v\in F^n\) is a corresponding eigenvector. Write either \(p_T(x)\) or \(p_A(x)\) in the form \((x-\lambda)^e q(x)\), with \(q(\lambda)\not= 0\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Then \(e\) is called the <em>algebraic multiplicity</em> of \(\lambda\).</li>
+                    <li style="list-style-type: none;">(ii) \(\dim E_\lambda\) is called the <em>geometric multiplicity</em> of \(\lambda\).</li>
+                </ol>
+            </div>
+
+            <p>We then stated and discussed the following major theorem, noting how the examples we have worked thus far conform to the conclusions of the theorem.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Diagonalizability theorem for matrices.</span> Let \(A\) be an \(n\times n\) matrix with entries in \(F\). Assume that \(p_A(x) = (x-\lambda_1)^{e_1}\cdots(x-\lambda_r)^{e_r}\) with each \(\lambda_i\in F\) , \(\lambda_1, \dots, \lambda_r\) distinct and \(\dim E_{\lambda_i} = e_i\), for each \(1\leq i\leq r\). Then \(A\) is diagonalizable (over \(F\)), i.e., there exists an invertible \(n\times n\) matrix \(P\) with entries in \(F\) such that \(P^{-1}AP\) is diagonal. In fact, if \(\{v_{i1}, \ldots, v_{ie_i}\}\) is a basis for \(E_{\lambda_i}\) and</p>
+                <div class="math-display">
+                    \[P = [v_{11}\ \cdots\ v_{1e_1}\ v_{21}\ \cdots\ v_{2e_2}\ \cdots\ v_{r1}\ \cdots\ v_{re_r}]\]
+                </div>
+                <p>then \(P^{-1}AP = D\), where \(D\) is the diagonal matrix with diagonal entries \(\lambda_1, \ldots, \lambda_1, \lambda_2, \ldots, \lambda_2, \ldots, \lambda_r, \ldots, \lambda_r\), where each \(\lambda_i\) is repeated \(e_i\) times.</p>
+
+                <p>Conversely, suppose \(A\) is diagonalizable over \(F\), i.e., there exists an invertible \(n\times n\) matrix \(P\) with entries in \(F\) such that \(P^{-1}AP = D\), with \(D\) as above. Then \(p_A(x) = (x-\lambda_1)^{e_1}\cdots(x-\lambda_r)^{e_r}\) and \(\dim E_{\lambda_i} = e_i\), for each \(1\leq i\leq r\).</p>
+
+                <p>In short, \(A\) is diagonalizable over \(F\) if and only if all of its eigenvalues belong to \(F\) and for each eigenvalue, its algebraic multiplicity equals its geometric multiplicity.</p>
+            </div>
+
+            <p>We ended class by noting in a couple of different ways that the matrix \(A = \begin{pmatrix} 2 & 1 & 0\\0 & 2 & 0\\0 & 0 & 3\end{pmatrix}\) is not diagonalizable.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, October 12</h2>
+
+            <p>The first thirteen minutes of class were devoted to Quiz 6. We then restated and discussed the Diagonalizability theorem from the previous lecture. We also discussed the following key components that one would use in a formal derivation of the Diagonalizability theorem.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Key Components.</span> Suppose \(A\) is an \(n\times n\) matrix over \(F\).</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Suppose \(\lambda\in F\) is an eigenvalue of \(A\) and \(p_A(x) = (x-\lambda)^e q(x)\), with \(q(\lambda)\not= 0\). Then \(\dim E_{\lambda}\leq e\). In other words, for any matrix \(A\) and eigenvalue \(\lambda\) of \(A\), the geometric multiplicity of \(\lambda\) is less than or equal to the algebraic multiplicity of \(\lambda\).</li>
+                    <li style="list-style-type: none;">(ii) Suppose \(\lambda_1, \ldots, \lambda_r\) are distinct eigenvalues of \(A\) with associated eigenvectors \(v_1, \ldots, v_r\). Then \(v_1, \ldots, v_r\) are linearly independent.</li>
+                </ol>
+            </div>
+
+            <p>We discussed in detail how (i) above works for \(5\times 5\) matrices by arguing that if \(\lambda\) has algebraic multiplicity two, then \(\dim E_{\lambda}\) cannot equal three.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, October 14</h2>
+
+            <p>We began class with the following important proposition, which justifies devoting our attention to matrices.</p>
+
+            <div class="definition">
+                <p><span class="statement-title">Important Proposition.</span> Let \(T: V\to V\) be a linear transformation from the finite dimensional vector space \(V\) to itself. The following are equivalent:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(T\) is diagonalizable, i.e., there exists a basis \(\alpha\subseteq V\) such that \([T]_\alpha^\alpha\) is a diagonal matrix.</li>
+                    <li style="list-style-type: none;">(ii) Every matrix representing \(T\) is diagonalizable (over \(F\)).</li>
+                    <li style="list-style-type: none;">(iii) Some matrix representing \(T\) is diagonalizable (over \(F\)).</li>
+                </ol>
+
+                <p style="font-style: normal;"><em>Proof.</em> (i) \(\Rightarrow\) (ii): Suppose \(T\) is diagonalizable so that \([T]_\alpha^\alpha = D\), for some basis \(\alpha\subseteq V\) and diagonal matrix \(D\) over \(F\). Suppose \(B = [T]_\beta^\beta\), for a basis \(\beta\subseteq V\). Then</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[D = [T]_\alpha^\alpha = [I_V]_\beta^\alpha\cdot[T]_\beta^\beta\cdot[I_V]_\alpha^\beta = P^{-1}BP,\]
+                </div>
+                <p style="font-style: normal;">for \(P = [I_V]_\alpha^\beta\), showing that \(B\) is diagonalizable. Since \(\beta\) was an arbitrary basis, every matrix representing \(T\) is diagonalizable.</p>
+
+                <p style="font-style: normal;">(ii) \(\Rightarrow\) (iii): This is clear, since \(T\) has at least one matrix representation.</p>
+
+                <p style="font-style: normal;">(iii) \(\Rightarrow\) (i): Suppose some matrix \(A = [T]_\alpha^\alpha\) representing \(T\) is diagonalizable over \(F\). Thus, there exists an invertible matrix \(P\) over \(F\) so that \(P^{-1}AP = D\), a diagonal matrix. Let \(\beta\subseteq V\) be a basis such that \([I_V]_\beta^\alpha = P\). In other words, if \(\alpha = \{v_1, \ldots, v_n\}\) and \(\beta = \{u_1, \ldots, u_n\}\), then \(u_j = p_{1j}v_1+\cdots+p_{nj}v_n\), where the \(j\)th column of \(P\) is \(\begin{pmatrix} p_{1j}\\\vdots\\p_{nj}\end{pmatrix}\). Thus,</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[[T]_\beta^\beta = [I_V]_\alpha^\beta\cdot[T]_\alpha^\alpha\cdot[I_V]_\beta^\alpha = P^{-1}AP = D,\]
+                </div>
+                <p style="font-style: normal;">showing that \(T\) is diagonalizable.</p>
+            </div>
+
+            <p>We then turned our attention to a standard application of diagonalizability, namely how to solve a system of first order linear differential equations, such as</p>
+            <div class="definition">
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{align*}
+                    x_1'(t) &= 3x_1(t)+x_2(t)\\
+                    x_2'(t) &= 3x_1(t)+2x_2(t).
+                    \end{align*}\]
+                </div>
+            </div>
+
+            <p>We noted that the goal is to turn the given system of equations into a system where each equation has the form \(y'(t) = \lambda y(t)\). We therefore began with an \(n\times n\) system of first order linear differential equations which we represent in matrix form</p>
+            <div class="definition">
+                <div class="math-display" style="margin: 10px 0;">
+                    \[X'(t) = AX(t),\]
+                </div>
+            </div>
+            <p>where \(A\) is an \(n\times n\) matrix over \(\mathbb{R}\), \(X(t) = \begin{pmatrix} x_1(t)\\\vdots\\x_n(t)\end{pmatrix}\) and \(X'(t) = \begin{pmatrix} x_1'(t)\\\vdots\\x_n'(t)\end{pmatrix}\). Assuming \(A\) is diagonalizable with \(P^{-1}AP = D\), a diagonal matrix with diagonal entries \(\lambda_1, \ldots, \lambda_n\), we saw that the general solution was given by</p>
+            <div class="definition">
+                <div class="math-display" style="margin: 10px 0;">
+                    \[X(t) = P\cdot\begin{pmatrix} c_1e^{\lambda_1 t}\\\vdots\\c_ne^{\lambda_n t}\end{pmatrix},\]
+                </div>
+            </div>
+            <p>where the constants \(c_i\) are determined by an initial condition of the form \(X(0) = \begin{pmatrix} a_1\\\vdots\\a_n\end{pmatrix}\). Thus, we can solve</p>
+            <div class="definition">
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{pmatrix} c_1\\\vdots\\c_n\end{pmatrix} = P^{-1}\cdot\begin{pmatrix} a_1\\\vdots\\a_n\end{pmatrix}.\]
+                </div>
+            </div>
+
+            <p>We ended class by working through the details of solving the \(2\times 2\) system given above with initial conditions \(x_1(0) = -2\) and \(x_2(0) = 1\).</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Friday, October 16</h2>
+
+            <p>Today's class was devoted to an introductory discussion of real symmetric matrices as a first step to understanding the Spectral Theorem for real symmetric matrices. We began with the following example.</p>
+
+            <div class="definition">
+                <span class="statement-title">Example.</span> \(A = \begin{pmatrix} 2 & 1\\1 & 2\end{pmatrix}\). As a prelude to the spectral theorem we saw that \(A\) has two distinct real eigenvalues and that the corresponding eigenvectors were orthogonal. Thus, \(A\) can be diagonalized by a \(2\times 2\) real, invertible matrix whose columns are orthogonal. In fact, we saw that we have \(Q^{-1}AQ = \begin{pmatrix} 1 & 0\\0 & 3\end{pmatrix}\), with \(Q = \begin{pmatrix} \frac{-1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\\\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\end{pmatrix}\), an <em>orthogonal</em> matrix.
+            </div>
+
+            <p>This led to the following definition.</p>
+
+            <div class="definition">
+                <span class="statement-title">Definition.</span> Suppose that \(Q\) is an \(n\times n\) matrix over \(\mathbb{R}\). \(Q\) is said to be an <em>orthogonal matrix</em> if its columns are mutually orthogonal and have length one. Equivalently, writing \(C_1, \ldots, C_n\) for the columns of \(Q\), we have: (i) \(C_i\cdot C_j = 0\), for \(1\leq i, j\leq n\) with \(i\not= j\) and (ii) \(C_i\cdot C_i = 1\), for all \(1\leq i\leq n\).
+            </div>
+
+            <p>We then analyzed the \(2\times 2\) case.</p>
+
+            <div class="definition">
+                <span class="statement-title">The \(2\times 2\) case for symmetric matrices over \(\mathbb{R}\).</span> Taking \(A = \begin{pmatrix} a & b\\b & c\end{pmatrix}\), we first saw that \(p_A(x)\) has two real roots and that these roots are distinct, unless \(A = \begin{pmatrix} a & 0\\0 & a\end{pmatrix}\). From there we assumed that the roots \(\lambda_1, \lambda_2\) are distinct. Taking the associated eigenvectors \(v_1, v_2\), we wanted to see that these vectors are orthogonal. Rather than computing \(E_{\lambda_1}\) and \(E_{\lambda_2}\), we verified orthogonality by using the basic fact below. From there we noted that if we set \(u_1 := \frac{1}{||v_1||}v_1\) and \(u_2 := \frac{1}{||v_2||}v_2\) and take \(Q = [u_1\ u_2]\), then \(Q\) is an orthogonal matrix and \(Q^{-1}AQ = \begin{pmatrix} \lambda_1 & 0\\0 & \lambda_2\end{pmatrix}\). That is, \(A\) is orthogonally diagonalizable, thus demonstrating the \(2\times 2\) case of the Spectral Theorem.
+            </div>
+
+            <div class="definition">
+                <span class="statement-title">Basic Fact.</span> Suppose \(B\) is a \(2\times 2\) matrix over \(\mathbb{R}\) and \(v, w\in\mathbb{R}^2\) are column vectors. Then the dot product \(Bv\cdot w = v\cdot B^{\mathrm{tr}}w\).
+            </div>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, October 21</h2>
+
+            <p>The first fifteen minutes of class were devoted to Quiz 7. We then continued our discussion of symmetric matrices by stating</p>
+
+            <div class="definition">
+                <span class="statement-title">Spectral Theorem for real symmetric matrices.</span> Let \(A\) be an \(n\times n\) matrix with entries in \(\mathbb{R}\). If \(A\) is symmetric, then \(A\) is orthogonally diagonalizable, i.e., there exists an orthogonal matrix \(Q\) such that \(Q^{-1}AQ = D\), where \(D\) is a diagonal matrix.
+            </div>
+
+            <p>We noted that the theorem above relies on the following key components.</p>
+
+            <div class="definition">
+                <span class="statement-title">Key Components.</span> Let \(A\) be a symmetric matrix over \(\mathbb{R}\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) If \(\lambda_i, \lambda_j\) are distinct eigenvalues of \(A\) with \(Av_i = \lambda_iv_i\) and \(Av_j = \lambda_jv_j\), then \(v_i\cdot v_j = 0\), i.e., \(v_i\) and \(v_j\) are orthogonal.</li>
+                    <li style="list-style-type: none;">(ii) \(A\) has all of its eigenvalues in \(\mathbb{R}\).</li>
+                    <li style="list-style-type: none;">(iii) If \(\dim E_{\lambda_i} > 1\), then \(E_{\lambda_i}\) has a basis consisting of mutually orthogonal vectors of length one. Putting all of these vectors from each eigenspace into a matrix \(Q\) gives the required orthogonal matrix.</li>
+                </ol>
+            </div>
+
+            <p>We then spent most of the rest of the class working through the following example.</p>
+
+            <div class="definition">
+                <span class="statement-title">Example.</span> We showed that the matrix \(A = \begin{pmatrix} 2 & 1 & 1\\1 & 2 & 1\\1 & 1 & 2\end{pmatrix}\) is orthogonally diagonalizable, by showing that 1, 1, 4 are the eigenvalues and
+                <div class="math-display" style="margin: 10px 0;">
+                    \[Q = \begin{pmatrix} -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{3}}\\ \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{3}}\\ 0 & -\frac{2}{\sqrt{6}} & \frac{1}{\sqrt{3}}\end{pmatrix}\]
+                </div>
+                is an orthogonal diagonalizing matrix. A crucial point was finding an orthogonal basis for \(E_1\).
+            </div>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Friday, October 23</h2>
+
+            <p>We spent the entire class discussing the \(3\times 3\) case of the Spectral Theorem stated in the previous lecture. We began with</p>
+
+            <div class="definition">
+                <span class="statement-title">Technical Observations.</span> For \(B, D, Q, C\) \(n\times n\) matrices with entries in \(\mathbb{R}\), we have:
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \((BD)^{\mathrm{tr}} = D^{\mathrm{tr}}B^{\mathrm{tr}}\).</li>
+                    <li style="list-style-type: none;">(ii) \(Q\) is orthogonal if and only if \(Q^{\mathrm{tr}} = Q^{-1}\).</li>
+                    <li style="list-style-type: none;">(iii) If \(Q\) and \(C\) are orthogonal, then \(QC\) is an orthogonal matrix.</li>
+                    <li style="list-style-type: none;">(iv) If
+                        <div class="math-display" style="margin: 10px 0;">
+                            \[B = \left(\begin{array}{c|c} b & \begin{matrix} 0 & \cdots & 0\end{matrix}\\ \hline \begin{matrix} 0\\ \vdots\\ 0\end{matrix} & B_0\end{array}\right) \quad\text{and}\quad C = \left(\begin{array}{c|c} c & \begin{matrix} 0 & \cdots & 0\end{matrix}\\ \hline \begin{matrix} 0\\ \vdots\\ 0\end{matrix} & C_0\end{array}\right),\]
+                        </div>
+                        where \(B_0, C_0\) are \((n-1)\times(n-1)\) matrices, then
+                        <div class="math-display" style="margin: 10px 0;">
+                            \[BC = \left(\begin{array}{c|c} bc & \begin{matrix} 0 & \cdots & 0\end{matrix}\\ \hline \begin{matrix} 0\\ \vdots\\ 0\end{matrix} & B_0C_0\end{array}\right).\]
+                        </div>
+                        In particular, \(B\) is symmetric if and only if \(B_0\) is symmetric, \(B\) is orthogonal if and only if \(b = \pm 1\) and \(B_0\) is orthogonal, and \(B\) is invertible if and only if \(b\not= 0\) and \(B_0\) is invertible, in which case
+                        <div class="math-display" style="margin: 10px 0;">
+                            \[B^{-1} = \left(\begin{array}{c|c} b^{-1} & \begin{matrix} 0 & \cdots & 0\end{matrix}\\ \hline \begin{matrix} 0\\ \vdots\\ 0\end{matrix} & B_0^{-1}\end{array}\right).\]
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <p>We then discussed at length:</p>
+
+            <div class="definition">
+                <span class="statement-title">Spectral Theorem for \(3\times 3\) matrices.</span> Let \(A\) be a \(3\times 3\) symmetric matrix with entries in \(\mathbb{R}\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(p_A(x)\) has degree three, and thus a root \(\lambda\in\mathbb{R}\) and an associated eigenvector \(v\in\mathbb{R}^3\).</li>
+                    <li style="list-style-type: none;">(ii) The set \(W\) of vectors orthogonal to \(v\) is a two-dimensional subspace of \(\mathbb{R}^3\). We take \(v_2, v_3\) as a basis for \(W\).</li>
+                    <li style="list-style-type: none;">(iii) \(v\cdot v_2 = 0 = v\cdot v_3\), but it may not hold that \(v_2\cdot v_3 = 0\).</li>
+                    <li style="list-style-type: none;">(iv) We choose \(v_3'\in W\) so that \(v_2\cdot v_3' = 0\). Thus, \(v, v_2, v_3'\) are mutually orthogonal.</li>
+                    <li style="list-style-type: none;">(v) Set \(u_1 := \frac{1}{||v||}v\), \(u_2 := \frac{1}{||v_2||}v_2\), \(u_3 := \frac{1}{||v_3'||}v_3'\), so that \(Q = [u_1\ u_2\ u_3]\) is an orthogonal matrix.</li>
+                    <li style="list-style-type: none;">(vi) One checks that \(Q^{-1}AQ = \begin{pmatrix} \lambda & r & h\\0 & s & i\\0 & t & j\end{pmatrix}\), for some \(r, s, t, h, i, j\in\mathbb{R}\). This follows since \(u_1, u_2, u_3\) are the columns of an invertible matrix and therefore form a basis for \(\mathbb{R}^3\).</li>
+                    <li style="list-style-type: none;">(vii) Since \(Q^{-1}AQ = Q^{\mathrm{tr}}AQ\) is symmetric, we have \(Q^{-1}AQ = \begin{pmatrix} \lambda & 0 & 0\\0 & s & t\\0 & t & j\end{pmatrix}\).</li>
+                    <li style="list-style-type: none;">(viii) Setting \(B = \begin{pmatrix} s & t\\t & j\end{pmatrix}\), then since \(B\) is symmetric, by the \(2\times 2\) case there exists an orthogonal \(2\times 2\) matrix \(C_0\) such that \(C_0^{-1}BC_0 = \begin{pmatrix} \lambda_2 & 0\\0 & \lambda_3\end{pmatrix}\), with \(\lambda_2, \lambda_3\in\mathbb{R}\).</li>
+                    <li style="list-style-type: none;">(ix) Setting \(C := \left(\begin{array}{c|c} 1 & \begin{matrix} 0 & 0\end{matrix}\\ \hline \begin{matrix} 0\\ 0\end{matrix} & C_0\end{array}\right)\) we have
+                        <div class="math-display" style="margin: 10px 0;">
+                            \[\begin{aligned} C^{-1}\left(\begin{array}{c|c} \lambda & \begin{matrix} 0 & 0\end{matrix}\\ \hline \begin{matrix} 0\\ 0\end{matrix} & B\end{array}\right)C &= \left(\begin{array}{c|c} 1 & \begin{matrix} 0 & 0\end{matrix}\\ \hline \begin{matrix} 0\\ 0\end{matrix} & C_0^{-1}\end{array}\right)\left(\begin{array}{c|c} \lambda & \begin{matrix} 0 & 0\end{matrix}\\ \hline \begin{matrix} 0\\ 0\end{matrix} & B\end{array}\right)\left(\begin{array}{c|c} 1 & \begin{matrix} 0 & 0\end{matrix}\\ \hline \begin{matrix} 0\\ 0\end{matrix} & C_0\end{array}\right)\\[6pt] &= \left(\begin{array}{c|c} \lambda & \begin{matrix} 0 & 0\end{matrix}\\ \hline \begin{matrix} 0\\ 0\end{matrix} & C_0^{-1}BC_0\end{array}\right) = \begin{pmatrix} \lambda & 0 & 0\\0 & \lambda_2 & 0\\0 & 0 & \lambda_3\end{pmatrix},\end{aligned}\]
+                        </div>
+                        since \(C^{-1} = \left(\begin{array}{c|c} 1 & \begin{matrix} 0 & 0\end{matrix}\\ \hline \begin{matrix} 0\\ 0\end{matrix} & C_0^{-1}\end{array}\right)\).
+                    </li>
+                    <li style="list-style-type: none;">(x) Taking \(H = QC\), we have that \(H\) is orthogonal and
+                        <div class="math-display" style="margin: 10px 0;">
+                            \[H^{-1}AH = (QC)^{-1}A(QC) = C^{-1}(Q^{-1}AQ)C = C^{-1}\left(\begin{array}{c|c} \lambda & \begin{matrix} 0 & 0\end{matrix}\\ \hline \begin{matrix} 0\\ 0\end{matrix} & B\end{array}\right)C = \begin{pmatrix} \lambda & 0 & 0\\0 & \lambda_2 & 0\\0 & 0 & \lambda_3\end{pmatrix}.\]
+                        </div>
+                    </li>
+                </ol>
+                Thus, \(A\) is orthogonally diagonalizable.
+            </div>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Monday, October 26</h2>
+
+            <p>The first thirteen minutes of class were devoted to Quiz 8. We then reviewed the basic properties of the dot product in \(\mathbb{R}^3\), noting that for vectors \(v, w\in\mathbb{R}^3\) and \(\lambda\in\mathbb{R}\),</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) \(v\cdot w = w\cdot v\).</li>
+                <li style="list-style-type: none;">(ii) \((v_1+v_2)\cdot w = v_1\cdot w + v_2\cdot w\) and \(v\cdot(w_1+w_2) = v\cdot w_1 + v\cdot w_2\).</li>
+                <li style="list-style-type: none;">(iii) \((\lambda v)\cdot w = \lambda(v\cdot w) = v\cdot(\lambda w)\).</li>
+                <li style="list-style-type: none;">(iv) \(v\cdot v\geq 0\) and \(v\cdot v = 0\) if and only if \(v = \vec{0}\).</li>
+            </ol>
+
+            <p>Two further properties were noted:</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(v) \(||v|| = \sqrt{v\cdot v}\), where \(||v||\) denotes the length of \(v\).</li>
+                <li style="list-style-type: none;">(vi) The angle between \(v, w\) is given by \(\cos^{-1}\left(\frac{v\cdot w}{||v||\,||w||}\right)\), so that \(v\cdot w = 0\) if and only if \(v\) and \(w\) are orthogonal.</li>
+            </ol>
+
+            <p>We then defined the dot product of vectors \(v = (a_1, \ldots, a_n)\) and \(w = (b_1, \ldots, b_n)\) in \(\mathbb{R}^n\) as</p>
+            <div class="math-display">
+                \[v\cdot w := a_1b_1+\cdots+a_nb_n,\]
+            </div>
+            <p>and similarly if we take column vectors in \(\mathbb{R}^n\). We then noted (but did not prove) that properties (i)–(vi) hold for the dot product in \(\mathbb{R}^n\). This led to the following definitions.</p>
+
+            <div class="definition">
+                <span class="statement-title">Definitions.</span> Let \(V\) be a vector space over \(\mathbb{R}\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(A) A function from \(V\times V\) to \(\mathbb{R}\) taking the pair of vectors \((v,w)\) to the real number \(\langle v, w\rangle\) is an <em>inner product</em> on \(V\) if it satisfies properties (i)–(iv) above, namely, for all \(v, w\in V\) and \(\lambda\in\mathbb{R}\),
+                        <ol style="list-style-type: none; padding-left: 20px;">
+                            <li style="list-style-type: none;">(i) \(\langle v, w\rangle = \langle w, v\rangle\).</li>
+                            <li style="list-style-type: none;">(ii) \(\langle v_1+v_2, w\rangle = \langle v_1, w\rangle + \langle v_2, w\rangle\).</li>
+                            <li style="list-style-type: none;">(iii) \(\langle\lambda v, w\rangle = \lambda\langle v, w\rangle = \langle v, \lambda w\rangle\).</li>
+                            <li style="list-style-type: none;">(iv) \(\langle v, v\rangle\geq 0\) and \(\langle v, v\rangle = 0\) if and only if \(v = \vec{0}\).</li>
+                        </ol>
+                    </li>
+                    <li style="list-style-type: none;">(B) The <em>length</em> \(||v||\) of the vector \(v\) is given by \(\sqrt{\langle v, v\rangle}\).</li>
+                    <li style="list-style-type: none;">(C) The <em>angle</em> between non-zero vectors \(v, w\in V\) is given by \(\cos^{-1}\left(\frac{\langle v, w\rangle}{||v||\,||w||}\right)\). In particular, \(v\) and \(w\) are orthogonal if \(\langle v, w\rangle = 0\).</li>
+                </ol>
+            </div>
+
+            <p>We ended class by noting that the dot product on \(\mathbb{R}^n\) is an inner product and that for \(V\), the vector space of real polynomials of degree less than \(n\), \(\langle f(x), g(x)\rangle := \int_{-1}^1 f(x)\cdot g(x)\ dx\) defines an inner product on \(V\). We also noted, but did not fully verify, that if \(V\) is the vector space of real \(2\times 2\) matrices, then \(\langle A, B\rangle := \mathrm{tr}(A^tB)\), for all \(A, B\in V\), is an inner product on \(V\).</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, October 28</h2>
+
+            <p>We continued our discussion of inner products by reviewing the definition given in the previous lecture. We then considered the case \(V\) is the set of \(2\times 2\) matrices over \(\mathbb{R}\) with inner product \(\langle A, B\rangle = \mathrm{tr}(A^tB)\). We verified properties (i), (iv) in the definition of inner product and noted that property (iv) fails if we attempt to define \(\langle A, B\rangle = \mathrm{tr}(AB)\).</p>
+
+            <p>We then gave the following</p>
+
+            <div class="definition">
+                <span class="statement-title">Definitions.</span> Let \(V\) be a vector space over \(\mathbb{R}\) with inner product \(\langle\ ,\ \rangle\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) The set of vectors \(\{v_1, \ldots, v_r\}\subseteq V\) is an <em>orthogonal set</em> if \(\langle v_i, v_j\rangle = 0\), for all \(v_i\not= v_j\).</li>
+                    <li style="list-style-type: none;">(ii) The set of vectors \(\{u_1, \ldots, u_r\}\) is <em>orthonormal</em> if it is orthogonal and \(||u_j|| = 1\), for all \(1\leq j\leq r\).</li>
+                </ol>
+            </div>
+
+            <p>With these definitions in hand, we were able to establish the following:</p>
+
+            <div class="definition">
+                <span class="statement-title">Two important facts.</span> Let \(V\) be a real vector space with an inner product.
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) If \(\{v_1, \ldots, v_r\}\) is an orthogonal subset of \(V\) consisting of non-zero vectors, then \(v_1, \ldots, v_r\) are linearly independent.</li>
+                    <li style="list-style-type: none;">(ii) If \(\{u_1, \ldots, u_n\}\) is an orthonormal basis for \(V\) and \(v\in V\), then \(v = \langle v, u_1\rangle u_1+\cdots+\langle v, u_n\rangle u_n\).</li>
+                </ol>
+            </div>
+
+            <p>We ended class by observing that \(u_1 := \frac{1}{\sqrt{2}}\begin{pmatrix} -1\\1\\0\end{pmatrix}\), \(u_2 := \frac{1}{\sqrt{3}}\begin{pmatrix} 1\\1\\1\end{pmatrix}\), \(u_3 := \frac{1}{\sqrt{6}}\begin{pmatrix} 1\\1\\-2\end{pmatrix}\) is an orthonormal basis for \(\mathbb{R}^3\) and using Fact (ii) above to quickly find \(x, y, z\in\mathbb{R}\) such that \(\begin{pmatrix} 2\\7\\13\end{pmatrix} = xu_1+yu_2+zu_3\).</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Friday, October 30</h2>
+
+            <p>We began by stating the following theorem.</p>
+
+            <div class="definition">
+                <span class="statement-title">Theorem.</span> Let \(V\) be a finite dimensional vector space with an inner product \(\langle\ ,\ \rangle\). Then \(V\) has an orthonormal basis.
+            </div>
+
+            <p>We discussed at length the Gram-Schmidt process, which is the tool for finding an orthogonal basis. We began the discussion by seeing how to start with two linearly independent vectors \(v_1, v_2\) and construct orthogonal vectors \(w_1, w_2\) so that \(\mathrm{Span}\{v_1, v_2\} = \mathrm{Span}\{w_1, w_2\}\). We then stated the:</p>
+
+            <div class="definition">
+                <span class="statement-title">Gram-Schmidt Process.</span> Let \(V\) be a vector space with inner product \(\langle\ ,\ \rangle\) and suppose \(\{v_1, \ldots, v_r\}\) is a linearly independent set of vectors. Then there exists an orthogonal set of vectors \(\{w_1, \ldots, w_r\}\) such that \(\mathrm{Span}\{w_1, \ldots, w_r\} = \mathrm{Span}\{v_1, \ldots, v_r\}\). Moreover, the vectors \(w_1, \ldots, w_r\) can be constructed inductively as follows:
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(w_1 := v_1\).</li>
+                    <li style="list-style-type: none;">(ii) If \(w_1, \ldots, w_i\) have been constructed so that \(\mathrm{Span}\{w_1, \ldots, w_i\} = \mathrm{Span}\{v_1, \ldots, v_i\}\) and \(w_1, \ldots, w_i\) are mutually orthogonal, then taking
+                        <div class="math-display" style="margin: 10px 0;">
+                            \[w_{i+1} = v_{i+1} - \frac{\langle v_{i+1}, w_1\rangle}{\langle w_1, w_1\rangle}\cdot w_1 - \cdots - \frac{\langle v_{i+1}, w_i\rangle}{\langle w_i, w_i\rangle}\cdot w_i,\]
+                        </div>
+                        we have that \(\mathrm{Span}\{w_1, \ldots, w_{i+1}\} = \mathrm{Span}\{v_1, \ldots, v_{i+1}\}\) and \(\{w_1, \ldots, w_{i+1}\}\) is an orthogonal set of vectors.
+                    </li>
+                </ol>
+            </div>
+
+            <p>We verified the formula above for the case \(r = 3\) and then applied it to find an orthonormal basis for \(V\), starting with \(\{1, x, x^2\}\), in the case \(V\) is the space of real polynomials of degree less than or equal to two and \(\langle f(x), g(x)\rangle = \int_{-1}^1 f(x)\cdot g(x)\ dx\).</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 2</h2>
+
+            <p>The first twelve minutes of class were devoted to Quiz 9. We spent the rest of the class discussing and working an example illustrating the singular value decomposition. We began with the following example.</p>
+
+            <div class="definition">
+                <span class="statement-title">Example.</span> For \(A = \begin{pmatrix} 1 & 0\\1 & 1\\0 & 1\end{pmatrix}\), we found orthogonal matrices \(Q, P\) and a pseudo-diagonal matrix \(\Sigma\) such that \(A = Q\Sigma P^t\), as follows.
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) We noted that \(A^tA = \begin{pmatrix} 2 & 1\\1 & 2\end{pmatrix}\) is a real symmetric matrix with eigenvalues 3, 1. We noted \(A^tA\) is orthogonally diagonalizable.</li>
+                    <li style="list-style-type: none;">(ii) We found an orthonormal basis \(v_1 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1\\1\end{pmatrix}\) for \(E_3\) and an orthonormal basis \(v_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1\\-1\end{pmatrix}\) for \(E_1\) and set \(P = [v_1\ v_2]\), an orthogonal matrix.</li>
+                    <li style="list-style-type: none;">(iii) We noted that \(\sqrt{3}\) and \(\sqrt{1} = 1\) are called the <em>singular values</em> of \(A\).</li>
+                    <li style="list-style-type: none;">(iv) We set \(u_1 = \frac{1}{\sqrt{3}}Av_1 = \frac{1}{\sqrt{6}}\begin{pmatrix} 1\\2\\1\end{pmatrix}\), \(u_2 = \frac{1}{1}Av_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1\\0\\-1\end{pmatrix}\) and found \(u_3 = \frac{1}{\sqrt{3}}\begin{pmatrix} 1\\-1\\1\end{pmatrix}\), so that \(u_1, u_2, u_3\) is an orthonormal basis for \(\mathbb{R}^3\).</li>
+                    <li style="list-style-type: none;">(v) We set \(Q = [u_1\ u_2\ u_3]\) and \(\Sigma = \begin{pmatrix} \sqrt{3} & 0\\0 & 1\\0 & 0\end{pmatrix}\).</li>
+                    <li style="list-style-type: none;">(vi) We saw that \(AP = Q\Sigma\), which gives \(A = Q\Sigma P^t\), as required.</li>
+                </ol>
+            </div>
+
+            <p>We then stated the</p>
+
+            <div class="definition">
+                <span class="statement-title">Singular Value Decomposition.</span> Let \(A\) be an \(m\times n\) matrix with entries in \(\mathbb{R}\). Then over \(\mathbb{R}\) there exists an orthogonal \(m\times m\) matrix \(Q\), an orthogonal \(n\times n\) matrix \(P\), and an \(m\times n\) diagonal matrix \(\Sigma\) such that \(A = Q\Sigma P^t\) and the non-zero diagonal entries of \(\Sigma\) are real numbers \(\sigma_1\geq\sigma_2\geq\cdots\geq\sigma_r > 0\), where \(r\) is the rank of \(A\). The real numbers \(\sigma_1, \ldots, \sigma_r\) are called the <em>singular values of \(A\)</em>.
+            </div>
+
+            <p>After stating the SVD, we had a lengthy discussion concerning the following comments:</p>
+
+            <div class="definition">
+                <span class="statement-title">Comments on the SVD.</span> In the notation as above,
+                <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) \(r = \mathrm{rank}(A)\), where the rank of a matrix is the number of pivots in its RREF, or equivalently the dimension of the row space of the matrix.</li>
+                <li style="list-style-type: none;">(ii) The SVD gives a <em>pseudo-diagonalization</em>: \(Q^{-1}AP = \Sigma\).</li>
+                <li style="list-style-type: none;">(iii) The SVD is obtained by applying the Spectral Theorem to either \(A^tA\) or \(AA^t\).</li>
+                <li style="list-style-type: none;">(iv) An orthogonal matrix corresponds to either a reflection or rotation. This is because \((Pv)\cdot(Pw) = v\cdot w\) for column vectors \(v, w\) and orthogonal matrix \(P\). In particular, if \(P\) is an orthogonal \(2\times 2\) matrix over \(\mathbb{R}\), then either \(P = \begin{pmatrix} \cos\theta & -\sin\theta\\\sin\theta & \cos\theta\end{pmatrix}\), which gives a rotation counter-clockwise through an angle of \(\theta\), or \(P = \begin{pmatrix} \cos\theta & \sin\theta\\\sin\theta & -\cos\theta\end{pmatrix}\), which gives a reflection about a line making an angle of \(\frac{\theta}{2}\) with the \(x\)-axis.</li>
+                <li style="list-style-type: none;">(v) Thus, multiplication by <strong>any</strong> \(m\times n\) matrix \(A\) gives a linear transformation from \(\mathbb{R}^n\to\mathbb{R}^m\) which is a rotation or reflection of \(\mathbb{R}^n\), followed by an elongation, followed by a reflection or rotation of \(\mathbb{R}^m\). Pictorially we have</li>
+                </ol>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{CD} \mathbb{R}^n @>{A}>> \mathbb{R}^m\\ @V{P^t}VV @AA{Q}A\\ \mathbb{R}^n @>{\Sigma}>> \mathbb{R}^m. \end{CD}\]
+                </div>
+            </div>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, November 4</h2>
+
+            <p>We began class by re-stating the Singular Value Decomposition theorem and the comments after it, including</p>
+
+            <div class="definition">
+                <span class="statement-title">Comments continued.</span> Maintaining the notation from the comments in the previous lecture, we have
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(vi) \(A\) has a <em>pseudo-inverse</em> \(A^+\): We set \(\Sigma^+\) to be the \(n\times m\) pseudo-diagonal matrix with \(\sigma_1^{-1}, \ldots, \sigma_r^{-1}\) down its diagonal, and \(A^+ := P\Sigma^+Q^t\), where \(A = Q\Sigma P^t\). Now consider the system \(AX = B\) of \(m\) equations in \(n\) unknowns and set \(X_0 = A^+B\). When the system has infinitely many solutions, \(X_0\) is the solution with \(||X_0||\) minimal among all solutions. When the system does not have a solution, \(X_0\) is the <em>best approximation</em> to a solution in the sense that \(||AX_0-B||\) is minimal among all values \(||Av-B||\), with \(v\in\mathbb{R}^n\). In other words, \(X_0\) solves the <em>least squares</em> problem of finding the minimum value of \(||AX-B||^2\).</li>
+                    <li style="list-style-type: none;">(vii) Other applications of the SVD include: data compression, image restoration and noise removal.</li>
+                </ol>
+            </div>
+
+            <p>We then presented and discussed</p>
+
+            <div class="definition">
+                <span class="statement-title">Steps to the SVD.</span> Let \(A\) be an \(m\times n\) matrix with entries in \(\mathbb{R}\) and set \(r = \mathrm{rank}\,A\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">1. Starting with \(A^tA\), which is symmetric, let \(\lambda_1\geq\cdots\geq\lambda_r > 0\) be the non-zero eigenvalues of \(A^tA\). Note that properties of \(A^tA\) guarantee that its eigenvalues are non-negative.</li>
+                    <li style="list-style-type: none;">2. Let \(P\) be an orthogonal matrix diagonalizing \(A^tA\), so that \(P^{-1}(A^tA)P\) has diagonal entries \(\lambda_1, \lambda_2, \ldots, \lambda_r, 0, \ldots, 0\), in order.</li>
+                    <li style="list-style-type: none;">3. For \(1\leq i\leq r\), set \(\sigma_i = \sqrt{\lambda_i}\), so that \(\sigma_1, \ldots, \sigma_r\) are the <em>singular values of \(A\)</em>.</li>
+                    <li style="list-style-type: none;">4. For \(1\leq i\leq r\), set \(u_i := \frac{1}{\sigma_i}Av_i\), where \(v_1, \ldots, v_r\) are the first \(r\) columns of \(P\).</li>
+                    <li style="list-style-type: none;">5. \(u_1, \ldots, u_r\) is an orthonormal system. Why: \(v_i, v_j\) are orthogonal, therefore \(u_i, u_j\) are orthogonal. And
+                        <div class="math-display" style="margin: 10px 0;">
+                            \[u_i\cdot u_i = \left(\frac{1}{\sigma_i}Av_i\right)\cdot\left(\frac{1}{\sigma_i}Av_i\right) = \frac{1}{\sigma_i^2}(Av_i\cdot Av_i) = \frac{1}{\lambda_i}(v_i\cdot A^tAv_i) = \frac{1}{\lambda_i}(v_i\cdot\lambda_iv_i) = \frac{\lambda_i}{\lambda_i}(v_i\cdot v_i) = 1.\]
+                        </div>
+                        Extend (via Gram-Schmidt, if necessary) \(u_1, \ldots, u_r\) to an orthonormal basis \(u_1, \ldots, u_r, u_{r+1}, \ldots, u_m\) for \(\mathbb{R}^m\).
+                    </li>
+                    <li style="list-style-type: none;">6. Set \(Q = [u_1\ \cdots\ u_m]\) and let \(\Sigma\) be the \(m\times n\) pseudo-diagonal matrix with diagonal entries \(\sigma_1, \ldots, \sigma_r, 0, \ldots, 0\). Then \(A = Q\Sigma P^t\).</li>
+                </ol>
+            </div>
+
+            <p>We followed this with the</p>
+
+            <div class="definition">
+                <span class="statement-title">Important Remark.</span> We can also find an SVD for \(A\) by starting with the symmetric matrix \(AA^t\). One employs the six steps above, but with the following minor changes: (a) In Step 4, we set \(u_i = \frac{1}{\sigma_i}A^tv_i\) and (b) In Step 6, we obtain \(A = P\Sigma Q^t\).
+            </div>
+
+            <p>We ended class by finding the SVD of \(A = \begin{pmatrix} -1 & 1 & 0\\0 & 0 & 2\end{pmatrix}\) by starting with \(AA^t\). This led to \(P = \begin{pmatrix} 0 & 1\\1 & 0\end{pmatrix}\), \(Q = \begin{pmatrix} 0 & -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\\ 0 & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\\ 1 & 0 & 0\end{pmatrix}\) and</p>
+            <div class="math-display">
+                \[A = \begin{pmatrix} -1 & 1 & 0\\0 & 0 & 2\end{pmatrix} = \begin{pmatrix} 0 & 1\\1 & 0\end{pmatrix}\begin{pmatrix} 2 & 0 & 0\\0 & \sqrt{2} & 0\end{pmatrix}\begin{pmatrix} 0 & 0 & 1\\-\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0\\\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0\end{pmatrix} = P\Sigma Q^t.\]
+            </div>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Friday, November 6</h2>
+
+            <p>Professor Dao covered the following properties of complex numbers.</p>
+
+            <div class="definition">
+                <span class="statement-title">Arithmetic of complex numbers.</span> In what follows, \(\mathbb{C}\) denotes the complex numbers, and vectors \(v, w\), etc., will be column vectors in \(\mathbb{C}^2\). Matrices will be \(2\times 2\) matrices with entries in \(\mathbb{C}\).
+
+                <p>1. If \(z = x+iy\in\mathbb{C}\), then \(\overline{z} = x-yi\) is its conjugate. If \(v = \begin{pmatrix} a\\b\end{pmatrix}\in\mathbb{C}^2\), then \(\overline{v} = \begin{pmatrix} \overline{a}\\\overline{b}\end{pmatrix}\) and if \(A = \begin{pmatrix} a & c\\b & d\end{pmatrix}\), then \(\overline{A} = \begin{pmatrix} \overline{a} & \overline{c}\\\overline{b} & \overline{d}\end{pmatrix}\). Moreover the following properties hold:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(\overline{xy+zw} = \bar{x}\bar{y}+\bar{z}\overline{w}\), for \(x, y, z, w\in\mathbb{C}\).</li>
+                    <li style="list-style-type: none;">(ii) \(\overline{Av} = \bar{A}\bar{v}\).</li>
+                    <li style="list-style-type: none;">(iii) \(\overline{AB} = \bar{A}\bar{B}\), for \(2\times 2\) matrices \(A, B\).</li>
+                </ol>
+
+                <p>2. For \(v = \begin{pmatrix} z_1\\z_2\end{pmatrix}\) and \(w = \begin{pmatrix} t_1\\t_2\end{pmatrix}\), the <em>dot product</em> is defined by \(v\cdot w = z_1\overline{t_1}+z_2\overline{t_2}\). As a matrix product, we have \(v\cdot w = v^t\overline{w}\). The following properties hold:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(v\cdot w = \overline{w}\cdot\overline{v}\), equivalently, \(w\cdot v = \overline{v}\cdot\overline{w}\).</li>
+                    <li style="list-style-type: none;">(ii) \((v_1+v_2)\cdot w = (v_1\cdot w)+(v_2\cdot w)\) and \(v\cdot(w_1+w_2) = (v\cdot w_1)+(v\cdot w_2)\).</li>
+                    <li style="list-style-type: none;">(iii) For \(\lambda\in\mathbb{C}\), \((\lambda v)\cdot w = \lambda(v\cdot w)\) and \(v\cdot(\lambda w) = \overline{\lambda}(v\cdot w)\).</li>
+                    <li style="list-style-type: none;">(iv) \(v\cdot v\) is a real number greater than or equal to 0 and equals 0 if and only if \(v = \vec{0}\).</li>
+                </ol>
+
+                <p>For \(v\in\mathbb{C}^2\), its length \(||v||\) is defined by \(||v|| = \sqrt{v\cdot v}\).</p>
+
+                <p>3. For the \(2\times 2\) matrix \(A\), the <em>adjoint</em> of \(A\), denoted \(A^*\), is the conjugate transpose of \(A\), i.e., \(A^* = (\overline{A})^t = \overline{A^t}\). It follows that \(Av\cdot w = v\cdot A^*w\). To see this:</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[Av\cdot w = (Av)^t\overline{w}\ (\text{matrix product}) = (v^tA^t)\overline{w} = v^t(A^t\overline{w}) = v^t\overline{A^*w} = v\cdot A^*w.\]
+                </div>
+
+                <p>4. \(A\) is said to be self-adjoint if \(A^* = A\). This is the complex version of a symmetric matrix. Thus, if \(A\) is self-adjoint, then \((Av)\cdot w = v\cdot(Aw)\).</p>
+            </div>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 9</h2>
+
+            <p>We began by discussing the following key facts that make the SVD work, and give the same answer starting with \(A^tA\) or \(AA^t\).</p>
+
+            <div class="definition">
+                <span class="statement-title">Key Facts that make SVD work.</span> Let \(A\) be an \(m\times n\) matrix with coefficients in \(\mathbb{R}\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) The eigenvalues of \(A^tA\) and \(AA^t\) are real numbers greater than or equal to zero.</li>
+                    <li style="list-style-type: none;">(ii) \(A^tA\) and \(A\) have the same null space. Similarly, \(AA^t\) and \(A^t\) have the same null space.</li>
+                    <li style="list-style-type: none;">(iii) \(A^tA\) and \(AA^t\) have the same non-zero eigenvalues with corresponding algebraic multiplicities equal.</li>
+                </ol>
+            </div>
+
+            <p>We ended class by continuing with the example \(A = \begin{pmatrix} -1 & 1 & 0\\0 & 0 & 2\end{pmatrix}\) from Wednesday's lecture of last week. We first calculated \(A^+ = \begin{pmatrix} -\frac{1}{2} & 0\\\frac{1}{2} & 0\\0 & \frac{1}{2}\end{pmatrix}\). We noted that the system \(A\begin{pmatrix} x\\y\\z\end{pmatrix} = \begin{pmatrix} 2\\3\end{pmatrix}\) has infinitely many solutions. We calculated that \(A^+\begin{pmatrix} 2\\3\end{pmatrix}\) is a solution which has length \(\sqrt{4.25}\) and noted this length is smaller than a few other (more or less) randomly selected solutions.</p>
+
+            <p>We then considered the overdetermined system \(B\begin{pmatrix} x\\y\end{pmatrix} = \begin{pmatrix} 6\\3\\0\end{pmatrix}\), where \(B = A^t = \begin{pmatrix} -1 & 0\\1 & 0\\0 & 2\end{pmatrix}\). This system has no solutions, since the first two equations give \(-x = 6\) and \(x = 3\). Noting that \(B^+ = (A^+)^t = \begin{pmatrix} -\frac{1}{2} & \frac{1}{2} & 0\\0 & 0 & \frac{1}{2}\end{pmatrix}\) (since \(A = P\Sigma Q^t\) from Wednesday's lecture, \(B = A^t = Q\Sigma^tP^t\) is an SVD of \(B\), so \(B^+ = P(\Sigma^t)^+Q^t = P(\Sigma^+)^tQ^t = (Q\Sigma^+P^t)^t = (A^+)^t\)), we calculated \(X_0 = B^+\begin{pmatrix} 6\\3\\0\end{pmatrix} = \begin{pmatrix} -\frac{3}{2}\\0\end{pmatrix}\). Then we saw that \(BX_0 = \begin{pmatrix} \frac{3}{2}\\-\frac{3}{2}\\0\end{pmatrix}\) and \(\left|\left|BX_0 - \begin{pmatrix} 6\\3\\0\end{pmatrix}\right|\right| = \frac{9}{\sqrt{2}}\). Taking \(v = \begin{pmatrix} 1\\-1\end{pmatrix}\), we saw that \(\left|\left|Bv - \begin{pmatrix} 6\\3\\0\end{pmatrix}\right|\right| = \sqrt{57}\approx 7.55 > 6.36\approx\frac{9}{\sqrt{2}}\), as expected.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, November 11</h2>
+
+            <p>The class worked in groups on the practice problems for Exam 2.</p>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Friday, November 13</h2>
+
+            <p>Exam 2.</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 16</h2>
+
+            <p>We began class with the following question: What form should the spectral theorem take over \(\mathbb{C}\)? Before addressing this, we briefly reviewed some of the properties of the dot product over \(\mathbb{C}\) covered in the lecture of Friday, November 6. We also noted the following:</p>
+
+            <div class="definition">
+                <span class="statement-title">Properties of the adjoint.</span> For an \(n\times n\) matrix \(A\) over \(\mathbb{C}\), the adjoint of \(A\), denoted \(A^*\), is the matrix defined by \(A^* = (\overline{A})^t = \overline{A^t}\), i.e., the adjoint of \(A\) is the <em>conjugate transpose</em> of \(A\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \((A^*)^* = A\).</li>
+                    <li style="list-style-type: none;">(ii) \((AB)^* = B^*A^*\), for \(B\) an \(n\times n\) matrix over \(\mathbb{C}\).</li>
+                    <li style="list-style-type: none;">(iii) \((Av)\cdot w = v\cdot(A^*w)\), for \(v, w\in\mathbb{C}^n\).</li>
+                    <li style="list-style-type: none;">(iv) For the complex \(n\times n\) matrix \(Q\), the following are equivalent:
+                        <ol style="list-style-type: none; padding-left: 20px;">
+                            <li style="list-style-type: none;">(a) \(Q^* = Q^{-1}\).</li>
+                            <li style="list-style-type: none;">(b) If the columns of \(Q\) are \(C_1, \ldots, C_n\), then \(C_i\cdot C_j = 0\), if \(i\not= j\) and \(C_i\cdot C_i = 1\), for \(1\leq i\leq n\).</li>
+                        </ol>
+                    </li>
+                </ol>
+            </div>
+
+            <p>We noted that for \(Q\) in (iv), \(Q\) is the complex version of an orthogonal matrix. We will continue to use this term, even though it is not common practice. The standard term for such \(Q\) is <em>unitary</em>. Likewise, though we will say that such a matrix orthogonally diagonalizes \(A\) in the complex sense if \(Q^{-1}AQ\) is diagonal, or \(Q^*AQ\) is diagonal, the standard terminology is that \(Q\) <em>unitarily diagonalizes</em> \(A\). I think that for our class, the fewer terms we have to memorize, the better.</p>
+
+            <p>We then gave the following definition, followed by the first version of the spectral theorem over the complex numbers.</p>
+
+            <div class="definition">
+                <span class="statement-title">Definition.</span> Let \(A\) be an \(n\times n\) matrix with entries in \(\mathbb{C}\). Then \(A\) is <em>self-adjoint</em> if \(A^* = A\).
+            </div>
+
+            <div class="definition">
+                <span class="statement-title">Complex Spectral Theorem (first version).</span> Let \(A\) be an \(n\times n\) self-adjoint matrix with entries in \(\mathbb{C}\). Then \(A\) is orthogonally diagonalizable in the complex sense, i.e., there exists an \(n\times n\) matrix \(Q\) over \(\mathbb{C}\) such that \(Q^{-1} = Q^*\) and \(Q^{-1}AQ = D\), a diagonal matrix.
+            </div>
+
+            <p>We ended class by working through the following example.</p>
+
+            <div class="definition">
+                <span class="statement-title">Example.</span> Let \(A = \begin{pmatrix} 0 & i\\-i & 0\end{pmatrix}\).
+
+                <p>1. \(A\) is self-adjoint: Conjugating every entry of \(A\) gives \(\begin{pmatrix} 0 & -i\\ i & 0\end{pmatrix}\), and transposing gives</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[A^* = \overline{A}^{\,T} = \begin{pmatrix} 0 & i\\ -i & 0\end{pmatrix} = A.\]
+                </div>
+                <p>So \(A\) is self-adjoint. By the Spectral Theorem, every self-adjoint matrix is complex orthogonally diagonalizable.</p>
+
+                <p><em>Remark.</em> \(A\) is <em>not</em> symmetric in the ordinary sense, since \(A^T = -A\). This is why over \(\mathbb{C}\) we use \(A^*\) rather than \(A^T\).</p>
+
+                <p>2. Eigenvalues:</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\det(xI_2-A) = \det\begin{pmatrix} x & -i\\ i & x\end{pmatrix} = x^2-(i)(-i) = x^2+i^2 = x^2-1.\]
+                </div>
+                <p>So the eigenvalues are \(\lambda = 1\) and \(\lambda = -1\), listed in the order they will appear in \(D\).</p>
+
+                <p>3. Eigenspaces: For each eigenvalue \(\lambda\), the eigenspace is \(E_\lambda = \operatorname{Nul}(A-\lambda I)\). We find a basis for it by row reducing \(A-\lambda I\).</p>
+
+                <p>For \(E_1\), row reduce \(A-I\):</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{aligned} \begin{pmatrix} -1 & i\\ -i & -1\end{pmatrix} &\xrightarrow{\;R_1\,\to\,-R_1\;} \begin{pmatrix} 1 & -i\\ -i & -1\end{pmatrix}\\ &\xrightarrow{\;R_2\,\to\,R_2+iR_1\;} \begin{pmatrix} 1 & -i\\ -i+i\cdot 1 & -1+i(-i)\end{pmatrix} = \begin{pmatrix} 1 & -i\\ 0 & 0\end{pmatrix}.\end{aligned}\]
+                </div>
+                <p>The vector \(v_1 = \begin{pmatrix} i\\1\end{pmatrix}\) is clearly a basis for \(E_1\).</p>
+
+                <p>For \(E_{-1}\), row reduce \(A+(1)I\):</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{pmatrix} 1 & i\\ -i & 1\end{pmatrix} \xrightarrow{\;R_2\,\to\,R_2+iR_1\;} \begin{pmatrix} 1 & i\\ -i+i\cdot 1 & 1+i\cdot i\end{pmatrix} = \begin{pmatrix} 1 & i\\ 0 & 0\end{pmatrix}.\]
+                </div>
+                <p>Clearly \(v_2 = \begin{pmatrix} i\\-1\end{pmatrix}\) is a basis for \(E_{-1}\).</p>
+
+                <p>4. Orthogonality and normalization: We use the standard inner product on \(\mathbb{C}^2\), \(\langle u, v\rangle = \sum_k u_k\overline{v_k}\).</p>
+                <ul>
+                    <li>\(\langle v_1, v_2\rangle = i\cdot\overline{i} + 1\cdot\overline{(-1)} = i(-i) + 1\cdot(-1) = 1-1 = 0\), so \(v_1\) and \(v_2\) are orthogonal.</li>
+                    <li>\(\|v_1\| = \sqrt{\langle v_1, v_1\rangle} = \sqrt{i\cdot\overline{i} + 1\cdot\overline{1}}\)<br>\(\phantom{\|v_1\|} = \sqrt{i(-i)+1} = \sqrt{1+1} = \sqrt{2}\).</li>
+                    <li>\(\|v_2\| = \sqrt{\langle v_2, v_2\rangle} = \sqrt{i\cdot\overline{i} + (-1)\cdot\overline{(-1)}}\)<br>\(\phantom{\|v_2\|} = \sqrt{i(-i)+(-1)(-1)} = \sqrt{1+1} = \sqrt{2}\).</li>
+                </ul>
+                <p>Dividing each vector by \(\sqrt{2}\) gives an orthonormal eigenbasis:</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[u_1 = \frac{1}{\sqrt{2}}\begin{pmatrix} i\\ 1\end{pmatrix},\qquad u_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} i\\ -1\end{pmatrix}.\]
+                </div>
+
+                <p>5. The complex orthogonal matrix \(U\): Using the orthonormal eigenvectors as columns,</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[U = \frac{1}{\sqrt{2}}\begin{pmatrix} i & i\\ 1 & -1\end{pmatrix}.\]
+                </div>
+                <p>To find \(U^*\), conjugate every entry to get \(\begin{pmatrix} -i & -i\\ 1 & -1\end{pmatrix}\), then transpose:</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[U^* = \frac{1}{\sqrt{2}}\begin{pmatrix} -i & 1\\ -i & -1\end{pmatrix}.\]
+                </div>
+
+                <p>6. Check that \(U^*AU = D\): First,</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{aligned} AU &= \frac{1}{\sqrt{2}}\begin{pmatrix} 0 & i\\ -i & 0\end{pmatrix}\begin{pmatrix} i & i\\ 1 & -1\end{pmatrix}\\ &= \frac{1}{\sqrt{2}}\begin{pmatrix} 0\cdot i+i\cdot 1 & 0\cdot i+i(-1)\\ (-i)(i)+0\cdot 1 & (-i)(i)+0\cdot(-1)\end{pmatrix}\\ &= \frac{1}{\sqrt{2}}\begin{pmatrix} i & -i\\ 1 & 1\end{pmatrix}.\end{aligned}\]
+                </div>
+                <p>Then</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{aligned} U^*AU &= \frac{1}{\sqrt{2}}\begin{pmatrix} -i & 1\\ -i & -1\end{pmatrix}\cdot\frac{1}{\sqrt{2}}\begin{pmatrix} i & -i\\ 1 & 1\end{pmatrix}\\ &= \frac12\begin{pmatrix} (-i)(i)+1\cdot 1 & (-i)(-i)+1\cdot 1\\ (-i)(i)+(-1)\cdot 1 & (-i)(-i)+(-1)\cdot 1\end{pmatrix}\\ &= \frac12\begin{pmatrix} 1+1 & -1+1\\ 1-1 & -1-1\end{pmatrix} = \begin{pmatrix} 1 & 0\\ 0 & -1\end{pmatrix}.\end{aligned}\]
+                </div>
+
+                <p>Conclusion: \(U^*AU = D\), so that \(A\) is orthogonally diagonalizable in the complex sense (or, more formally, \(A\) is unitarily diagonalizable).</p>
+            </div>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, November 18</h2>
+
+            <p>We continued our discussion of how the spectral theorem over \(\mathbb{C}\) differs from the spectral theorem over \(\mathbb{R}\). We began with the following example.</p>
+
+            <div class="definition">
+                <span class="statement-title">Example.</span> \(A = \begin{pmatrix} 0 & -1\\1 & 0\end{pmatrix}\) is not self-adjoint, yet it's orthogonally diagonalizable in the complex sense, as follows.
+
+                <p>1. Eigenvalues:</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\det(xI-A) = \det\begin{pmatrix} x & 1\\ -1 & x\end{pmatrix} = x^2-(-1)(1) = x^2+1.\]
+                </div>
+                <p>So the eigenvalues are \(\lambda = i\) and \(\lambda = -i\), listed in the order they will appear in \(D\).</p>
+
+                <p>2. Eigenspaces: For each eigenvalue \(\lambda\), the eigenspace is \(E_\lambda = \operatorname{Nul}(A-\lambda I)\). We find a basis for it by row reducing \(A-\lambda I\).</p>
+
+                <p><em>For \(E_i\).</em> Row reduce \(A-iI\):</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{pmatrix} -i & -1\\ 1 & -i\end{pmatrix} \xrightarrow{\;R_1\,\to\,iR_1\;} \begin{pmatrix} 1 & -i\\ 1 & -i\end{pmatrix} \xrightarrow{\;R_2\,\to\,R_2-R_1\;} \begin{pmatrix} 1 & -i\\ 0 & 0\end{pmatrix}.\]
+                </div>
+                <p>Thus, \(E_i = \operatorname{span}\{v_1\}\), for \(v_1 = \begin{pmatrix} i\\ 1\end{pmatrix}\).</p>
+
+                <p><em>For \(E_{-i}\).</em> Row reduce \(A-(-i)I = A+iI\):</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{pmatrix} i & -1\\ 1 & i\end{pmatrix} \xrightarrow{\;R_1\,\to\,-iR_1\;} \begin{pmatrix} 1 & i\\ 1 & i\end{pmatrix} \xrightarrow{\;R_2\,\to\,R_2-R_1\;} \begin{pmatrix} 1 & i\\ 0 & 0\end{pmatrix}.\]
+                </div>
+                <p>Thus, for \(v_2 = \begin{pmatrix} i\\ -1\end{pmatrix}\), \(E_{-i} = \operatorname{span}\{v_2\}\).</p>
+
+                <p>3. Orthogonality and normalization:</p>
+                <ul>
+                    <li>\(\langle v_1, v_2\rangle = i\cdot\overline{i} + 1\cdot\overline{(-1)} = i(-i) + 1\cdot(-1) = 1-1 = 0\), so \(v_1\) and \(v_2\) are orthogonal.</li>
+                    <li>\(\|v_1\| = \sqrt{\langle v_1, v_1\rangle} = \sqrt{i\cdot\overline{i} + 1\cdot\overline{1}}\)<br>\(\phantom{\|v_1\|} = \sqrt{i(-i)+1} = \sqrt{1+1} = \sqrt{2}\).</li>
+                    <li>\(\|v_2\| = \sqrt{\langle v_2, v_2\rangle} = \sqrt{i\cdot\overline{i} + (-1)\cdot\overline{(-1)}}\)<br>\(\phantom{\|v_2\|} = \sqrt{i(-i)+(-1)(-1)} = \sqrt{1+1} = \sqrt{2}\).</li>
+                </ul>
+                <p>Dividing each vector by \(\sqrt{2}\) gives an orthonormal eigenbasis:</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[u_1 = \frac{1}{\sqrt{2}}\begin{pmatrix} i\\ 1\end{pmatrix},\qquad u_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} i\\ -1\end{pmatrix}.\]
+                </div>
+
+                <p>4. The complex orthogonal matrix \(Q\): Using the orthonormal eigenvectors as columns,</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[Q = \frac{1}{\sqrt{2}}\begin{pmatrix} i & i\\ 1 & -1\end{pmatrix}.\]
+                </div>
+                <p>To find \(Q^*\), conjugate every entry to get \(\begin{pmatrix} -i & -i\\ 1 & -1\end{pmatrix}\), then transpose:</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[Q^* = \frac{1}{\sqrt{2}}\begin{pmatrix} -i & 1\\ -i & -1\end{pmatrix}.\]
+                </div>
+
+                <p><em>Check that \(Q\) is complex orthogonal.</em></p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{aligned} Q^*Q &= \frac12\begin{pmatrix} (-i)(i)+1\cdot 1 & (-i)(i)+1\cdot(-1)\\ (-i)(i)+(-1)\cdot 1 & (-i)(i)+(-1)(-1)\end{pmatrix}\\ &= \frac12\begin{pmatrix} 1+1 & 1-1\\ 1-1 & 1+1\end{pmatrix} = \frac12\begin{pmatrix} 2 & 0\\ 0 & 2\end{pmatrix} = I. \quad\checkmark\end{aligned}\]
+                </div>
+
+                <p>5. Check that \(Q^*AQ = D\): First,</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{aligned} AQ &= \frac{1}{\sqrt{2}}\begin{pmatrix} 0 & -1\\ 1 & 0\end{pmatrix}\begin{pmatrix} i & i\\ 1 & -1\end{pmatrix}\\ &= \frac{1}{\sqrt{2}}\begin{pmatrix} 0\cdot i+(-1)\cdot 1 & 0\cdot i+(-1)(-1)\\ 1\cdot i+0\cdot 1 & 1\cdot i+0\cdot(-1)\end{pmatrix}\\ &= \frac{1}{\sqrt{2}}\begin{pmatrix} -1 & 1\\ i & i\end{pmatrix}.\end{aligned}\]
+                </div>
+                <p>The columns of \(AQ\) are \(iu_1\) and \(-iu_2\), as expected. Then</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{aligned} Q^*AQ &= \frac12\begin{pmatrix} -i & 1\\ -i & -1\end{pmatrix}\begin{pmatrix} -1 & 1\\ i & i\end{pmatrix}\\ &= \frac12\begin{pmatrix} (-i)(-1)+1\cdot i & (-i)\cdot 1+1\cdot i\\ (-i)(-1)+(-1)\cdot i & (-i)\cdot 1+(-1)\cdot i\end{pmatrix}\\ &= \frac12\begin{pmatrix} i+i & -i+i\\ i-i & -i-i\end{pmatrix} = \begin{pmatrix} i & 0\\ 0 & -i\end{pmatrix}.\end{aligned}\]
+                </div>
+
+                <p>Conclusion: \(Q^*AQ = D\), so that \(A\) is orthogonally diagonalizable over \(\mathbb{C}\), even though it is not self-adjoint.</p>
+            </div>
+
+            <p>The calculation above led to the following definition and statement of the complex spectral theorem.</p>
+
+            <div class="definition">
+                <span class="statement-title">Definition.</span> Let \(A\) be an \(n\times n\) matrix with entries in \(\mathbb{C}\). Then \(A\) is said to be a <em>normal matrix</em> if \(AA^* = A^*A\).
+            </div>
+
+            <p>For \(A = \begin{pmatrix} 0 & -1\\1 & 0\end{pmatrix}\), \(A^* = \begin{pmatrix} 0 & 1\\-1 & 0\end{pmatrix}\) and \(AA^* = \begin{pmatrix} 1 & 0\\0 & 1\end{pmatrix} = A^*A\), so in this case, \(A\) is a normal matrix. Thus, the following version of the spectral theorem makes sense.</p>
+
+            <div class="definition">
+                <span class="statement-title">Complex Spectral Theorem.</span> Let \(A\) be an \(n\times n\) matrix with entries in \(\mathbb{C}\). If \(A\) is a normal matrix, then there exists an \(n\times n\) matrix \(Q\) with entries in \(\mathbb{C}\) satisfying \(Q^{-1} = Q^*\) and \(Q^*AQ = D\), a diagonal matrix. In other words, \(A\) is orthogonally diagonalizable as a matrix over \(\mathbb{C}\). Conversely, suppose there exists an \(n\times n\) matrix \(Q\) with entries in \(\mathbb{C}\) such that \(Q^{-1} = Q^*\) and \(Q^*AQ = D\), a diagonal matrix. Then, \(A\) is a normal matrix.
+            </div>
+
+            <p>We followed this statement with a discussion of the following key facts in the case of matrices over \(\mathbb{C}\).</p>
+
+            <div class="definition">
+                <span class="statement-title">Key Facts.</span> Let \(A\) be an \(n\times n\) matrix over \(\mathbb{C}\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">1. If \(\lambda\in\mathbb{C}\) is an eigenvalue of \(A\), then \(\overline{\lambda}\) is an eigenvalue of \(A^*\).</li>
+                    <li style="list-style-type: none;">2. If \(Av = \lambda v\), it need not be the case that \(A^*v = \overline{\lambda}v\) or \(A^*v = \overline{\lambda}\,\overline{v}\). Indeed \(A = \begin{pmatrix} 1 & 1+i\\ 0 & 2i\end{pmatrix}\) showed this in class.</li>
+                    <li style="list-style-type: none;">3. If \(A\) is a normal matrix, then for any \(v\in\mathbb{C}^n\), \(||Av|| = ||A^*v||\).</li>
+                    <li style="list-style-type: none;">4. If \(A\) is a normal matrix and \(Av = \lambda v\), then it is the case that \(A^*v = \overline{\lambda}v\).</li>
+                    <li style="list-style-type: none;">5. If \(A\) is a normal matrix and \(Av_1 = \lambda_1v_1\) and \(Av_2 = \lambda_2v_2\), with \(\lambda_1\not= \lambda_2\), then \(v_1\cdot v_2 = 0\). In other words, eigenvectors corresponding to distinct eigenvalues are orthogonal.</li>
+                </ol>
+            </div>
+
+            <p>We ended class by noting that even though the key facts above are what makes the spectral theorem work over \(\mathbb{C}\), the process for finding an orthogonal matrix diagonalizing a normal matrix over \(\mathbb{C}\) is the same as for finding an orthogonal matrix over \(\mathbb{R}\) diagonalizing a symmetric matrix: For the normal matrix \(A\)</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) One first finds the eigenvalues of \(A\) and bases for the corresponding eigenspaces.</li>
+                <li style="list-style-type: none;">(ii) One then applies Gram-Schmidt to find an orthonormal basis for each eigenspace.</li>
+                <li style="list-style-type: none;">(iii) One puts all of the orthonormal bases as columns in a matrix \(Q\), so that \(Q\) is a complex orthogonal matrix, i.e., \(Q^{-1} = Q^*\).</li>
+                <li style="list-style-type: none;">(iv) \(Q^*AQ = D\), a diagonal matrix with the eigenvalues of \(A\) down its diagonal.</li>
+            </ol>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Friday, November 20</h2>
+
+            <p>We began class by re-stating the complex spectral theorem and noting that if \(A\) is an \(n\times n\) normal matrix over \(\mathbb{C}\), the steps towards finding \(Q\) orthogonally diagonalizing \(A\) in the complex sense are the same steps that find an orthogonal matrix over \(\mathbb{R}\) that diagonalizes a symmetric matrix over \(\mathbb{R}\). In a similar vein, we noted that the complex spectral theorem gives a singular value decomposition for any \(m\times n\) matrix \(A\) over \(\mathbb{C}\) in the expected sense: There exist complex orthogonal matrices \(Q\) and \(P\) over \(\mathbb{C}\) and an \(m\times n\) diagonal matrix \(\Sigma\) such that \(A = Q\Sigma P^*\). Noting that in the complex case, we use \(A^*\) in place of \(A^t\), then as before, the non-zero entries of \(\Sigma\) are the singular values of \(A\) and are positive real numbers satisfying \(\sigma_1\geq\cdots\geq\sigma_r > 0\), where \(r\) is the rank of \(A\) and \(\sigma_i = \sqrt{\lambda_i}\), with \(\lambda_1, \ldots, \lambda_r\) the non-zero (and positive) eigenvalues of \(A^*A\) or \(AA^*\). The steps leading to \(P\) and \(Q\) in this case are the same as before, starting with \(P\) an \(n\times n\) matrix orthogonally diagonalizing \(A^*A\).</p>
+
+            <p>We then began a discussion of the <em>Jordan Canonical Form</em> (JCF) of an \(n\times n\) matrix over \(F\), where, as before, \(F\) denotes either \(\mathbb{R}\) or \(\mathbb{C}\). We noted that the JCF&mdash;say \(J\)&mdash;of \(A\) applies to matrices having all eigenvalues in \(F\) and is close to being diagonal, in the sense that the eigenvalues of \(A\) are down the diagonal of \(J\), with 1s and 0s above the main diagonal of \(J\) and zeros elsewhere.</p>
+
+            <p>We then computed the JCF of \(A = \begin{pmatrix} 5 & -1\\4 & 1\end{pmatrix}\) to be \(J = \begin{pmatrix} 3 & 1\\0 & 3\end{pmatrix}\) and found that for \(P = \begin{pmatrix} 2 & 1\\4 & 0\end{pmatrix},\) we have \(P^{-1}AP = J\).</p>
+
+            <p>We ended class by stating the Jordan canonical form theorem, after giving the following definition.</p>
+
+            <div class="definition">
+                <span class="statement-title">Definition.</span> For \(s\geq 1\) and \(\lambda\in F\), the \(s\times s\) <em>Jordan block</em> \(J(\lambda, s)\) is the \(s\times s\) matrix given by
+                <div class="math-display" style="margin: 10px 0;">
+                    \[J(\lambda, s) = \begin{pmatrix} \lambda & 1 & 0 & \cdots & 0\\ 0 & \lambda & 1 & \cdots & 0\\ \vdots & \vdots & \ddots & \ddots & \vdots\\ 0 & 0 & \cdots & \lambda & 1\\ 0 & 0 & \cdots & 0 & \lambda\end{pmatrix}_{s\times s}.\]
+                </div>
+                So for example,
+                <div class="math-display" style="margin: 10px 0;">
+                    \[J(3,2) = \begin{pmatrix} 3 & 1\\0 & 3\end{pmatrix} \quad\quad \text{and} \quad\quad J(7,4) = \begin{pmatrix} 7 & 1 & 0 & 0\\0 & 7 & 1 & 0\\0 & 0 & 7 & 1\\0 & 0 & 0 & 7\end{pmatrix}.\]
+                </div>
+            </div>
+
+            <div class="definition">
+                <span class="statement-title">Jordan Canonical Form Theorem.</span> Let \(A\) be an \(n\times n\) matrix over \(F\) such that \(A\) has all of its eigenvalues in \(F\). Then there exists an invertible matrix \(P\) with entries in \(F\), such that \(P^{-1}AP = J\), where \(J\) is a block diagonal matrix
+                <div class="math-display" style="margin: 10px 0;">
+                    \[J = \begin{pmatrix} \boxed{J_1} & & & \text{\huge 0}\\ & \boxed{J_2} & & \\ & & \ddots & \\ \text{\huge 0} & & & \boxed{J_l}\end{pmatrix}\]
+                </div>
+                and each \(J_i\) is a Jordan block associated to an eigenvalue of \(A\) and all eigenvalues of \(A\) appear in \(J\).
+            </div>
+        </div>
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 23</h2>
+
+            <p>The first 20 minutes of class were devoted to Quiz 11. We then resumed our discussion of the JCF, re-examining the Jordan blocks associated to an eigenvalue \(\lambda\). For example, we noted that the block \(J(\lambda, 3) = \begin{pmatrix} \lambda & 1 & 0\\0 & \lambda & 1\\0 & 0 & \lambda\end{pmatrix}\) has algebraic multiplicity 3, but geometric multiplicity 1, since subtracting \(\lambda\) from its diagonal gives the matrix \(\begin{pmatrix} 0 & 1 & 0\\0 & 0 & 1\\0 & 0 & 0\end{pmatrix}\) which is already in RREF and its nullspace has dimension 1. Similarly, we noted that the algebraic multiplicity of \(J(\lambda, s)\) is \(s\), while its geometric multiplicity is 1. Thus, Jordan blocks are quintessentially non-diagonalizable.</p>
+
+            <p>After re-stating the Jordan Canonical Form Theorem from the previous lecture, we recorded the following comments.</p>
+
+            <div class="definition">
+                <span class="statement-title">Comments.</span> Let \(A\) be an \(n\times n\) matrix over \(F\) with \(p_A(x) = (x-\lambda_1)^{e_1}\cdots(x-\lambda_r)^{e_r}\) and JCF \(J\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">1. Every eigenvalue of \(A\) appears along the diagonal of \(J\). This follows since \(p_A(x) = p_J(x)\).</li>
+                    <li style="list-style-type: none;">2. Each \(\lambda_i\) appears \(e_i\) times down the diagonal of \(J\). Again, since \(p_A(x) = p_J(x)\).</li>
+                    <li style="list-style-type: none;">3. We can find an invertible matrix \(P_0\) such that \(P_0^{-1}AP_0 = J_0\) is a canonical form so that the Jordan blocks of \(J_0\) corresponding to the same eigenvalue are adjacent in \(J_0\) and in decreasing size. We then say this is a <em>standard</em> Jordan canonical form for \(A\).</li>
+                </ol>
+            </div>
+
+            <p>We ended class by noting that if \(A\) is a \(4\times 4\) matrix with \(p_A(x) = (x-2)^2(x-3)^2\), the Jordan canonical form for \(A\) would be one of the following four matrices</p>
+            <div class="definition">
+                <div class="math-display" style="margin: 10px 0;">
+                    \[J_1 = \begin{pmatrix} \boxed{\begin{matrix} 2 & 1\\0 & 2\end{matrix}} & \bbox[3pt]{\begin{matrix} 0 & 0\\0 & 0\end{matrix}}\\ \bbox[3pt]{\begin{matrix} 0 & 0\\0 & 0\end{matrix}} & \boxed{\begin{matrix} 3 & 1\\0 & 3\end{matrix}}\end{pmatrix} \qquad J_2 = \begin{pmatrix} \boxed{2} & 0 & \bbox[3pt]{\begin{matrix} 0 & 0\end{matrix}}\\ 0 & \boxed{2} & \bbox[3pt]{\begin{matrix} 0 & 0\end{matrix}}\\ \bbox[3pt]{\begin{matrix} 0\\0\end{matrix}} & \bbox[3pt]{\begin{matrix} 0\\0\end{matrix}} & \boxed{\begin{matrix} 3 & 1\\0 & 3\end{matrix}}\end{pmatrix}\]
+                </div>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[J_3 = \begin{pmatrix} \boxed{\begin{matrix} 2 & 1\\0 & 2\end{matrix}} & \bbox[3pt]{\begin{matrix} 0\\0\end{matrix}} & \bbox[3pt]{\begin{matrix} 0\\0\end{matrix}}\\ \bbox[3pt]{\begin{matrix} 0 & 0\end{matrix}} & \boxed{3} & 0\\ \bbox[3pt]{\begin{matrix} 0 & 0\end{matrix}} & 0 & \boxed{3}\end{pmatrix} \qquad J_4 = \begin{pmatrix} \boxed{2} & 0 & 0 & 0\\ 0 & \boxed{2} & 0 & 0\\ 0 & 0 & \boxed{3} & 0\\ 0 & 0 & 0 & \boxed{3}\end{pmatrix}.\]
+                </div>
+            </div>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Monday, November 30</h2>
+
+            <p>We continued our discussion of the JCF, by first recalling Jordan blocks, and then recalling the statement of the Jordan Canonical Form Theorem.</p>
+
+            <p>We then completely analyzed the \(2\times 2\) case and noted that if \(A\) is a \(2\times 2\) matrix over \(F\) such that \(A\) has all of its eigenvalues in \(F\), then either \(A\) is diagonalizable or the JCF of \(A\) has the form \(J = \begin{pmatrix} \lambda & 1\\0 & \lambda\end{pmatrix}\). Moreover, the change of basis matrix \(P\) satisfying \(P^{-1}AP = J\) takes the form \(P = [v_1\ v_2]\), where \(v_2\in F^2\) is not in \(E_{\lambda}\) and \(v_1 = (A-\lambda I_2)v_2\).</p>
+
+            <p>We then discussed the following important facts, which will help us analyze the \(3\times 3\) case.</p>
+
+            <div class="definition">
+                <span class="statement-title">Key facts regarding the JCF.</span> Let \(A\) be an \(n\times n\) matrix over \(F\) with \(p_A(x) = (x-\lambda_1)^{e_1}\cdots(x-\lambda_r)^{e_r}\) with each \(\lambda_i\in F\). Let \(J\) denote its JCF which we assume to be in standard form. Fix an eigenvalue \(\lambda_i\) and suppose \(J(\lambda_i, e_{i1}), \ldots, J(\lambda_i, e_{is_i})\) are the Jordan blocks in \(J\) corresponding to \(\lambda_i\). Then:
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(e_i = e_{i1}+\cdots+e_{is_i}\).</li>
+                    <li style="list-style-type: none;">(ii) \(s_i = \dim(E_{\lambda_i})\).</li>
+                </ol>
+            </div>
+
+            <p>The configuration of Jordan blocks corresponding to \(\lambda_i\) is the <em>Jordan box</em> corresponding to \(\lambda_i\). Thus, the key facts state that the size of the Jordan box corresponding to \(\lambda_i\) is the algebraic multiplicity of \(\lambda_i\) and the number of Jordan blocks in the Jordan box of \(\lambda_i\) is the geometric multiplicity of \(\lambda_i\).</p>
+
+            <p>We ended class by showing that the JCF for \(A = \begin{pmatrix} 1 & 2 & 3\\0 & 1 & 2\\0 & 0 & 1\end{pmatrix}\) is \(J(1,3) = \begin{pmatrix} 1 & 1 & 0\\0 & 1 & 1\\0 & 0 & 1\end{pmatrix}\). This followed using the key facts above since \(p_A(x) = (x-1)^3\) and \(\dim E_1 = 1\).</p>
+        </div>
+
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, December 2</h2>
+
+            <p>We continued our discussion of JCFs by completely analyzing the case of \(3\times 3\) matrices \(A\) over \(F\) such that \(A\) has all of its eigenvalues in \(F\). We noted that the key facts from the previous lecture determine the JCF in the \(3\times 3\) case. However, finding the change of basis matrix \(P\) requires further analysis. We proceeded by considering all possible cases for \(p_A(x)\). Throughout, \(J\) will denote the JCF of \(A\) and all vectors are column vectors in \(F^3\).</p>
+
+            <div class="definition">
+                <span class="statement-title">Case 1.</span> \(p_A(x) = (x-\lambda_1)(x-\lambda_2)(x-\lambda_3)\), with \(\lambda_1, \lambda_2, \lambda_3\) distinct. In this case \(A\) is diagonalizable, and its diagonal form is its JCF, and we find the change of basis matrix as before.
+            </div>
+
+            <div class="definition">
+                <span class="statement-title">Case 2.</span> \(p_A(x) = (x-\lambda_1)^2(x-\lambda_2)\), with \(\lambda_1\not= \lambda_2\). If \(\dim E_{\lambda_1} = 2\), then \(A\) is diagonalizable and we proceed as before to find the required \(P\). If \(\dim E_{\lambda_1} = 1\), the key facts from the previous lecture give one Jordan block corresponding to \(\lambda_1\), so that \(J = \begin{pmatrix} \lambda_1 & 1 & 0\\0 & \lambda_1 & 0\\0 & 0 & \lambda_2\end{pmatrix}\). In this case we find the change of basis matrix \(P\) as follows:
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Find \(v_2\) in the null space of \((A-\lambda_1 I_3)^2\), but not in \(E_{\lambda_1}\).</li>
+                    <li style="list-style-type: none;">(ii) Take \(v_1 = (A-\lambda_1I_3)v_2\).</li>
+                    <li style="list-style-type: none;">(iii) Take \(v_3\) any eigenvector for \(\lambda_2\). This vector will be in \(E_{\lambda_2}\).</li>
+                    <li style="list-style-type: none;">(iv) Set \(P = [v_1\ v_2\ v_3]\). Then the columns of \(P\) are linearly independent, \(P\) is invertible and \(P^{-1}AP = J\).</li>
+                </ol>
+            </div>
+
+            <div class="definition">
+                <span class="statement-title">Case 3.</span> \(p_A(x) = (x-\lambda)^3\). We assume \(A\) is not a scalar matrix with \(\lambda\) down its diagonal. Then there are two subcases.
+
+                <p><u>Subcase 1</u>: \(\dim E_{\lambda} = 2\), so that there are two Jordan blocks corresponding to \(\lambda\). Thus \(J = \begin{pmatrix} \lambda & 1 & 0\\0 & \lambda & 0\\0 & 0 & \lambda\end{pmatrix}\). In this subcase, we find the change of basis matrix \(P\) as follows:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Choose \(v_2\not\in E_{\lambda}\), i.e., \(v_2\) is not an eigenvector of \(A\).</li>
+                    <li style="list-style-type: none;">(ii) Set \(v_1 = (A-\lambda I_3)v_2\). This will be a non-zero vector in \(E_{\lambda}\).</li>
+                    <li style="list-style-type: none;">(iii) Take \(v_3\in E_{\lambda}\) but <strong>not</strong> a multiple of \(v_1\).</li>
+                    <li style="list-style-type: none;">(iv) Set \(P = [v_1\ v_2\ v_3]\). Then the columns of \(P\) are linearly independent, \(P\) is invertible and \(P^{-1}AP = J\).</li>
+                </ol>
+
+                <p><u>Subcase 2</u>: \(\dim E_{\lambda} = 1\), so that by the key facts from the previous lecture, we have one Jordan block, and thus \(J = \begin{pmatrix} \lambda & 1 & 0\\0 & \lambda & 1\\0 & 0 & \lambda\end{pmatrix}\). In this subcase, we find the change of basis matrix \(P\) as follows:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Take \(v_3\) such that \((A-\lambda I_3)^2v_3\not= \vec{0}\), i.e., \(v_3\) is not in the null space of \((A-\lambda I_3)^2\).</li>
+                    <li style="list-style-type: none;">(ii) Take \(v_2 = (A-\lambda I_3)v_3\).</li>
+                    <li style="list-style-type: none;">(iii) Take \(v_1 = (A-\lambda I_3)v_2\). This will be an eigenvector of \(A\).</li>
+                    <li style="list-style-type: none;">(iv) Set \(P = [v_1\ v_2\ v_3]\). Then the columns of \(P\) are linearly independent, \(P\) is invertible and \(P^{-1}AP = J\).</li>
+                </ol>
+            </div>
+
+            <p>In each of the cases and subcases above we worked an example illustrating how to find \(P\).</p>
+        </div>
+
+    </main>
+
+    <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ccc; text-align: center; color: #666;">
+        <p><em>This is an ADA Title II compliant, accessible HTML conversion of the LaTeX course daily update. Mathematical content is rendered using MathJax for screen reader compatibility.</em></p>
+    </footer>
+</body>
+</html>
+
