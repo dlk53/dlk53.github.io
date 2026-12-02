@@ -1511,6 +1511,48 @@
             <p>We ended class by showing that the JCF for \(A = \begin{pmatrix} 1 & 2 & 3\\0 & 1 & 2\\0 & 0 & 1\end{pmatrix}\) is \(J(1,3) = \begin{pmatrix} 1 & 1 & 0\\0 & 1 & 1\\0 & 0 & 1\end{pmatrix}\). This followed using the key facts above since \(p_A(x) = (x-1)^3\) and \(\dim E_1 = 1\).</p>
         </div>
 
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, December 2</h2>
+
+            <p>We continued our discussion of JCFs by completely analyzing the case of \(3\times 3\) matrices \(A\) over \(F\) such that \(A\) has all of its eigenvalues in \(F\). We noted that the key facts from the previous lecture determine the JCF in the \(3\times 3\) case. However, finding the change of basis matrix \(P\) requires further analysis. We proceeded by considering all possible cases for \(p_A(x)\). Throughout, \(J\) will denote the JCF of \(A\) and all vectors are column vectors in \(F^3\).</p>
+
+            <div class="definition">
+                <span class="statement-title">Case 1.</span> \(p_A(x) = (x-\lambda_1)(x-\lambda_2)(x-\lambda_3)\), with \(\lambda_1, \lambda_2, \lambda_3\) distinct. In this case \(A\) is diagonalizable, and its diagonal form is its JCF, and we find the change of basis matrix as before.
+            </div>
+
+            <div class="definition">
+                <span class="statement-title">Case 2.</span> \(p_A(x) = (x-\lambda_1)^2(x-\lambda_2)\), with \(\lambda_1\not= \lambda_2\). If \(\dim E_{\lambda_1} = 2\), then \(A\) is diagonalizable and we proceed as before to find the required \(P\). If \(\dim E_{\lambda_1} = 1\), the key facts from the previous lecture give one Jordan block corresponding to \(\lambda_1\), so that \(J = \begin{pmatrix} \lambda_1 & 1 & 0\\0 & \lambda_1 & 0\\0 & 0 & \lambda_2\end{pmatrix}\). In this case we find the change of basis matrix \(P\) as follows:
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Find \(v_2\) in the null space of \((A-\lambda_1 I_3)^2\), but not in \(E_{\lambda_1}\).</li>
+                    <li style="list-style-type: none;">(ii) Take \(v_1 = (A-\lambda_1I_3)v_2\).</li>
+                    <li style="list-style-type: none;">(iii) Take \(v_3\) any eigenvector for \(\lambda_2\). This vector will be in \(E_{\lambda_2}\).</li>
+                    <li style="list-style-type: none;">(iv) Set \(P = [v_1\ v_2\ v_3]\). Then the columns of \(P\) are linearly independent, \(P\) is invertible and \(P^{-1}AP = J\).</li>
+                </ol>
+            </div>
+
+            <div class="definition">
+                <span class="statement-title">Case 3.</span> \(p_A(x) = (x-\lambda)^3\). We assume \(A\) is not a scalar matrix with \(\lambda\) down its diagonal. Then there are two subcases.
+
+                <p><u>Subcase 1</u>: \(\dim E_{\lambda} = 2\), so that there are two Jordan blocks corresponding to \(\lambda\). Thus \(J = \begin{pmatrix} \lambda & 1 & 0\\0 & \lambda & 0\\0 & 0 & \lambda\end{pmatrix}\). In this subcase, we find the change of basis matrix \(P\) as follows:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Choose \(v_2\not\in E_{\lambda}\), i.e., \(v_2\) is not an eigenvector of \(A\).</li>
+                    <li style="list-style-type: none;">(ii) Set \(v_1 = (A-\lambda I_3)v_2\). This will be a non-zero vector in \(E_{\lambda}\).</li>
+                    <li style="list-style-type: none;">(iii) Take \(v_3\in E_{\lambda}\) but <strong>not</strong> a multiple of \(v_1\).</li>
+                    <li style="list-style-type: none;">(iv) Set \(P = [v_1\ v_2\ v_3]\). Then the columns of \(P\) are linearly independent, \(P\) is invertible and \(P^{-1}AP = J\).</li>
+                </ol>
+
+                <p><u>Subcase 2</u>: \(\dim E_{\lambda} = 1\), so that by the key facts from the previous lecture, we have one Jordan block, and thus \(J = \begin{pmatrix} \lambda & 1 & 0\\0 & \lambda & 1\\0 & 0 & \lambda\end{pmatrix}\). In this subcase, we find the change of basis matrix \(P\) as follows:</p>
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) Take \(v_3\) such that \((A-\lambda I_3)^2v_3\not= \vec{0}\), i.e., \(v_3\) is not in the null space of \((A-\lambda I_3)^2\).</li>
+                    <li style="list-style-type: none;">(ii) Take \(v_2 = (A-\lambda I_3)v_3\).</li>
+                    <li style="list-style-type: none;">(iii) Take \(v_1 = (A-\lambda I_3)v_2\). This will be an eigenvector of \(A\).</li>
+                    <li style="list-style-type: none;">(iv) Set \(P = [v_1\ v_2\ v_3]\). Then the columns of \(P\) are linearly independent, \(P\) is invertible and \(P^{-1}AP = J\).</li>
+                </ol>
+            </div>
+
+            <p>In each of the cases and subcases above we worked an example illustrating how to find \(P\).</p>
+        </div>
+
     </main>
 
     <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ccc; text-align: center; color: #666;">
