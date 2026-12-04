@@ -1553,6 +1553,48 @@
             <p>In each of the cases and subcases above we worked an example illustrating how to find \(P\).</p>
         </div>
 
+        <div class="problem">
+            <h2 class="problem-number">Friday, December 4</h2>
+
+            <p>Today's lecture was devoted to showing that if \(T: V\to V\) is a linear transformation of the finite dimensional vector space \(V\) and \(A = [T]_{\alpha}^{\alpha}\) is a matrix representing \(T\) that can be brought to a particular form, then there is a basis \(\beta\subseteq V\) such that \([T]_{\beta}^{\beta}\) has the desired form. We began by recalling several facts from earlier in the semester.</p>
+
+            <div class="definition">
+                <span class="statement-title">Discussion.</span> Let \(T: V\to W\) be a linear transformation of vector spaces over \(F\) and \(\alpha = \{v_1, \ldots, v_n\}\subseteq V\) and \(\beta = \{w_1, \ldots, w_m\}\) be bases.
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) \(T\) satisfies \(T(v_1+v_2) = T(v_1)+T(v_2)\) and \(T(\lambda v) = \lambda T(v)\), for \(v, v_1, v_2\in V\) and \(\lambda\in F\).</li>
+                    <li style="list-style-type: none;">(ii) \([T]_{\alpha}^{\beta}\) is the \(m\times n\) matrix over \(F\) whose \(j\)th column is \(\begin{pmatrix} a_{1j}\\\vdots\\a_{mj}\end{pmatrix}\), where \(T(v_j) = a_{1j}w_1+\cdots+a_{mj}w_m\).</li>
+                    <li style="list-style-type: none;">(iii) If \(v\in V\) and \(v = \lambda_1v_1+\cdots+\lambda_nv_n\), then \([v]_{\alpha} = \begin{pmatrix} \lambda_1\\\vdots\\\lambda_n\end{pmatrix}\). Similarly for \([w]_{\beta}\), for \(w\in W\).</li>
+                    <li style="list-style-type: none;">(iv) For \(v_1, v_2\in V\), \([v_1]_{\alpha} = [v_2]_{\alpha}\) if and only if \(v_1 = v_2\). Similarly for \(w_1, w_2\in W\) with respect to \(\beta\).</li>
+                    <li style="list-style-type: none;">(v) Product formulas:
+                        <ol style="list-style-type: none; padding-left: 20px;">
+                            <li style="list-style-type: none;">(a) Suppose \(S: W\to U\) is a linear transformation and \(\gamma\subseteq U\) is a basis. Then \([ST]_{\alpha}^{\gamma} = [S]_{\beta}^{\gamma}\cdot[T]_{\alpha}^{\beta}\).</li>
+                            <li style="list-style-type: none;">(b) \([T(v)]_{\beta} = [T]_{\alpha}^{\beta}\cdot[v]_{\alpha}\).</li>
+                            <li style="list-style-type: none;">(c) <strong>Change of basis formula.</strong> Suppose \(W = V\), so that \(T: V\to V\) and \(\alpha, \beta\) are bases for \(V\). Then, \([T]_{\beta}^{\beta} = [I_V]_{\alpha}^{\beta}\cdot[T]_{\alpha}^{\alpha}\cdot[I_V]_{\beta}^{\alpha}\). This takes the form \(B = P^{-1}AP\), if we set \(B = [T]_{\beta}^{\beta}\), \(A = [T]_{\alpha}^{\alpha}\), and \(P = [I_V]_{\beta}^{\alpha}\). In this case \(P\) is called the <em>change of basis matrix</em>.</li>
+                        </ol>
+                    </li>
+                    <li style="list-style-type: none;">(vi) Suppose \(T: V\to V\), \(\alpha\subseteq V\) is a basis and \(P\) is an \(n\times n\) invertible matrix over \(F\). Then there exists a basis \(\beta\subseteq V\) such that \(P = [I_V]_{\beta}^{\alpha}\).</li>
+                </ol>
+            </div>
+
+            <p>Item (vi) is something new and we verified it in the case that \(V\) is two-dimensional. We then spent the rest of the class discussing the following theorem and its ramification for diagonalizability.</p>
+
+            <div class="definition">
+                <span class="statement-title">Theorem.</span> Let \(T: V\to V\) be a linear transformation, \(\alpha\subseteq V\) a basis and \(A = [T]_{\alpha}^{\alpha}\).
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">1. Suppose \(B\) is an \(n\times n\) matrix and \(B = P^{-1}AP\), for some invertible \(n\times n\) matrix \(P\) over \(F\). Then there exists a basis \(\beta\subseteq V\) such that \([T]_{\beta}^{\beta} = B\).</li>
+                    <li style="list-style-type: none;">2. Conversely, given a basis \(\beta\subseteq V\) and \(B = [T]_{\beta}^{\beta}\), then there exists an invertible matrix \(P\) over \(F\) such that \(B = P^{-1}AP\).</li>
+                </ol>
+            </div>
+
+            <p>We noted that on the one hand, the basis \(\beta\) from the first statement is obtained by choosing \(\beta\) so that \([I_V]_{\beta}^{\alpha} = P\). In other words, if we let \(P = (p_{ij})\), and set \(w_j = p_{1j}v_1+\cdots+p_{nj}v_n\), then \(\beta = \{w_1, \ldots, w_n\}\) is the required basis. On the other hand, Statement 2 is just the change of basis formula.</p>
+
+            <p>As an immediate corollary to the theorem, we recorded the following <strong>very important</strong> consequence, obtained by taking \(B = D\) in Statement 1.</p>
+
+            <div class="definition">
+                <span class="statement-title">Corollary.</span> Suppose \(T: V\to V\) is a linear transformation, \(\alpha\subseteq V\) is a basis and \(A = [T]_{\alpha}^{\alpha}\). If \(A\) is diagonalizable, i.e., there exists an invertible \(P\) such that \(P^{-1}AP = D\) is diagonal, then there exists a basis \(\beta\subseteq V\) such that \([T]_{\beta}^{\beta} = D\). In other words, if some matrix representing \(T\) is diagonalizable, then as a linear transformation, \(T\) is diagonalizable. Moreover, the basis \(\beta\) is found exactly as it is found in the theorem above.
+            </div>
+        </div>
+
     </main>
 
     <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ccc; text-align: center; color: #666;">
