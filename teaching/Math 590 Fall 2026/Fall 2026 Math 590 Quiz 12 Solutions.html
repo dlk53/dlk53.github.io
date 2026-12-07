@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fall 2026: Math 590 Quiz 12 Solutions</title>
+    <script>
+        MathJax = {
+            loader: {load: ['[tex]/amscd']},
+            tex: {
+                packages: {'[+]': ['amscd']},
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global',
+                scale: 1.0
+            },
+            chtml: {
+                scale: 1.0,
+                matchFontHeight: true
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+        body {
+            font-family: 'Crimson Text', 'Georgia', 'Times New Roman', serif;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            line-height: 1.75;
+            background-color: #fafafa;
+            color: #2c2c2c;
+            font-size: 18px;
+        }
+        h1 {
+            text-align: center;
+            color: #8b2e3f;
+            border-bottom: 3px solid #8b2e3f;
+            padding-bottom: 15px;
+            font-size: 1.8em;
+        }
+        h2.section-title {
+            color: #8b2e3f;
+            font-size: 1.35em;
+            margin: 40px 0 10px;
+        }
+        h2.section-title .points {
+            font-weight: normal;
+            font-size: 0.8em;
+            color: #555;
+        }
+        .instructions {
+            background-color: #fff3cd;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .problem {
+            background-color: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #4a90e2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .problem-number {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        h2.problem-number,
+        h3.problem-number {
+            margin-top: 0;
+            line-height: inherit;
+        }
+        .solution {
+            background-color: #fff3cd;
+            padding: 5px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+        .solution-label {
+            font-weight: 600;
+            color: #2563eb;
+        }
+        .definition {
+            font-style: italic;
+            background-color: #fff3cd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+        .definition .statement-title {
+            font-style: normal;
+            font-weight: 600;
+        }
+        .math-display {
+            margin: 30px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        p {
+            margin: 20px 0;
+            text-align: left;
+        }
+        ol, ul {
+            margin: 20px 0;
+            padding-left: 40px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        strong {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        em {
+            font-style: italic;
+        }
+        /* Accessibility improvements */
+        a:focus {
+            outline: 2px solid #4a90e2;
+            outline-offset: 2px;
+        }
+        /* Skip to main content link for screen readers */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <h1>Fall 2026: Math 590 Quiz 12 Solutions</h1>
+    </header>
+
+    <main id="main-content">
+
+        <!-- Problem 1 -->
+        <div class="problem">
+            <h2 class="problem-number">Problem 1</h2>
+
+            <p>Let \(T: \mathbb{R}^3\to \mathbb{R}^3\) be defined by \(T(x,y,z) = \begin{pmatrix} x+2y+3z\\ 4y+5z\\ 6z\end{pmatrix}\). (10 points)</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(i) Find a basis \(\beta\) for \(\mathbb{R}^3\) such that the matrix \([T]_\beta^\beta\) is diagonal.</li>
+                <li style="list-style-type: none;">(ii) After finding \(\beta\), calculate \([T]_\beta^\beta\) to check your answer.</li>
+            </ol>
+
+            <div class="solution">
+                <p><span class="solution-label">Solution.</span> (i) Let \(\alpha = \{e_1, e_2, e_3\}\) be the standard basis of \(\mathbb{R}^3\), where \(e_1 = \begin{pmatrix} 1\\0\\0\end{pmatrix}\), \(e_2 = \begin{pmatrix} 0\\1\\0\end{pmatrix}\), \(e_3 = \begin{pmatrix} 0\\0\\1\end{pmatrix}\). Applying \(T\) to each basis vector,</p>
+                <div class="math-display">
+                    \[\begin{aligned}
+                    T(e_1) &= T(1,0,0) = \begin{pmatrix} 1 + 0 + 0\\ 0 + 0\\ 0\end{pmatrix} = \begin{pmatrix} 1\\0\\0\end{pmatrix},\\[4pt]
+                    T(e_2) &= T(0,1,0) = \begin{pmatrix} 0 + 2 + 0\\ 4 + 0\\ 0\end{pmatrix} = \begin{pmatrix} 2\\4\\0\end{pmatrix},\\[4pt]
+                    T(e_3) &= T(0,0,1) = \begin{pmatrix} 0 + 0 + 3\\ 0 + 5\\ 6\end{pmatrix} = \begin{pmatrix} 3\\5\\6\end{pmatrix}.
+                    \end{aligned}\]
+                </div>
+                <p>These are already written in terms of \(\alpha\), so they are the columns of \([T]_\alpha^\alpha\):</p>
+                <div class="math-display">
+                    \[A = [T]_\alpha^\alpha = \begin{pmatrix} 1 & 2 & 3\\ 0 & 4 & 5\\ 0 & 0 & 6\end{pmatrix}.\]
+                </div>
+                <p>Since \(A\) is upper triangular, \(p_A(x) = (x-1)(x-4)(x-6)\), so the eigenvalues of \(T\) are \(\lambda = 1, 4, 6\). These are distinct, so eigenvectors for them are linearly independent, and a basis \(\beta\) of eigenvectors will make \([T]_\beta^\beta\) diagonal.</p>
+
+                <p>For \(\lambda = 1\): \(A - I = \begin{pmatrix} 0 & 2 & 3\\ 0 & 3 & 5\\ 0 & 0 & 5\end{pmatrix}\). The third row gives \(z = 0\), and then the first row gives \(y = 0\), with \(x\) free. So \(E_1\) is spanned by \(v_1 = \begin{pmatrix} 1\\0\\0\end{pmatrix}\).</p>
+
+                <p>For \(\lambda = 4\): \(A - 4I = \begin{pmatrix} -3 & 2 & 3\\ 0 & 0 & 5\\ 0 & 0 & 2\end{pmatrix}\). The last two rows give \(z = 0\), and then the first row gives \(-3x + 2y = 0\). Taking \(x = 2\), \(E_4\) is spanned by \(v_2 = \begin{pmatrix} 2\\3\\0\end{pmatrix}\).</p>
+
+                <p>For \(\lambda = 6\): \(A - 6I = \begin{pmatrix} -5 & 2 & 3\\ 0 & -2 & 5\\ 0 & 0 & 0\end{pmatrix}\). The second row gives \(y = \frac52 z\), and then the first row gives \(-5x + 5z + 3z = 0\), so \(x = \frac85 z\). Taking \(z = 10\), \(E_6\) is spanned by \(v_3 = \begin{pmatrix} 16\\25\\10\end{pmatrix}\).</p>
+
+                <p>Thus</p>
+                <div class="math-display">
+                    \[\beta = \left\{ \begin{pmatrix} 1\\0\\0\end{pmatrix}, \begin{pmatrix} 2\\3\\0\end{pmatrix}, \begin{pmatrix} 16\\25\\10\end{pmatrix} \right\}.\]
+                </div>
+
+                <p>(ii) The columns of \([T]_\beta^\beta\) are the \(\beta\)-coordinates of \(T(v_1)\), \(T(v_2)\), \(T(v_3)\):</p>
+                <div class="math-display">
+                    \[\begin{aligned}
+                    T(v_1) &= \begin{pmatrix} 1\\0\\0\end{pmatrix} = 1\cdot v_1,\\[4pt]
+                    T(v_2) &= \begin{pmatrix} 2 + 6\\ 12\\ 0\end{pmatrix} = \begin{pmatrix} 8\\12\\0\end{pmatrix} = 4\cdot v_2,\\[4pt]
+                    T(v_3) &= \begin{pmatrix} 16 + 50 + 30\\ 100 + 50\\ 60\end{pmatrix} = \begin{pmatrix} 96\\150\\60\end{pmatrix} = 6\cdot v_3.
+                    \end{aligned}\]
+                </div>
+                <p>Therefore</p>
+                <div class="math-display">
+                    \[[T]_\beta^\beta = \begin{pmatrix} 1 & 0 & 0\\ 0 & 4 & 0\\ 0 & 0 & 6\end{pmatrix}.\]
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ccc; text-align: center; color: #666;">
+        <p><em>This is an ADA Title II compliant, accessible HTML conversion of the LaTeX quiz solutions. Mathematical content is rendered using MathJax for screen reader compatibility.</em></p>
+    </footer>
+</body>
+</html>

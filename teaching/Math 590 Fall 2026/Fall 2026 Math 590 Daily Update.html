@@ -1595,6 +1595,107 @@
             </div>
         </div>
 
+        <div class="problem">
+            <h2 class="problem-number">Monday, December 7</h2>
+
+            <p>The first fourteen minutes of class were devoted to Quiz 12. We then continued our discussion of the very important theorem from the previous lecture and how it applies to diagonalizability. In particular, we restated the corollary from the previous lecture that followed from the theorem.</p>
+
+            <p>We then discussed how the theorem from the previous lecture applies to the Jordan Canonical Form.</p>
+
+            <div class="definition">
+                <span class="statement-title">Second Application.</span> Let \(T: V\to V\) be a linear transformation over \(F\), \(\alpha = \{v_1, \ldots, v_n\}\subseteq V\) a basis and set \(A = [T]_{\alpha}^{\alpha}\). Suppose \(p_T(x)\), which by definition is \(p_A(x)\), can be written as \(p_T(x) = (x-\lambda_1)^{e_1}\cdots(x-\lambda_r)^{e_r}\), i.e., \(T\) has all of its eigenvalues in \(F\). Then there exists a basis \(\beta\subseteq V\) such that \([T]_{\beta}^{\beta} = J\) is in standard Jordan canonical form. In fact, if \(P^{-1}AP = J\), then, as before, if we set \(P = (p_{ij})\) and write \(w_j = p_{1j}v_1+\cdots+p_{nj}v_n\), then \(\beta = \{w_1, \ldots, w_n\}\) is the required basis, i.e., \([T]_{\beta}^{\beta} = J\).
+            </div>
+
+            <p>We ended class by working the following example.</p>
+
+            <div class="definition">
+                <span class="statement-title">Example.</span> Let \(V\) denote the space of real polynomials having degree less than or equal to two and write \(\alpha = \{1, x, x^2\}\) for its standard basis. Define \(T: V\to V\) as follows:
+                <div class="math-display" style="margin: 10px 0;">
+                    \[T(1) = 1-x, \quad T(x) = 1+3x, \quad T(x^2) = x+2x^2.\]
+                </div>
+                We found a basis \(\beta\subseteq V\) such that \([T]_{\beta}^{\beta}\) is in standard Jordan canonical form as follows.
+            </div>
+
+            <div class="definition">
+                <p style="margin: 10px 0;"><span class="statement-title">Step 1: The matrix of \(T\) in the standard basis.</span> To build \([T]_\alpha^\alpha\), write the image of each vector in \(\alpha = \{1, x, x^2\}\) as a linear combination of \(1\), \(x\), \(x^2\):</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{align*}
+                    T(1) &= 1-x \;=\; 1\cdot 1 + (-1)\cdot x + 0\cdot x^2,\\
+                    T(x) &= 1+3x \;=\; 1\cdot 1 + 3\cdot x + 0\cdot x^2,\\
+                    T(x^2) &= x+2x^2 \;=\; 0\cdot 1 + 1\cdot x + 2\cdot x^2.
+                    \end{align*}\]
+                </div>
+                <p style="margin: 10px 0;">The coefficients give the coordinate vectors</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[[T(1)]_\alpha = \begin{pmatrix} 1\\-1\\0\end{pmatrix},\quad [T(x)]_\alpha = \begin{pmatrix} 1\\3\\0\end{pmatrix},\quad [T(x^2)]_\alpha = \begin{pmatrix} 0\\1\\2\end{pmatrix}.\]
+                </div>
+                <p style="margin: 10px 0;">These are the columns of \([T]_\alpha^\alpha\), in order:</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[A := [T]_\alpha^\alpha = \begin{pmatrix} 1 & 1 & 0\\-1 & 3 & 1\\0 & 0 & 2\end{pmatrix}.\]
+                </div>
+            </div>
+
+            <div class="definition">
+                <p style="margin: 10px 0;"><span class="statement-title">Step 2: The characteristic polynomial and eigenvalues.</span> Expanding along the third row,</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\det(xI-A) = \det\begin{pmatrix} x-1 & -1 & 0\\1 & x-3 & -1\\0 & 0 & x-2\end{pmatrix} = (x-2)\det\begin{pmatrix} x-1 & -1\\1 & x-3\end{pmatrix}.\]
+                </div>
+                <p style="margin: 10px 0;">For the \(2\times 2\) determinant,</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[(x-1)(x-3)-(-1)(1) = x^2-4x+3+1 = x^2-4x+4 = (x-2)^2.\]
+                </div>
+                <p style="margin: 10px 0;">Therefore</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\det(xI-A) = (x-2)(x-2)^2 = (x-2)^3.\]
+                </div>
+                <p style="margin: 10px 0;">So \(\lambda = 2\) is the only eigenvalue, and its algebraic multiplicity is \(3\).</p>
+            </div>
+
+            <div class="definition">
+                <p style="margin: 10px 0;"><span class="statement-title">Step 3: Jordan block structure.</span> Set \(N := A-2I\). Then</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[N = \begin{pmatrix} -1 & 1 & 0\\-1 & 1 & 1\\0 & 0 & 0\end{pmatrix},\qquad N^2 = \begin{pmatrix} 0 & 0 & 1\\0 & 0 & 1\\0 & 0 & 0\end{pmatrix}.\]
+                </div>
+                <p style="margin: 10px 0;">The first two rows of \(N\) are linearly independent, so \(\operatorname{rank}N = 2\) and \(\dim E_2 = 3-2 = 1\). The eigenvalue \(2\) therefore has exactly one Jordan block, and that block has size \(3\). Thus, \(J = \begin{pmatrix} 2 & 1 & 0\\0 & 2 & 1\\0 & 0 & 2\end{pmatrix}\) is the JCF of \(A\), and thus the JCF of \(T\).</p>
+            </div>
+
+            <div class="definition">
+                <p style="margin: 10px 0;"><span class="statement-title">Step 4: The change of basis matrix \(P\).</span> Pick \(c_3\) with \(N^2c_3\neq 0\); the vector \(c_3 = e_3\) works. Then define</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[c_3 = \begin{pmatrix} 0\\0\\1\end{pmatrix},\qquad c_2 := Nc_3 = \begin{pmatrix} 0\\1\\0\end{pmatrix},\qquad c_1 := Nc_2 = \begin{pmatrix} 1\\1\\0\end{pmatrix},\]
+                </div>
+                <p style="margin: 10px 0;">so that for \(P = [c_1\ c_2\ c_3]\), we have \(P^{-1}AP = J\).</p>
+                <p style="margin: 10px 0;">The vectors \(c_1, c_2, c_3\) are coordinate vectors relative to \(\alpha\). For each \(i\), let \(w_i\in V\) be the polynomial with \([w_i]_\alpha = c_i\), so the entries of \(c_i\) are the coefficients of \(w_i\) on \(1, x, x^2\):</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{align*}
+                    w_1 &= 1\cdot 1 + 1\cdot x + 0\cdot x^2 = 1+x,\\
+                    w_2 &= 0\cdot 1 + 1\cdot x + 0\cdot x^2 = x,\\
+                    w_3 &= 0\cdot 1 + 0\cdot x + 1\cdot x^2 = x^2.
+                    \end{align*}\]
+                </div>
+                <p style="margin: 10px 0;">Let</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\beta = \{\,w_1,\; w_2,\; w_3\,\} = \{\,1+x,\; x,\; x^2\,\}.\]
+                </div>
+            </div>
+
+            <div class="definition">
+                <p style="margin: 10px 0;"><span class="statement-title">Step 5: Computing \([T]_\beta^\beta\).</span> Computing directly with the polynomials we have:</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\begin{align*}
+                    T(w_1) &= T(1)+T(x) = (1-x)+(1+3x) = 2+2x = 2(1+x) = 2\,w_1,\\
+                    T(w_2) &= T(x) = 1+3x = (1+x)+2x = w_1+2\,w_2,\\
+                    T(w_3) &= T(x^2) = x+2x^2 = w_2+2\,w_3.
+                    \end{align*}\]
+                </div>
+                <p style="margin: 10px 0;">The coefficients give the columns of \([T]_\beta^\beta\):</p>
+                <div class="math-display" style="margin: 10px 0;">
+                    \[[T]_\beta^\beta = \begin{pmatrix} 2 & 1 & 0\\0 & 2 & 1\\0 & 0 & 2\end{pmatrix} = J.\]
+                </div>
+                <p style="margin: 10px 0;">We noted that one can also check directly that \(P^{-1}AP = J\).</p>
+            </div>
+        </div>
+
     </main>
 
     <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ccc; text-align: center; color: #666;">
