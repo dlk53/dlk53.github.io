@@ -179,23 +179,23 @@
                 </div>
                 <p>Since \(A\) is upper triangular, \(p_A(x) = (x-1)(x-4)(x-6)\), so the eigenvalues of \(T\) are \(\lambda = 1, 4, 6\). These are distinct, so eigenvectors for them are linearly independent, and a basis \(\beta\) of eigenvectors will make \([T]_\beta^\beta\) diagonal.</p>
 
-                <p>For \(\lambda = 1\): \(A - I = \begin{pmatrix} 0 & 2 & 3\\ 0 & 3 & 5\\ 0 & 0 & 5\end{pmatrix}\). The third row gives \(z = 0\), and then the first row gives \(y = 0\), with \(x\) free. So \(E_1\) is spanned by \(v_1 = \begin{pmatrix} 1\\0\\0\end{pmatrix}\).</p>
+                <p>For \(\lambda = 1\): \(A - I = \begin{pmatrix} 0 & 2 & 3\\ 0 & 3 & 5\\ 0 & 0 & 5\end{pmatrix}\). The third row gives \(z = 0\), and then the first row gives \(y = 0\), with \(x\) free. So \(E_1\) is spanned by \(w_1 = \begin{pmatrix} 1\\0\\0\end{pmatrix}\).</p>
 
-                <p>For \(\lambda = 4\): \(A - 4I = \begin{pmatrix} -3 & 2 & 3\\ 0 & 0 & 5\\ 0 & 0 & 2\end{pmatrix}\). The last two rows give \(z = 0\), and then the first row gives \(-3x + 2y = 0\). Taking \(x = 2\), \(E_4\) is spanned by \(v_2 = \begin{pmatrix} 2\\3\\0\end{pmatrix}\).</p>
+                <p>For \(\lambda = 4\): \(A - 4I = \begin{pmatrix} -3 & 2 & 3\\ 0 & 0 & 5\\ 0 & 0 & 2\end{pmatrix}\). The last two rows give \(z = 0\), and then the first row gives \(-3x + 2y = 0\). Taking \(x = 2\), \(E_4\) is spanned by \(w_2 = \begin{pmatrix} 2\\3\\0\end{pmatrix}\).</p>
 
-                <p>For \(\lambda = 6\): \(A - 6I = \begin{pmatrix} -5 & 2 & 3\\ 0 & -2 & 5\\ 0 & 0 & 0\end{pmatrix}\). The second row gives \(y = \frac52 z\), and then the first row gives \(-5x + 5z + 3z = 0\), so \(x = \frac85 z\). Taking \(z = 10\), \(E_6\) is spanned by \(v_3 = \begin{pmatrix} 16\\25\\10\end{pmatrix}\).</p>
+                <p>For \(\lambda = 6\): \(A - 6I = \begin{pmatrix} -5 & 2 & 3\\ 0 & -2 & 5\\ 0 & 0 & 0\end{pmatrix}\). The second row gives \(y = \frac52 z\), and then the first row gives \(-5x + 5z + 3z = 0\), so \(x = \frac85 z\). Taking \(z = 10\), \(E_6\) is spanned by \(w_3 = \begin{pmatrix} 16\\25\\10\end{pmatrix}\).</p>
 
                 <p>Thus</p>
                 <div class="math-display">
                     \[\beta = \left\{ \begin{pmatrix} 1\\0\\0\end{pmatrix}, \begin{pmatrix} 2\\3\\0\end{pmatrix}, \begin{pmatrix} 16\\25\\10\end{pmatrix} \right\}.\]
                 </div>
 
-                <p>(ii) The columns of \([T]_\beta^\beta\) are the \(\beta\)-coordinates of \(T(v_1)\), \(T(v_2)\), \(T(v_3)\):</p>
+                <p>(ii) The columns of \([T]_\beta^\beta\) are the \(\beta\)-coordinates of \(T(w_1)\), \(T(w_2)\), \(T(w_3)\):</p>
                 <div class="math-display">
                     \[\begin{aligned}
-                    T(v_1) &= \begin{pmatrix} 1\\0\\0\end{pmatrix} = 1\cdot v_1,\\[4pt]
-                    T(v_2) &= \begin{pmatrix} 2 + 6\\ 12\\ 0\end{pmatrix} = \begin{pmatrix} 8\\12\\0\end{pmatrix} = 4\cdot v_2,\\[4pt]
-                    T(v_3) &= \begin{pmatrix} 16 + 50 + 30\\ 100 + 50\\ 60\end{pmatrix} = \begin{pmatrix} 96\\150\\60\end{pmatrix} = 6\cdot v_3.
+                    T(w_1) &= \begin{pmatrix} 1\\0\\0\end{pmatrix} = 1\cdot w_1,\\[4pt]
+                    T(w_2) &= \begin{pmatrix} 2 + 6\\ 12\\ 0\end{pmatrix} = \begin{pmatrix} 8\\12\\0\end{pmatrix} = 4\cdot w_2,\\[4pt]
+                    T(w_3) &= \begin{pmatrix} 16 + 50 + 30\\ 100 + 50\\ 60\end{pmatrix} = \begin{pmatrix} 96\\150\\60\end{pmatrix} = 6\cdot w_3.
                     \end{aligned}\]
                 </div>
                 <p>Therefore</p>
