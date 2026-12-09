@@ -1696,6 +1696,53 @@
             </div>
         </div>
 
+        <div class="problem">
+            <h2 class="problem-number">Wednesday, December 9</h2>
+
+            <p>The purpose of today's lecture was to present the <em>Rank plus Nullity</em> theorem for a linear transformation between finite dimensional vector spaces over \(F\). The emphasis was on how this theorem is really just a transcription to the setting of linear transformations of the way we count the number of independent parameters describing the solution space to a system of \(m\) linear equations in \(n\) unknowns, a fundamental property of matrices we have used throughout the semester.</p>
+
+            <div class="definition">
+                <span class="statement-title">Fundamental property.</span> Let \(A\) be an \(m\times n\) matrix over \(F\), which we regard as the coefficient matrix in a system of \(m\) linear equations in \(n\) unknowns over the field \(F\). Then: <em>the number of independent parameters describing the solution space equals \(n\) minus the number of pivots in the RREF of \(A\).</em> Or equivalently, the dimension of the nullspace of \(A\) equals \(n\) minus the number of pivots in the RREF of \(A\).
+            </div>
+
+            <p>We then discussed at length the following, which has been implicit in much of what we have done this semester.</p>
+
+            <div class="definition">
+                <span class="statement-title">Basic fact about matrices.</span> Let \(A\) be an \(m\times n\) matrix over \(F\). The following are equal.
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) The number of pivots in the RREF of \(A\).</li>
+                    <li style="list-style-type: none;">(ii) The dimension of the row space of \(A\).</li>
+                    <li style="list-style-type: none;">(iii) The dimension of the column space of \(A\).</li>
+                </ol>
+                The common number in (i)–(iii) is called the <em>rank</em> of \(A\).
+            </div>
+
+            <div class="definition">
+                <span class="statement-title">Remark.</span> In the discussion above, we noted that EROs do not change the row space of \(A\), and hence the dimension of the row space does not change under EROs. In other words, the row space of \(A\) and the row space of the RREF of \(A\) have the same dimension. We then discussed the fact that the <strong>dimension</strong> of the column space of \(A\) does not change under EROs, even though <strong>the column space itself does change</strong>. This followed from the fact that the solution space stays the same under EROs, and thus any relation on the columns of \(A\) remains a relation on the columns of the RREF. Thus, in each case, one eliminates redundant generating columns in the same way, from which it follows that the dimension of the column space of \(A\) equals the dimension of the column space of the RREF of \(A\).
+            </div>
+
+            <p>We then gave the following:</p>
+
+            <div class="definition">
+                <span class="statement-title">Definitions.</span> Let \(T: V\to W\) be a linear transformation.
+                <ol style="list-style-type: none; padding-left: 20px;">
+                    <li style="list-style-type: none;">(i) The <em>kernel of \(T\)</em>, denoted \(\mathrm{ker}\ T\), is the set \(\{v\in V\ |\ T(v) = \vec{0}_W\}\).</li>
+                    <li style="list-style-type: none;">(ii) The <em>image of \(T\)</em>, denoted \(\mathrm{im}\ T\), is the range of \(T\), i.e., \(\{T(v)\ |\ v\in V\}\).</li>
+                </ol>
+            </div>
+
+            <p>We were then able to state the <em>very important</em> theorem:</p>
+
+            <div class="definition">
+                <span class="statement-title">Rank Plus Nullity Theorem.</span> Let \(T: V\to W\) be a linear transformation between finite dimensional vector spaces over \(F\). Then,
+                <div class="math-display" style="margin: 10px 0;">
+                    \[\dim(V) = \dim(\mathrm{ker}\ T)+\dim(\mathrm{im}\ T).\]
+                </div>
+            </div>
+
+            <p>We noted that this theorem is just a transcription of the fundamental property of matrices stated above by observing that the kernel of \(T\) is playing the role of the null space of a matrix and the image of \(T\) is playing the role of the column space of a matrix. This correspondence was made explicit in the case \(T = T_A\), for \(A\) an \(m\times n\) matrix.</p>
+        </div>
+
     </main>
 
     <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ccc; text-align: center; color: #666;">
