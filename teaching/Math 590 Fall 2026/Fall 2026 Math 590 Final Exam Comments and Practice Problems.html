@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fall 2026: Math 590 Comments and Practice Problems for the Final Exam</title>
+    <script>
+        MathJax = {
+            loader: {load: ['[tex]/amscd']},
+            tex: {
+                packages: {'[+]': ['amscd']},
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global',
+                scale: 1.0
+            },
+            chtml: {
+                scale: 1.0,
+                matchFontHeight: true
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+        body {
+            font-family: 'Crimson Text', 'Georgia', 'Times New Roman', serif;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            line-height: 1.75;
+            background-color: #fafafa;
+            color: #2c2c2c;
+            font-size: 18px;
+        }
+        h1 {
+            text-align: center;
+            color: #8b2e3f;
+            border-bottom: 3px solid #8b2e3f;
+            padding-bottom: 15px;
+            font-size: 1.8em;
+        }
+        h2.section-title {
+            color: #8b2e3f;
+            font-size: 1.35em;
+            margin: 40px 0 10px;
+        }
+        .instructions {
+            background-color: #fff3cd;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .problem {
+            background-color: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #4a90e2;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .problem-number {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        h2.problem-number,
+        h3.problem-number {
+            margin-top: 0;
+            line-height: inherit;
+        }
+        .problem-number .topic {
+            font-weight: normal;
+            color: #555;
+        }
+        .definition {
+            font-style: italic;
+            background-color: #fff3cd;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 3px solid #ffc107;
+        }
+        .definition .statement-title {
+            font-style: normal;
+            font-weight: 600;
+        }
+        .math-display {
+            margin: 30px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+        p {
+            margin: 20px 0;
+            text-align: left;
+        }
+        ol, ul {
+            margin: 20px 0;
+            padding-left: 40px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        strong {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        em {
+            font-style: italic;
+        }
+        /* Accessibility improvements */
+        a:focus {
+            outline: 2px solid #4a90e2;
+            outline-offset: 2px;
+        }
+        /* Skip to main content link for screen readers */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <h1>Math 590: Comments and Practice Problems for the Final Exam</h1>
+    </header>
+
+    <main id="main-content">
+        <h2 class="section-title">Major Results</h2>
+
+        <div class="instructions">
+            <p>The following are major results from the semester that you should have a good understanding of: what each one says, when it applies, and how it is used in computations. Throughout, \(\mathbb{F}\) denotes either \(\mathbb{R}\) or \(\mathbb{C}\), and all vector spaces are over \(\mathbb{F}\).</p>
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">1. Exchange Theorem (September 4).</span> Let \(V\) be a vector space. If \(V = \mathrm{Span}\{v_1, \ldots, v_r\}\) and \(w_1, \ldots, w_s\in V\) are linearly independent, then \(s\leq r\) and, after re-indexing the \(v_j\)'s, \(V = \mathrm{Span}\{w_1, \ldots, w_s, v_{s+1}, \ldots, v_r\}\). That is, the \(w_i\)'s can be exchanged for \(s\) of the \(v_j\)'s one at a time, with the resulting set still spanning \(V\) after each exchange. As corollaries, any two bases of \(V\) have the same number of elements, so dimension is well defined.
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">2. Basis criteria when the dimension is known (September 11).</span> Let \(V\) be a vector space. If \(\dim(V) = n\) and \(v_1, \ldots, v_n\in V\), then the following are equivalent:
+            <ul>
+                <li>\(v_1, \ldots, v_n\) form a basis for \(V\);</li>
+                <li>\(\mathrm{Span}\{v_1, \ldots, v_n\} = V\);</li>
+                <li>\(v_1, \ldots, v_n\) are linearly independent.</li>
+            </ul>
+            Together with the proposition of September 9 (a spanning set contains a basis, and a linearly independent set extends to a basis), this underlies everything that follows.
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">3. Very Important Special Case of Column Vectors / Invertible Matrix Theorem (September 11 and September 25).</span> For an \(n\times n\) matrix \(A\) over \(\mathbb{F}\), the following are equivalent:
+            <ul>
+                <li>the columns of \(A\) form a basis for \(\mathbb{F}^n\);</li>
+                <li>\(AX = \vec{0}\) has only the zero solution, where \(X = (x_1, \ldots, x_n)^t\);</li>
+                <li>\(AX = b\) has a unique solution for every column vector \(b\in\mathbb{F}^n\);</li>
+                <li>the RREF of \(A\) is \(I_n\);</li>
+                <li>\(A\) is invertible;</li>
+                <li>\(|A|\neq 0\);</li>
+                <li>the linear transformation \(T_A: \mathbb{F}^n\to\mathbb{F}^n\), given by \(T_A(v) = Av\), is one-to-one and onto.</li>
+            </ul>
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">4. Algorithm for finding a basis (September 14).</span> Let \(W\) be the subspace of \(\mathbb{F}^m\) spanned by the column vectors \(v_1, \ldots, v_n\), and let \(A = [v_1\ \cdots\ v_n]\) be the \(m\times n\) matrix with these columns. If \(R\) is the RREF of \(A\) and the pivots of \(R\) lie in columns \(i_1, \ldots, i_r\), then \(v_{i_1}, \ldots, v_{i_r}\) form a basis for \(W\). This works because elementary row operations do not change the solution space.
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">5. Three Important Formulas (September 18).</span> Let \(T: V\to W\) be a linear transformation, \(\alpha = \{v_1, \ldots, v_n\}\) a basis for \(V\) and \(\beta = \{w_1, \ldots, w_m\}\) a basis for \(W\). Here \([v]_\alpha\in\mathbb{F}^n\) is the coordinate vector of \(v\) with respect to \(\alpha\), and \([T]^\beta_\alpha\) is the \(m\times n\) matrix whose \(j\)th column is \([T(v_j)]_\beta\).
+            <ul>
+                <li>\([cu+dv]_\alpha = c[u]_\alpha+d[v]_\alpha\), for all \(c, d\in\mathbb{F}\) and \(u, v\in V\);</li>
+                <li>\([T(v)]_\beta = [T]^\beta_\alpha\cdot[v]_\alpha\), for all \(v\in V\);</li>
+                <li>if \(S: W\to U\) is a linear transformation and \(\gamma\) is a basis for \(U\), then \(ST: V\to U\) is a linear transformation and \([ST]^\gamma_\alpha = [S]^\gamma_\beta\cdot[T]^\beta_\alpha\).</li>
+            </ul>
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">6. Change of Basis Formula (September 21).</span> Let \(T: V\to V\) be a linear transformation, \(\alpha, \beta\) bases for \(V\), and \(I: V\to V\) the identity transformation. Then
+            <div class="math-display" style="margin: 10px 0;">
+                \[[T]^\beta_\beta = [I]^\beta_\alpha\cdot[T]^\alpha_\alpha\cdot[I]^\alpha_\beta.\]
+            </div>
+            Setting \(A = [T]^\alpha_\alpha\), \(B = [T]^\beta_\beta\) and \(P = [I]^\alpha_\beta\) (the change of basis matrix, whose columns are the coordinate vectors of the elements of \(\beta\) with respect to \(\alpha\)), this reads \(B = P^{-1}AP\).
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">7. Properties of the determinant (September 23 and 25).</span> Let \(A = (a_{ij})\) and \(B\) be \(n\times n\) matrices over \(\mathbb{F}\), and write \(A_{ij}\) for the \((n-1)\times(n-1)\) matrix obtained from \(A\) by deleting its \(i\)th row and \(j\)th column.
+            <ul>
+                <li>\(|A|\) may be computed by expanding along any row or any column:
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[\begin{align*}
+                        |A| &= \sum_{j=1}^n (-1)^{i+j}a_{ij}|A_{ij}| && \text{(expansion along the \(i\)th row)},\\
+                        |A| &= \sum_{i=1}^n (-1)^{i+j}a_{ij}|A_{ij}| && \text{(expansion along the \(j\)th column)}.
+                        \end{align*}\]
+                    </div>
+                </li>
+                <li>Interchanging two rows changes the sign of \(|A|\), multiplying a row by \(\lambda\) multiplies \(|A|\) by \(\lambda\), and adding a multiple of one row to another leaves \(|A|\) unchanged.</li>
+                <li>\(|AB| = |A|\cdot|B|\).</li>
+                <li>Let \(A'\) be the classical adjoint of \(A\), the transpose of the matrix whose \((i,j)\) entry is \((-1)^{i+j}|A_{ij}|\). Then \(AA' = |A|\cdot I_n = A'A\), so \(A^{-1} = \frac{1}{|A|}A'\) when \(|A|\neq 0\).</li>
+                <li>Cramer's Rule: if \(|A|\neq 0\), the solution to \(AX = b\) is given by \(x_j = |B_j|/|A|\), where \(B_j\) is obtained from \(A\) by replacing its \(j\)th column by \(b\).</li>
+            </ul>
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">8. Diagonalizability Theorem (October 9).</span> Let \(A\) be an \(n\times n\) matrix over \(\mathbb{F}\). For an eigenvalue \(\lambda\) of \(A\), write \(p_A(x) = (x-\lambda)^e q(x)\) with \(q(\lambda)\neq 0\); then \(e\) is the algebraic multiplicity of \(\lambda\), and \(\dim E_\lambda\) is its geometric multiplicity, where \(E_\lambda\) is the eigenspace of \(\lambda\). The theorem: \(A\) is diagonalizable over \(\mathbb{F}\) (that is, \(P^{-1}AP\) is diagonal for some invertible \(P\) over \(\mathbb{F}\)) if and only if all of its eigenvalues belong to \(\mathbb{F}\) and, for each eigenvalue, its algebraic multiplicity equals its geometric multiplicity. In this case, \(P\) is obtained by putting bases for the eigenspaces in as its columns. The key components (October 12): the geometric multiplicity of an eigenvalue is at most its algebraic multiplicity, and eigenvectors corresponding to distinct eigenvalues are linearly independent.
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">9. Spectral Theorem for real symmetric matrices (October 21 and 23).</span> Recall that a real \(n\times n\) matrix \(Q\) is orthogonal if its columns are mutually orthogonal and have length one, equivalently, \(Q^t = Q^{-1}\). If \(A\) is an \(n\times n\) real symmetric matrix (that is, \(A^t = A\)), then \(A\) is orthogonally diagonalizable: there exists an orthogonal matrix \(Q\) such that \(Q^{-1}AQ = Q^tAQ\) is diagonal.
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">10. Gram&ndash;Schmidt Process (October 30).</span> Let \(V\) be a vector space over \(\mathbb{R}\) with inner product \(\langle\ ,\ \rangle\). Any linearly independent set \(\{v_1, \ldots, v_r\}\) can be replaced by an orthogonal set \(\{w_1, \ldots, w_r\}\) with the same span, constructed inductively by \(w_1 = v_1\) and
+            <div class="math-display" style="margin: 10px 0;">
+                \[w_{i+1} = v_{i+1} - \frac{\langle v_{i+1}, w_1\rangle}{\langle w_1, w_1\rangle}w_1 - \cdots - \frac{\langle v_{i+1}, w_i\rangle}{\langle w_i, w_i\rangle}w_i.\]
+            </div>
+            In particular, every finite dimensional inner product space has an orthonormal basis. A companion fact (October 28): if \(\{u_1, \ldots, u_n\}\) is an orthonormal basis, then \(v = \langle v, u_1\rangle u_1+\cdots+\langle v, u_n\rangle u_n\).
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">11. Singular Value Decomposition (November 2 and 4).</span> Let \(A\) be an \(m\times n\) matrix over \(\mathbb{R}\) with \(r = \mathrm{rank}(A)\). Then \(A = Q\Sigma P^t\), where \(Q\) is an orthogonal \(m\times m\) matrix, \(P\) is an orthogonal \(n\times n\) matrix, and \(\Sigma\) is the \(m\times n\) pseudo-diagonal matrix with diagonal entries \(\sigma_1, \ldots, \sigma_r, 0, \ldots, 0\). The singular values \(\sigma_1\geq\cdots\geq\sigma_r > 0\) are the square roots of the non-zero eigenvalues \(\lambda_1\geq\cdots\geq\lambda_r\) of \(A^tA\); the columns \(v_1, \ldots, v_n\) of \(P\) are an orthonormal basis of eigenvectors of \(A^tA\), and the first \(r\) columns of \(Q\) are \(u_i = \frac{1}{\sigma_i}Av_i\). Setting \(\Sigma^+\) to be the \(n\times m\) pseudo-diagonal matrix with diagonal entries \(\sigma_1^{-1}, \ldots, \sigma_r^{-1}\), the pseudo-inverse of \(A\) is \(A^+ = P\Sigma^+Q^t\). For the system \(AX = B\), \(X_0 = A^+B\) minimizes \(\|AX-B\|\) (a least squares solution), and when the system has infinitely many solutions, \(X_0\) is the solution of smallest length.
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">12. Complex Spectral Theorem (November 18).</span> For a complex \(n\times n\) matrix \(A\), let \(A^* = \overline{A}^t\) denote its adjoint (conjugate transpose), and use the dot product \(v\cdot w = v^t\overline{w}\) on \(\mathbb{C}^n\). Then \(A\) is orthogonally diagonalizable in the complex sense (that is, \(Q^*AQ\) is diagonal for some \(Q\) with \(Q^* = Q^{-1}\)) if and only if \(A\) is normal, that is, \(AA^* = A^*A\). Self-adjoint matrices, those with \(A^* = A\), are a special case (November 16).
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">13. Jordan Canonical Form Theorem (November 20, with the key facts of November 30).</span> For \(\lambda\in\mathbb{F}\) and \(s\geq 1\), the Jordan block \(J(\lambda, s)\) is the \(s\times s\) matrix with \(\lambda\) down its diagonal, \(1\)s directly above the diagonal, and \(0\)s elsewhere. Let \(A\) be an \(n\times n\) matrix over \(\mathbb{F}\) all of whose eigenvalues lie in \(\mathbb{F}\). Then there exists an invertible \(P\) over \(\mathbb{F}\) with \(P^{-1}AP = J\), a block diagonal matrix whose diagonal blocks are Jordan blocks \(J(\lambda, s)\) with each \(\lambda\) an eigenvalue of \(A\). For each eigenvalue \(\lambda\):
+            <ul>
+                <li>the sum of the sizes of the Jordan blocks for \(\lambda\) equals the algebraic multiplicity of \(\lambda\);</li>
+                <li>the number of Jordan blocks for \(\lambda\) equals \(\dim E_\lambda\).</li>
+            </ul>
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">14. Matrix-to-Transformation Theorem (December 4).</span> Let \(T: V\to V\) be a linear transformation, \(\alpha = \{v_1, \ldots, v_n\}\subseteq V\) a basis, and \(A = [T]^\alpha_\alpha\).
+            <ul>
+                <li>If \(B = P^{-1}AP\) for some invertible \(n\times n\) matrix \(P\) over \(\mathbb{F}\), then there exists a basis \(\beta\subseteq V\) with \([T]^\beta_\beta = B\).</li>
+                <li>To find \(\beta\), write \(P = (p_{ij})\) and set \(w_j = p_{1j}v_1+\cdots+p_{nj}v_n\). Then \(\beta = \{w_1, \ldots, w_n\}\); equivalently, \([I_V]^\alpha_\beta = P\).</li>
+                <li>Conversely, for any basis \(\beta\), \([T]^\beta_\beta = P^{-1}AP\) with \(P = [I_V]^\alpha_\beta\); this is the Change of Basis Formula.</li>
+            </ul>
+            In short, if \(B = P^{-1}AP\) for some invertible \(P\), then \(B\) is itself a matrix of \(T\), with respect to a basis that can be written down from \(P\).
+
+            <p style="margin: 10px 0;"><span class="statement-title">Diagonalizability</span> (the corollary of December 4). If some matrix representing \(T\) is diagonalizable, with \(P^{-1}AP = D\), then \(T\) is diagonalizable: the basis \(\beta\) built from the columns of \(P\) satisfies \([T]^\beta_\beta = D\), so \(\beta\) consists of eigenvectors of \(T\). Together with the proposition of October 14, the following are equivalent: \(T\) is diagonalizable; some matrix representing \(T\) is diagonalizable; every matrix representing \(T\) is diagonalizable. Thus the Diagonalizability Theorem applies to any linear operator through any one of its matrices.</p>
+
+            <p style="margin: 10px 0;"><span class="statement-title">Jordan canonical form</span> (the Second Application of December 7). If \(T\) has all of its eigenvalues in \(\mathbb{F}\) and \(P^{-1}AP = J\) is in standard Jordan canonical form, then the basis \(\beta\) built from the columns of \(P\) satisfies \([T]^\beta_\beta = J\). So every such linear operator, not just every matrix, has a basis with respect to which its matrix is in Jordan canonical form. In practice, one finds the columns of \(P\) for \(A\) in coordinates, and then converts each column back into a vector of \(V\); in the example of December 7, the columns of \(P\) became the polynomials \(1+x\), \(x\), \(x^2\).</p>
+        </div>
+
+        <div class="definition">
+            <span class="statement-title">15. Rank Plus Nullity Theorem (December 9).</span> If \(T: V\to W\) is a linear transformation between finite dimensional vector spaces, then \(\dim(V) = \dim(\ker T)+\dim(\mathrm{im}\, T)\), where \(\ker T = \{v\in V\mid T(v) = \vec{0}\}\) and \(\mathrm{im}\, T = \{T(v)\mid v\in V\}\). The matrix version: for any \(m\times n\) matrix \(A\) over \(\mathbb{F}\), the dimension of the null space of \(A\) is \(n\) minus the number of pivots in the RREF of \(A\), and the number of pivots in the RREF of \(A\), the dimension of the row space of \(A\) and the dimension of the column space of \(A\) are equal (the rank of \(A\)).
+        </div>
+
+        <h2 class="section-title">Practice Problems</h2>
+
+        <!-- Problem 1 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 1 <span class="topic">(Subspaces, bases and dimension)</span></h3>
+
+            <p>For each of the following subsets, determine whether or not it is a subspace of the given vector space. For those that are subspaces, find a basis and give the dimension. For those that are not, say which condition in the definition of subspace fails.</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) \(W = \left\{(x,y,z,w)^t\in\mathbb{R}^4\ \middle|\ x-y+2z = 0 \text{ and } y+z-w = 0\right\}\).</li>
+                <li style="list-style-type: none;">(b) \(W = \{X\in\mathrm{M}_2(\mathbb{R})\mid XN = NX\}\), where \(N = \begin{pmatrix} 1 & 2\\0 & 1\end{pmatrix}\).</li>
+                <li style="list-style-type: none;">(c) \(W = \{p(x)\in P(3)\mid p(1) = 0 \text{ and } p'(1) = 0\}\).</li>
+                <li style="list-style-type: none;">(d) \(W = \{(x,y,z)^t\in\mathbb{R}^3\mid x^2 = y^2\}\).</li>
+                <li style="list-style-type: none;">(e) \(W = \{A\in\mathrm{M}_2(\mathbb{R})\mid \det(A) = 0\}\).</li>
+                <li style="list-style-type: none;">(f) \(W = \{p(x)\in P(2)\mid p(-x) = p(x)\}\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 2 <span class="topic">(Linear independence, span and a parameter)</span></h3>
+
+            <p>For \(k\in\mathbb{C}\), let</p>
+            <div class="math-display">
+                \[v_1 = \begin{pmatrix} 1\\1\\k\end{pmatrix},\quad v_2 = \begin{pmatrix} 1\\k\\1\end{pmatrix},\quad v_3 = \begin{pmatrix} k\\1\\1\end{pmatrix}\]
+            </div>
+            <p>in \(\mathbb{C}^3\), and let \(A = [v_1\ v_2\ v_3]\).</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Compute \(|A|\) and factor it as a polynomial in \(k\).</li>
+                <li style="list-style-type: none;">(b) Find all \(k\) for which \(v_1, v_2, v_3\) are linearly dependent. For each such \(k\), find a non-trivial dependence relation among \(v_1, v_2, v_3\).</li>
+                <li style="list-style-type: none;">(c) For \(k = -2\), use the algorithm for finding a basis to find a basis for \(\mathrm{Span}\{v_1, v_2, v_3\}\), and give its dimension. Determine whether \(w = (1, 2, -3)^t\) lies in \(\mathrm{Span}\{v_1, v_2, v_3\}\), and if so, write \(w\) as a linear combination of \(v_1, v_2, v_3\) in two different ways. Why doesn't this contradict uniqueness of representation?</li>
+                <li style="list-style-type: none;">(d) For \(k = 1\), describe \(\mathrm{Span}\{v_1, v_2, v_3\}\) and find its dimension.</li>
+                <li style="list-style-type: none;">(e) For \(k = 0\), explain without row reducing why the system \(AX = b\) has a unique solution for every \(b\in\mathbb{C}^3\). Then use Cramer's Rule to solve \(AX = (2, 0, 2)^t\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 3 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 3 <span class="topic">(Sums, intersections and direct sums)</span></h3>
+
+            <p>Let \(P(3)\) denote the space of real polynomials of degree at most three, and let</p>
+            <div class="math-display">
+                \[W_1 = \{p(x)\in P(3)\mid p(1) = 0\} \quad\text{and}\quad W_2 = \{p(x)\in P(3)\mid p(-1) = 0\}.\]
+            </div>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Show that \(W_1\) and \(W_2\) are subspaces of \(P(3)\). Find a basis for each and give its dimension.</li>
+                <li style="list-style-type: none;">(b) Find a basis for \(W_1\cap W_2\) and give its dimension.</li>
+                <li style="list-style-type: none;">(c) Find \(\dim(W_1+W_2)\). Is \(W_1+W_2 = P(3)\)? Is the sum \(W_1+W_2\) a direct sum?</li>
+                <li style="list-style-type: none;">(d) Find a subspace \(W_3\subseteq P(3)\) such that \(P(3) = W_1\bigoplus W_3\). Justify your answer.</li>
+                <li style="list-style-type: none;">(e) Let \(U = \mathrm{Span}\{1+x,\ 1-x^2,\ 2+x-x^2,\ x+x^3\}\). By writing the coordinate vectors of these polynomials with respect to \(\{1, x, x^2, x^3\}\) as the columns of a matrix, use the algorithm for finding a basis to find a basis for \(U\) consisting of some of the given polynomials. Then decide whether \(P(3) = U\bigoplus\mathrm{Span}\{x^3\}\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 4 <span class="topic">(Coordinates and the matrix of a linear transformation)</span></h3>
+
+            <p>Define \(T: P(2)\to\mathrm{M}_2(\mathbb{R})\) by</p>
+            <div class="math-display">
+                \[T(p(x)) = \begin{pmatrix} p(0) & p(1)\\p(-1) & p'(0)\end{pmatrix}.\]
+            </div>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Verify that \(T\) is a linear transformation.</li>
+                <li style="list-style-type: none;">(b) Let \(\alpha = \{1, x, x^2\}\) and \(\beta = \{E_{11}, E_{12}, E_{21}, E_{22}\}\). Find \([T]^\beta_\alpha\).</li>
+                <li style="list-style-type: none;">(c) For \(p(x) = 2-x+3x^2\), calculate \([T(p(x))]_\beta\) in two ways: directly, and by using the formula \([T(v)]_\beta = [T]^\beta_\alpha\cdot[v]_\alpha\).</li>
+                <li style="list-style-type: none;">(d) Is \(T\) one-to-one? Is \(T\) onto? Justify your answers.</li>
+                <li style="list-style-type: none;">(e) Let \(\alpha' = \{1,\ 1+x,\ (1+x)^2\}\). Find the change of basis matrix \([I]^\alpha_{\alpha'}\), and use the formula \([T]^\beta_{\alpha'} = [T]^\beta_\alpha\cdot[I]^\alpha_{\alpha'}\) to find \([T]^\beta_{\alpha'}\). Check the third column of your answer by computing \(T((1+x)^2)\) directly.</li>
+            </ol>
+        </div>
+
+        <!-- Problem 5 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 5 <span class="topic">(Change of basis and composition)</span></h3>
+
+            <p>Let \(T: \mathbb{R}^2\to\mathbb{R}^2\) be given by \(T\begin{pmatrix} x\\y\end{pmatrix} = \begin{pmatrix} 5x-4y\\2x-y\end{pmatrix}\) and \(S: \mathbb{R}^2\to\mathbb{R}^2\) by \(S\begin{pmatrix} x\\y\end{pmatrix} = \begin{pmatrix} x+y\\x-2y\end{pmatrix}\). Let \(\alpha = \{e_1, e_2\}\) be the standard basis, and let \(\beta = \{f_1, f_2\}\) with \(f_1 = \begin{pmatrix} 1\\1\end{pmatrix}\) and \(f_2 = \begin{pmatrix} 2\\1\end{pmatrix}\).</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Find \(A = [T]^\alpha_\alpha\) and \([S]^\alpha_\alpha\).</li>
+                <li style="list-style-type: none;">(b) Find the change of basis matrices \(P = [I]^\alpha_\beta\) and \([I]^\beta_\alpha\), and verify that their product in either order is \(I_2\).</li>
+                <li style="list-style-type: none;">(c) Use the change of basis formula to calculate \([T]^\beta_\beta\). Check your answer by computing \(T(f_1)\) and \(T(f_2)\) directly and writing them in terms of \(f_1, f_2\).</li>
+                <li style="list-style-type: none;">(d) Find \([T]^\alpha_\beta\), and use the product formula \([ST]^\alpha_\beta = [S]^\alpha_\alpha\cdot[T]^\alpha_\beta\) to find \([ST]^\alpha_\beta\). Check your answer by computing \(ST(f_1)\) and \(ST(f_2)\) directly.</li>
+                <li style="list-style-type: none;">(e) Use part (c) to find a formula for \(T^n\begin{pmatrix} x\\y\end{pmatrix}\), for every \(n\geq 1\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 6 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 6 <span class="topic">(Determinants, the adjugate and Cramer's Rule)</span></h3>
+
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Use elementary row operations to calculate the determinant of
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[M = \begin{pmatrix} 2 & 1 & 0 & 3\\4 & 3 & 1 & 7\\-2 & 0 & 2 & 1\\2 & 3 & 4 & 9\end{pmatrix}.\]
+                    </div>
+                    Then check your answer by expanding along a row or column of your choice.</li>
+                <li style="list-style-type: none;">(b) Find all real numbers \(t\) for which the matrix \(B_t = \begin{pmatrix} 1 & t & 0\\t & 1 & t\\0 & t & 1\end{pmatrix}\) is invertible.</li>
+                <li style="list-style-type: none;">(c) Let \(C = \begin{pmatrix} 2 & 1 & 0\\1 & 3 & 1\\0 & 1 & 2\end{pmatrix}\). Calculate \(|C|\) and the classical adjoint \(C'\) of \(C\), and use them to find \(C^{-1}\). Check that \(CC' = |C|\cdot I_3\).</li>
+                <li style="list-style-type: none;">(d) Use Cramer's Rule to solve the following system, and check your answer using \(C^{-1}\) from (c).
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[\begin{align*}
+                        2x_1 + x_2 \phantom{{}+ 2x_3} &= 1\\
+                        x_1 + 3x_2 + x_3 &= 0\\
+                        x_2 + 2x_3 &= 1
+                        \end{align*}\]
+                    </div>
+                </li>
+                <li style="list-style-type: none;">(e) Suppose \(A\) is a \(4\times 4\) matrix with \(|A| = -2\), and \(P\) is an invertible \(4\times 4\) matrix. Calculate \(|3A|\), \(|A^{-1}|\), \(|A^tA|\), \(|A'|\) and \(|P^{-1}AP|\), where \(A'\) is the classical adjoint of \(A\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 7 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 7 <span class="topic">(Diagonalizability)</span></h3>
+
+            <p>Let</p>
+            <div class="math-display">
+                \[A = \begin{pmatrix} 2 & 1 & -1\\0 & 2 & 0\\0 & 1 & 1\end{pmatrix}, \qquad B = \begin{pmatrix} 3 & 1 & -1\\3 & 2 & -3\\4 & 1 & -2\end{pmatrix}.\]
+            </div>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Compute \(p_A(x)\) and \(p_B(x)\), and list the eigenvalues of each matrix.</li>
+                <li style="list-style-type: none;">(b) For each eigenvalue of \(A\) and of \(B\), find a basis for its eigenspace and give its algebraic and geometric multiplicity.</li>
+                <li style="list-style-type: none;">(c) Use the Diagonalizability Theorem to decide which of \(A\), \(B\) is diagonalizable.</li>
+                <li style="list-style-type: none;">(d) For the matrix that is diagonalizable, find an invertible \(P\) and a diagonal \(D\) with \(P^{-1}MP = D\), and check your answer by verifying \(MP = PD\). For the matrix that is not diagonalizable, explain why no such \(P\) exists.</li>
+                <li style="list-style-type: none;">(e) For the matrix that is diagonalizable, use part (d) to compute its tenth power, expressing your answer in terms of powers of integers.</li>
+            </ol>
+        </div>
+
+        <!-- Problem 8 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 8 <span class="topic">(Multiplicities and the role of the field \(\mathbb{F}\))</span></h3>
+
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) For \(a\in\mathbb{R}\), let \(C_a = \begin{pmatrix} 3 & 0 & a\\0 & 3 & 0\\0 & 1 & 2\end{pmatrix}\). Find \(p_{C_a}(x)\) and show that it does not depend on \(a\).</li>
+                <li style="list-style-type: none;">(b) Find \(\dim E_3\) as a function of \(a\). For which values of \(a\) is \(C_a\) diagonalizable? For each such \(a\), find \(P\) and \(D\) with \(P^{-1}C_aP = D\).</li>
+                <li style="list-style-type: none;">(c) A \(6\times 6\) matrix \(M\) has \(p_M(x) = (x-2)^4(x+3)^2\). List every possible pair \((\dim E_2, \dim E_{-3})\). For which pairs is \(M\) diagonalizable?</li>
+                <li style="list-style-type: none;">(d) Let \(N = \begin{pmatrix} 1 & -2\\1 & 3\end{pmatrix}\). Show that \(N\) is not diagonalizable over \(\mathbb{R}\). Then show that \(N\) is diagonalizable over \(\mathbb{C}\) by finding \(P\) with complex entries such that \(P^{-1}NP\) is diagonal, and check that \(NP = PD\).</li>
+                <li style="list-style-type: none;">(e) Suppose \(A\) is an \(n\times n\) diagonalizable matrix over \(\mathbb{F}\). Show that \(A^2\) is diagonalizable, and that if \(A\) is invertible, then \(A^{-1}\) is diagonalizable. Then give an example of a \(2\times 2\) matrix \(A\) that is not diagonalizable, but such that \(A^2\) is diagonalizable.</li>
+            </ol>
+        </div>
+
+        <!-- Problem 9 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 9 <span class="topic">(Eigenvalues and eigenvectors of linear operators)</span></h3>
+
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Let \(V = P(2)\) and define \(T: V\to V\) by \(T(f) = 2f(x)-(x-1)f'(x)\). Find \(A = [T]^\alpha_\alpha\) for \(\alpha = \{1, x, x^2\}\).</li>
+                <li style="list-style-type: none;">(b) Find the eigenvalues of \(T\). For each eigenvalue, find an eigenvector of \(A\), and then the corresponding eigenvector of \(T\) (a polynomial). Verify \(T(f) = \lambda f\) directly for each polynomial you found.</li>
+                <li style="list-style-type: none;">(c) Let \(\beta\) be the basis of eigenvectors of \(T\) from (b). Write down the change of basis matrix \(P = [I_V]^\alpha_\beta\), and use the change of basis formula to confirm that \([T]^\beta_\beta = P^{-1}AP\) is diagonal.</li>
+                <li style="list-style-type: none;">(d) Let \(S: \mathrm{M}_2(\mathbb{R})\to\mathrm{M}_2(\mathbb{R})\) be given by \(S(X) = GX\), where \(G = \begin{pmatrix} 1 & 2\\0 & 3\end{pmatrix}\). Find the matrix of \(S\) with respect to the basis \(\{E_{11}, E_{12}, E_{21}, E_{22}\}\), its eigenvalues, and the algebraic and geometric multiplicity of each.</li>
+                <li style="list-style-type: none;">(e) Is \(S\) diagonalizable? If so, give a basis \(\gamma\) of \(\mathrm{M}_2(\mathbb{R})\) consisting of eigenvectors of \(S\), and write down \([S]^\gamma_\gamma\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 10 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 10 <span class="topic">(Systems of first order linear differential equations)</span></h3>
+
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Write the system
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[\begin{align*}
+                        x_1'(t) &= x_1(t)+2x_2(t)\\
+                        x_2'(t) &= 3x_1(t)+2x_2(t)
+                        \end{align*}\]
+                    </div>
+                    in the form \(X'(t) = AX(t)\), and diagonalize \(A\).</li>
+                <li style="list-style-type: none;">(b) Find the general solution \(X(t)\).</li>
+                <li style="list-style-type: none;">(c) Find the solution satisfying \(x_1(0) = 0\) and \(x_2(0) = 5\), and check that it satisfies both the system and the initial conditions.</li>
+                <li style="list-style-type: none;">(d) Solve \(X'(t) = MX(t)\) with \(X(0) = (1, 1, 1)^t\), where \(M = \begin{pmatrix} 1 & 0 & 0\\1 & 2 & 0\\-1 & 1 & 3\end{pmatrix}\).</li>
+                <li style="list-style-type: none;">(e) Explain why the diagonalization method cannot be used to solve \(X'(t) = KX(t)\), where \(K = \begin{pmatrix} 2 & 1\\0 & 2\end{pmatrix}\). Then verify directly that \(x_1(t) = (c_1+c_2t)e^{2t}\), \(x_2(t) = c_2e^{2t}\) is a solution for all constants \(c_1, c_2\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 11 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 11 <span class="topic">(The spectral theorem for real symmetric matrices)</span></h3>
+
+            <p>Let</p>
+            <div class="math-display">
+                \[S = \begin{pmatrix} 5 & -1 & 2\\-1 & 5 & 2\\2 & 2 & 2\end{pmatrix}.\]
+            </div>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Explain, by citing the relevant theorem, why \(S\) must be orthogonally diagonalizable before you compute anything.</li>
+                <li style="list-style-type: none;">(b) Find \(p_S(x)\) and the eigenvalues of \(S\). (Hint: \(0\) is an eigenvalue.)</li>
+                <li style="list-style-type: none;">(c) Find a basis for each eigenspace. Check that every vector in one eigenspace is orthogonal to every vector in the other.</li>
+                <li style="list-style-type: none;">(d) Use Gram&ndash;Schmidt to find an orthogonal basis for the two-dimensional eigenspace. Then write down an orthogonal matrix \(Q\) and a diagonal matrix \(D\) with \(Q^{-1}SQ = D\). Verify that \(Q^tQ = I_3\).</li>
+                <li style="list-style-type: none;">(e) (Following the proof of the \(3\times 3\) case from class.) Let \(v = (1, 1, -2)^t\) and let \(W\) be the set of vectors orthogonal to \(v\). Find a basis for \(W\), and show that \(W\) is exactly one of the eigenspaces of \(S\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 12 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 12 <span class="topic">(Inner products and the Gram&ndash;Schmidt process)</span></h3>
+
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) On \(P(2)\), define \(\langle f, g\rangle = f(0)g(0)+f(1)g(1)+f(2)g(2)\). Verify that this is an inner product on \(P(2)\). Then explain why the same formula does not define an inner product on \(P(3)\) by finding a non-zero \(p(x)\in P(3)\) with \(\langle p, p\rangle = 0\).</li>
+                <li style="list-style-type: none;">(b) Using the inner product from (a), apply Gram&ndash;Schmidt to \(\{1, x, x^2\}\), compute the length of each resulting vector, and give an orthonormal basis for \(P(2)\).</li>
+                <li style="list-style-type: none;">(c) Use Fact (ii) and your answer to (b) to write \(p(x) = 1+x^2\) as a linear combination of the orthonormal basis vectors, without solving a linear system.</li>
+                <li style="list-style-type: none;">(d) On \(\mathrm{M}_2(\mathbb{R})\), use \(\langle X, Y\rangle = \mathrm{tr}(X^tY)\). Let \(W\) be the subspace of symmetric matrices. Apply Gram&ndash;Schmidt to the basis
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[X_1 = \begin{pmatrix} 1 & 1\\1 & 0\end{pmatrix},\quad X_2 = \begin{pmatrix} 0 & 1\\1 & 1\end{pmatrix},\quad X_3 = \begin{pmatrix} 1 & 0\\0 & 1\end{pmatrix}\]
+                    </div>
+                    of \(W\) to get an orthogonal basis for \(W\). Then find a matrix of length one that is orthogonal to every element of \(W\).</li>
+                <li style="list-style-type: none;">(e) Find an orthonormal basis of \(\mathbb{R}^3\) whose first vector is \(u_1 = \frac{1}{3}(1, 2, 2)^t\), by extending \(u_1\) to a basis of \(\mathbb{R}^3\) and applying Gram&ndash;Schmidt. Then use Fact (ii) to write \((3, 0, 3)^t\) in terms of your orthonormal basis.</li>
+            </ol>
+        </div>
+
+        <!-- Problem 13 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 13 <span class="topic">(The singular value decomposition, pseudo-inverses and least squares)</span></h3>
+
+            <p>Let</p>
+            <div class="math-display">
+                \[A = \begin{pmatrix} 1 & -1\\-2 & 2\\2 & -2\end{pmatrix}, \qquad B = \begin{pmatrix} 1 & 1 & 0\\0 & 1 & 1\end{pmatrix}.\]
+            </div>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Compute \(A^tA\), its eigenvalues, the non-zero singular value(s) of \(A\), and \(\mathrm{rank}(A)\).</li>
+                <li style="list-style-type: none;">(b) Find an orthogonal matrix \(P = [v_1\ v_2]\) diagonalizing \(A^tA\), with the eigenvalues in decreasing order. Set \(u_1 = \frac{1}{\sigma_1}Av_1\), extend \(u_1\) to an orthonormal basis \(u_1, u_2, u_3\) of \(\mathbb{R}^3\) (using Gram&ndash;Schmidt if necessary), and write down \(Q\) and \(\Sigma\) with \(A = Q\Sigma P^t\). Check that \(AP = Q\Sigma\).</li>
+                <li style="list-style-type: none;">(c) Compute the pseudo-inverse \(A^+ = P\Sigma^+Q^t\).</li>
+                <li style="list-style-type: none;">(d) Show that \(AX = (9, 0, 0)^t\) has no solution. Find \(X_0 = A^+(9, 0, 0)^t\) and compute the minimum value of \(\|AX-(9, 0, 0)^t\|\). Find a different vector \(X_1\) with \(\|AX_1-(9, 0, 0)^t\|\) equal to this same minimum, and check that \(\|X_0\| < \|X_1\|\).</li>
+                <li style="list-style-type: none;">(e) Following the Important Remark from class, find an SVD of \(B\) by starting with \(BB^t\), and compute \(B^+\). The system \(BX = (3, 3)^t\) has infinitely many solutions. Find all of them, find \(X_0 = B^+(3, 3)^t\), and show that \(X_0\) is the solution of smallest length.</li>
+            </ol>
+        </div>
+
+        <!-- Problem 14 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 14 <span class="topic">(The complex dot product and the adjoint)</span></h3>
+
+            <p>Throughout, the dot product on \(\mathbb{C}^n\) is \(v\cdot w = v^t\overline{w}\), so that \((\lambda v)\cdot w = \lambda(v\cdot w)\) and \(v\cdot(\lambda w) = \overline{\lambda}(v\cdot w)\).</p>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Let \(v = (1+i, 2-i)^t\) and \(w = (i, 3)^t\). Compute \(v\cdot w\), \(w\cdot v\), \(\|v\|\) and \(\|w\|\), and check that \(w\cdot v = \overline{v\cdot w}\).</li>
+                <li style="list-style-type: none;">(b) With \(v, w\) as in (a) and \(\lambda = 2i\), compute \((\lambda v)\cdot w\) and \(v\cdot(\lambda w)\), and compare each with \(\lambda(v\cdot w)\).</li>
+                <li style="list-style-type: none;">(c) Let \(A = \begin{pmatrix} 1 & i\\2 & 1-i\end{pmatrix}\). Find \(A^*\), and verify that \((Av)\cdot w = v\cdot(A^*w)\) for \(v, w\) as in (a).</li>
+                <li style="list-style-type: none;">(d) Let \(A\) be any \(n\times n\) matrix over \(\mathbb{C}\). Show that \(A^*A\) and \(AA^*\) are self-adjoint, and that \((A^*Av)\cdot v = \|Av\|^2\) for all \(v\in\mathbb{C}^n\). Conclude that every eigenvalue of \(A^*A\) is a real number greater than or equal to \(0\).</li>
+                <li style="list-style-type: none;">(e) Suppose \(A\) is self-adjoint and \(Av = \lambda v\) with \(v\neq\vec{0}\). By computing \((Av)\cdot v\) in two ways, show that \(\lambda\) is a real number. Then show that if \(Av_1 = \lambda_1v_1\) and \(Av_2 = \lambda_2v_2\) with \(\lambda_1\neq\lambda_2\), then \(v_1\cdot v_2 = 0\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 15 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 15 <span class="topic">(Self-adjoint matrices and the complex spectral theorem)</span></h3>
+
+            <p>Let</p>
+            <div class="math-display">
+                \[H = \begin{pmatrix} 3 & 1-i\\1+i & 2\end{pmatrix}, \qquad K = \begin{pmatrix} 2 & 0 & i\\0 & 3 & 0\\-i & 0 & 2\end{pmatrix}.\]
+            </div>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Verify that \(H\) and \(K\) are self-adjoint. Is either of them symmetric in the ordinary sense?</li>
+                <li style="list-style-type: none;">(b) Find the eigenvalues of \(H\) and a basis for each eigenspace. Check that the eigenvectors are orthogonal with respect to the complex dot product.</li>
+                <li style="list-style-type: none;">(c) Find a complex orthogonal matrix \(Q\) (that is, \(Q^* = Q^{-1}\)) such that \(Q^*HQ\) is diagonal. Verify that \(Q^*Q = I_2\) and compute \(Q^*HQ\).</li>
+                <li style="list-style-type: none;">(d) Find the eigenvalues of \(K\), and find a complex orthogonal matrix \(U\) such that \(U^*KU\) is diagonal. Check that \(U^*U = I_3\).</li>
+                <li style="list-style-type: none;">(e) Let \(C = \begin{pmatrix} 1 & i\\0 & 1\\i & 0\end{pmatrix}\). Compute \(C^*C\) and its eigenvalues, give the singular values of \(C\), and find complex orthogonal matrices \(Q\), \(P\) and a \(3\times 2\) pseudo-diagonal matrix \(\Sigma\) with \(C = Q\Sigma P^*\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 16 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 16 <span class="topic">(Normal matrices)</span></h3>
+
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Decide which of the following matrices are normal, and which are self-adjoint:
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[N_1 = \begin{pmatrix} 1 & 2\\-2 & 1\end{pmatrix},\quad N_2 = \begin{pmatrix} 1 & 1\\0 & 2\end{pmatrix},\quad N_3 = \begin{pmatrix} 1 & i\\i & 1\end{pmatrix},\quad N_4 = \begin{pmatrix} 0 & 1+i\\1-i & 0\end{pmatrix}.\]
+                    </div>
+                </li>
+                <li style="list-style-type: none;">(b) Find the eigenvalues of \(N_1\) and a basis for each eigenspace. Find a complex orthogonal matrix \(Q\) with \(Q^*N_1Q\) diagonal, and verify your answer.</li>
+                <li style="list-style-type: none;">(c) Find the eigenvalues of \(N_1^*\), and verify that they are the complex conjugates of the eigenvalues of \(N_1\), with the same corresponding eigenvectors.</li>
+                <li style="list-style-type: none;">(d) Show that \(N_2\) is diagonalizable, but that it is not orthogonally diagonalizable in the complex sense. Do this in two ways: by checking that its eigenvectors are not orthogonal, and by citing the complex spectral theorem.</li>
+                <li style="list-style-type: none;">(e) Let \(A\) be an \(n\times n\) normal matrix over \(\mathbb{C}\). Show that \(\|Av\| = \|A^*v\|\) for every \(v\in\mathbb{C}^n\). Then show that \(A-\lambda I_n\) is normal for every \(\lambda\in\mathbb{C}\), and use these two facts to conclude that if \(Av = \lambda v\), then \(A^*v = \overline{\lambda}v\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 17 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 17 <span class="topic">(Jordan canonical form: the \(2\times 2\) case and the key facts)</span></h3>
+
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Find the JCF \(J\) of \(A = \begin{pmatrix} 1 & 1\\-1 & 3\end{pmatrix}\) and an invertible \(P\) with \(P^{-1}AP = J\). Check that \(AP = PJ\).</li>
+                <li style="list-style-type: none;">(b) Do the same for the complex matrix \(N = \begin{pmatrix} 1+i & 1\\-1 & -1+i\end{pmatrix}\). (Hint: \(p_N(x) = (x-i)^2\).)</li>
+                <li style="list-style-type: none;">(c) Suppose a \(5\times 5\) matrix has characteristic polynomial \((x-2)^3(x+1)^2\). List every possible JCF in standard form, and for each one give \(\dim E_2\) and \(\dim E_{-1}\). Which of them correspond to diagonalizable matrices?</li>
+                <li style="list-style-type: none;">(d) Use the key facts to find the JCF in standard form of the matrix
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[M = \begin{pmatrix} 2 & 0 & 1 & 0\\0 & 2 & 0 & 0\\0 & 1 & 2 & 0\\0 & 0 & 0 & 5\end{pmatrix}.\]
+                    </div>
+                    You do not have to find the change of basis matrix.</li>
+                <li style="list-style-type: none;">(e) A \(5\times 5\) matrix \(B\) has \(p_B(x) = (x-1)^3(x-4)^2\), with \(\dim E_1 = 2\) and \(\dim E_4 = 1\). Find the JCF of \(B\) in standard form.</li>
+                <li style="list-style-type: none;">(f) Show that the key facts alone do not determine the JCF of a \(4\times 4\) matrix: write down two different \(4\times 4\) matrices \(J_1\), \(J_2\) in standard Jordan form, each with characteristic polynomial \((x-1)^4\) and \(\dim E_1 = 2\). Then explain why there is no invertible \(4\times 4\) matrix \(P\) with \(P^{-1}J_1P = J_2\). (Hint: if \(P^{-1}J_1P = J_2\), compare \((J_1-I_4)^2\) and \((J_2-I_4)^2\).)</li>
+            </ol>
+        </div>
+
+        <!-- Problem 18 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 18 <span class="topic">(Jordan canonical form: the \(3\times 3\) case)</span></h3>
+
+            <p>For each of the matrices</p>
+            <div class="math-display">
+                \[C = \begin{pmatrix} 2 & 2 & -1\\1 & 1 & 0\\1 & -2 & 2\end{pmatrix},\quad D = \begin{pmatrix} 4 & 0 & 1\\2 & 3 & 2\\-1 & 0 & 2\end{pmatrix},\quad E = \begin{pmatrix} 1 & 1 & -1\\0 & 2 & 0\\1 & 1 & 3\end{pmatrix},\]
+            </div>
+            <p>find its JCF \(J\) and a change of basis matrix \(P\) with \(P^{-1}AP = J\). In each case, state which case from class the matrix falls under, and check that \(AP = PJ\). You may use</p>
+            <div class="math-display">
+                \[p_C(x) = (x-1)^2(x-3), \qquad p_D(x) = (x-3)^3, \qquad p_E(x) = (x-2)^3.\]
+            </div>
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Find \(J\) and \(P\) for \(C\).</li>
+                <li style="list-style-type: none;">(b) Find \(J\) and \(P\) for \(D\).</li>
+                <li style="list-style-type: none;">(c) Find \(J\) and \(P\) for \(E\).</li>
+                <li style="list-style-type: none;">(d) Let \(A\) be a \(3\times 3\) matrix over \(\mathbb{F}\) and \(N = A-\lambda I_3\), where \(N^3 = 0\). Suppose \(N^2v_3\neq\vec{0}\), and set \(v_2 = Nv_3\) and \(v_1 = Nv_2\). Show that \(v_1, v_2, v_3\) are linearly independent. (Hint: start with \(c_1v_1+c_2v_2+c_3v_3 = \vec{0}\), and apply \(N^2\) to both sides, then \(N\).)</li>
+                <li style="list-style-type: none;">(e) Suppose \(A\) is a \(3\times 3\) matrix with \(p_A(x) = (x-\lambda)^3\) and \(\dim E_\lambda = 3\). Show that \(A = \lambda I_3\).</li>
+            </ol>
+        </div>
+
+        <!-- Problem 19 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 19 <span class="topic">(From matrices to linear transformations)</span></h3>
+
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Let \(V = P(2)\) with standard basis \(\alpha = \{1, x, x^2\}\), and define \(T: V\to V\) by
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[T(1) = 1+x+x^2, \quad T(x) = 1+2x-2x^2, \quad T(x^2) = 1.\]
+                    </div>
+                    Find \([T]^\alpha_\alpha\) and its characteristic polynomial. Then find a basis \(\beta\subseteq V\) such that \([T]^\beta_\beta\) is in standard Jordan canonical form, and check your answer by computing \(T(w)\) directly for each \(w\in\beta\).</li>
+                <li style="list-style-type: none;">(b) Define \(S: P(2)\to P(2)\) by \(S(p(x)) = p'(x)+2p(x)\). Find a basis \(\beta\) such that \([S]^\beta_\beta\) is in standard Jordan canonical form. Explain why there is no basis \(\gamma\) for which \([S]^\gamma_\gamma\) is diagonal.</li>
+                <li style="list-style-type: none;">(c) Define \(R: \mathrm{M}_2(\mathbb{R})\to\mathrm{M}_2(\mathbb{R})\) by \(R(X) = X+2X^t\). Verify that \(R\) is a linear transformation, and find a basis \(\gamma\) of \(\mathrm{M}_2(\mathbb{R})\) such that \([R]^\gamma_\gamma\) is diagonal. Describe each eigenspace of \(R\) in words.</li>
+                <li style="list-style-type: none;">(d) Let \(D: P(2)\to P(2)\) be \(D(p(x)) = p'(x)\), let \(\alpha = \{1, x, x^2\}\), and let
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[P = \begin{pmatrix} 1 & 1 & 0\\0 & 1 & 1\\0 & 0 & 1\end{pmatrix}.\]
+                    </div>
+                    Find a basis \(\beta\) of \(P(2)\) with \([I]^\alpha_\beta = P\). Then compute \([D]^\beta_\beta\) in two ways: directly, and as \(P^{-1}[D]^\alpha_\alpha P\).</li>
+                <li style="list-style-type: none;">(e) Let \(V = \mathrm{M}_2(\mathbb{R})\) with standard basis \(\alpha = \{E_{11}, E_{12}, E_{21}, E_{22}\}\), and define \(T: V\to V\) by
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[T(E_{11}) = E_{11}-E_{22}, \quad T(E_{12}) = E_{12}-E_{21}, \quad T(E_{21}) = E_{11}+2E_{21}+E_{22}, \quad T(E_{22}) = 2E_{22}.\]
+                    </div>
+                    Find a basis \(\beta\subseteq V\) such that \([T]^\beta_\beta\) is in standard Jordan canonical form. Then check that your answer works.</li>
+            </ol>
+        </div>
+
+        <!-- Problem 20 -->
+        <div class="problem">
+            <h3 class="problem-number">Problem 20 <span class="topic">(Rank plus nullity)</span></h3>
+
+            <ol style="list-style-type: none; padding-left: 20px;">
+                <li style="list-style-type: none;">(a) Define \(T: \mathrm{M}_2(\mathbb{R})\to\mathrm{M}_2(\mathbb{R})\) by \(T(A) = A+A^t\). Verify that \(T\) is a linear transformation, find bases for \(\ker T\) and \(\mathrm{im}\, T\), and verify the rank plus nullity theorem for \(T\).</li>
+                <li style="list-style-type: none;">(b) Let
+                    <div class="math-display" style="margin: 10px 0;">
+                        \[A = \begin{pmatrix} 1 & 2 & 0 & 1\\2 & 4 & 1 & 4\\1 & 2 & 1 & 3\end{pmatrix},\]
+                    </div>
+                    and let \(T_A: \mathbb{R}^4\to\mathbb{R}^3\) be the linear transformation \(T_A(v) = Av\). Find bases for \(\ker T_A\) and \(\mathrm{im}\, T_A\), and verify the rank plus nullity theorem. Check that \(\dim(\mathrm{im}\, T_A)\) equals the number of pivots in the RREF of \(A\) and the dimension of the row space of \(A\). Is \(T_A\) onto?</li>
+                <li style="list-style-type: none;">(c) Define \(T: P(3)\to P(2)\) by \(T(p(x)) = p'(x)+p''(x)\). Find \(\ker T\), and use the rank plus nullity theorem to decide whether \(T\) is onto.</li>
+                <li style="list-style-type: none;">(d) Define \(T: P(2)\to\mathbb{R}^3\) by \(T(p(x)) = (p(0), p(1), p(2))^t\). Show that \(T\) is one-to-one, and use the rank plus nullity theorem to conclude that \(T\) is onto. Conclude that for any real numbers \(a, b, c\) there is exactly one polynomial \(p(x)\) of degree at most two with \(p(0) = a\), \(p(1) = b\) and \(p(2) = c\).</li>
+                <li style="list-style-type: none;">(e) Define \(T: P(2)\to P(2)\) by \(T(p(x)) = p(x+1)-p(x)\). Find \([T]^\alpha_\alpha\) for \(\alpha = \{1, x, x^2\}\), find bases for \(\ker T\) and \(\mathrm{im}\, T\), and verify the rank plus nullity theorem.</li>
+                <li style="list-style-type: none;">(f) Use the rank plus nullity theorem to show:
+                    <ol style="list-style-type: none; padding-left: 20px;">
+                        <li style="list-style-type: none;">(i) there is no one-to-one linear transformation from \(\mathbb{R}^5\) to \(\mathbb{R}^3\);</li>
+                        <li style="list-style-type: none;">(ii) there is no linear transformation from \(\mathbb{R}^3\) onto \(\mathbb{R}^5\);</li>
+                        <li style="list-style-type: none;">(iii) if \(V\) is finite dimensional and \(T: V\to V\) is linear, then \(T\) is one-to-one if and only if \(T\) is onto.</li>
+                    </ol>
+                </li>
+            </ol>
+        </div>
+    </main>
+
+    <footer style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ccc; text-align: center; color: #666;">
+        <p><em>This is an ADA Title II compliant, accessible HTML conversion of the LaTeX guide for the final exam. Mathematical content is rendered using MathJax for screen reader compatibility.</em></p>
+    </footer>
+</body>
+</html>
